@@ -1,0 +1,522 @@
+{
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59705742": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\"},\"value\":[1791172269.0,\"6.55430225\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\"},\"value\":[1791172269.0,\"45.047317\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\"},\"value\":[1791172269.0,\"0.101732\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B4h%5D%29%29&time=59705742": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1791172269.0,\"51.703351250000004\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59705742": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheRead\"},\"value\":[1791172269.0,\"30756397\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheCreation\"},\"value\":[1791172269.0,\"262363\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"input\"},\"value\":[1791172269.0,\"18962\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"output\"},\"value\":[1791172269.0,\"87247\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheCreation\"},\"value\":[1791172269.0,\"408370\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"input\"},\"value\":[1791172269.0,\"10\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"input\"},\"value\":[1791172269.0,\"10117\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"output\"},\"value\":[1791172269.0,\"1094\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"cacheRead\"},\"value\":[1791172269.0,\"0\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheRead\"},\"value\":[1791172269.0,\"4153597\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"cacheCreation\"},\"value\":[1791172269.0,\"48126\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"output\"},\"value\":[1791172269.0,\"120447\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59705742": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1791172269.0,\"5\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59702862": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59702862": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59702862": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://claude-gateway.example.com/v1/organizations/spend_limits/effective?period%5B%5D=monthly&limit=200&sort=spend_desc": {
+    "status": 200,
+    "body": "{\"data\":[{\"scope\":{\"type\":\"user\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\"},\"groups\":[],\"actor\":{\"type\":\"user_actor\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"name\":null,\"email_address\":\"person-bc87c6@example.com\",\"deleted\":false},\"amount\":null,\"currency\":\"USD\",\"period\":\"monthly\",\"source\":null,\"spend_limit_id\":null,\"period_to_date_spend\":\"7115.073\"}],\"next_page\":null}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59699982": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59699982": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59699982": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59697102": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheRead\"},\"value\":[1790913069.0,\"10999477\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"input\"},\"value\":[1790913069.0,\"419539\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"output\"},\"value\":[1790913069.0,\"586680\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheCreation\"},\"value\":[1790913069.0,\"375370\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheRead\"},\"value\":[1790913069.0,\"35357681\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"input\"},\"value\":[1790913069.0,\"6720\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"output\"},\"value\":[1790913069.0,\"74276\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheCreation\"},\"value\":[1790913069.0,\"1994519\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59697102": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\"},\"value\":[1790913069.0,\"22.287876999999998\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\"},\"value\":[1790913069.0,\"36.3486732\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59697102": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1790913069.0,\"3\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59694222": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheCreation\"},\"value\":[1790826669.0,\"675550\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"input\"},\"value\":[1790826669.0,\"52421\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"input\"},\"value\":[1790826669.0,\"44901\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"output\"},\"value\":[1790826669.0,\"38802\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"output\"},\"value\":[1790826669.0,\"140113\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheRead\"},\"value\":[1790826669.0,\"2702638\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheRead\"},\"value\":[1790826669.0,\"12546301\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheCreation\"},\"value\":[1790826669.0,\"251555\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59694222": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\"},\"value\":[1790826669.0,\"15.820642999999999\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\"},\"value\":[1790826669.0,\"3.5075195999999997\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59694222": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1790826669.0,\"5\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59691342": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59691342": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59691342": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59688462": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59688462": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59688462": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://claude-gateway.example.com/v1/organizations/spend_limits/effective?user_ids%5B%5D=9478b418-0000-7000-8000-fb96981cad0a&limit=200": {
+    "status": 200,
+    "body": "{\"data\":[{\"scope\":{\"type\":\"user\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\"},\"groups\":[],\"actor\":{\"type\":\"user_actor\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"name\":null,\"email_address\":\"person-bc87c6@example.com\",\"deleted\":false},\"amount\":null,\"currency\":\"USD\",\"period\":\"daily\",\"source\":null,\"spend_limit_id\":null,\"period_to_date_spend\":\"4886.223\"},{\"scope\":{\"type\":\"user\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\"},\"groups\":[],\"actor\":{\"type\":\"user_actor\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"name\":null,\"email_address\":\"person-bc87c6@example.com\",\"deleted\":false},\"amount\":null,\"currency\":\"USD\",\"period\":\"weekly\",\"source\":null,\"spend_limit_id\":null,\"period_to_date_spend\":\"4886.223\"},{\"scope\":{\"type\":\"user\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\"},\"groups\":[],\"actor\":{\"type\":\"user_actor\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"name\":null,\"email_address\":\"person-bc87c6@example.com\",\"deleted\":false},\"amount\":null,\"currency\":\"USD\",\"period\":\"monthly\",\"source\":null,\"spend_limit_id\":null,\"period_to_date_spend\":\"7115.073\"}],\"next_page\":null}"
+  },
+  "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE61/.well-known/openid-configuration": {
+    "status": 200,
+    "body": "{\"authorization_endpoint\":\"https://claude-gateway-example.auth.us-east-1.amazoncognito.com/oauth2/authorize\",\"end_session_endpoint\":\"https://claude-gateway-example.auth.us-east-1.amazoncognito.com/logout\",\"id_token_signing_alg_values_supported\":[\"RS256\"],\"issuer\":\"https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE61\",\"jwks_uri\":\"https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE61/.well-known/jwks.json\",\"response_types_supported\":[\"code\",\"token\"],\"revocation_endpoint\":\"https://claude-gateway-example.auth.us-east-1.amazoncognito.com/oauth2/revoke\",\"scopes_supported\":[\"openid\",\"email\",\"phone\",\"profile\"],\"subject_types_supported\":[\"public\"],\"token_endpoint\":\"https://claude-gateway-example.auth.us-east-1.amazoncognito.com/oauth2/token\",\"token_endpoint_auth_methods_supported\":[\"client_secret_basic\",\"client_secret_post\"],\"userinfo_endpoint\":\"https://claude-gateway-example.auth.us-east-1.amazoncognito.com/oauth2/userInfo\"}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59705743": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1791172316.0,\"5\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59705743": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheRead\"},\"value\":[1791172316.0,\"30756397\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheCreation\"},\"value\":[1791172316.0,\"262363\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"input\"},\"value\":[1791172316.0,\"18962\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"output\"},\"value\":[1791172316.0,\"87247\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheCreation\"},\"value\":[1791172316.0,\"408370\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"input\"},\"value\":[1791172316.0,\"10\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"input\"},\"value\":[1791172316.0,\"10117\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"output\"},\"value\":[1791172316.0,\"1094\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"cacheRead\"},\"value\":[1791172316.0,\"0\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheRead\"},\"value\":[1791172316.0,\"4153597\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"cacheCreation\"},\"value\":[1791172316.0,\"48126\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"output\"},\"value\":[1791172316.0,\"120447\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59685583": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59685583": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59705743": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\"},\"value\":[1791172316.0,\"6.55430225\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\"},\"value\":[1791172316.0,\"45.047317\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\"},\"value\":[1791172316.0,\"0.101732\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59685583": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59702863": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59682703": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59702863": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59682703": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59702863": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59682703": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59699983": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59679823": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59699983": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59679823": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59699983": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59679823": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59697103": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1790913116.0,\"3\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59676943": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59697103": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheRead\"},\"value\":[1790913116.0,\"10999477\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"input\"},\"value\":[1790913116.0,\"419539\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"output\"},\"value\":[1790913116.0,\"586680\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheCreation\"},\"value\":[1790913116.0,\"375370\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheRead\"},\"value\":[1790913116.0,\"35357681\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"input\"},\"value\":[1790913116.0,\"6720\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"output\"},\"value\":[1790913116.0,\"74276\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheCreation\"},\"value\":[1790913116.0,\"1994519\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59676943": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59697103": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\"},\"value\":[1790913116.0,\"22.287876999999998\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\"},\"value\":[1790913116.0,\"36.3486732\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59676943": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59694223": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1790826716.0,\"5\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59674063": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59694223": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheCreation\"},\"value\":[1790826716.0,\"675550\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"input\"},\"value\":[1790826716.0,\"52421\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"input\"},\"value\":[1790826716.0,\"44901\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"output\"},\"value\":[1790826716.0,\"38802\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"output\"},\"value\":[1790826716.0,\"140113\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheRead\"},\"value\":[1790826716.0,\"2702638\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheRead\"},\"value\":[1790826716.0,\"12546301\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheCreation\"},\"value\":[1790826716.0,\"251555\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59674063": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59694223": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\"},\"value\":[1790826716.0,\"15.820642999999999\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\"},\"value\":[1790826716.0,\"3.5075195999999997\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59674063": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59691343": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59671183": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59691343": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59671183": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59691343": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59671183": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59688463": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59688463": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59668303": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59688463": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59668303": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59668303": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59705744": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1791172321.0,\"5\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59705744": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheRead\"},\"value\":[1791172321.0,\"30756397\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheCreation\"},\"value\":[1791172321.0,\"262363\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"input\"},\"value\":[1791172321.0,\"18962\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"output\"},\"value\":[1791172321.0,\"87247\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheCreation\"},\"value\":[1791172321.0,\"408370\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"input\"},\"value\":[1791172321.0,\"10\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"input\"},\"value\":[1791172321.0,\"10117\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"output\"},\"value\":[1791172321.0,\"1094\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"cacheRead\"},\"value\":[1791172321.0,\"0\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheRead\"},\"value\":[1791172321.0,\"4153597\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\",\"type\":\"cacheCreation\"},\"value\":[1791172321.0,\"48126\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"output\"},\"value\":[1791172321.0,\"120447\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59705744": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\"},\"value\":[1791172321.0,\"6.55430225\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\"},\"value\":[1791172321.0,\"45.047317\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-haiku-4-5\"},\"value\":[1791172321.0,\"0.101732\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59702864": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59702864": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59702864": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59699984": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59699984": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59699984": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59697104": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1790913121.0,\"3\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59697104": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\"},\"value\":[1790913121.0,\"22.287876999999998\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\"},\"value\":[1790913121.0,\"36.3486732\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59697104": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheRead\"},\"value\":[1790913121.0,\"10999477\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"input\"},\"value\":[1790913121.0,\"419539\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"output\"},\"value\":[1790913121.0,\"586680\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"cacheCreation\"},\"value\":[1790913121.0,\"375370\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheRead\"},\"value\":[1790913121.0,\"35357681\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"input\"},\"value\":[1790913121.0,\"6720\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-fable-5\",\"type\":\"output\"},\"value\":[1790913121.0,\"74276\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheCreation\"},\"value\":[1790913121.0,\"1994519\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59694224": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1790826721.0,\"5\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59694224": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\"},\"value\":[1790826721.0,\"15.820642999999999\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\"},\"value\":[1790826721.0,\"3.5075195999999997\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59694224": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheCreation\"},\"value\":[1790826721.0,\"675550\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"input\"},\"value\":[1790826721.0,\"52421\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"input\"},\"value\":[1790826721.0,\"44901\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"output\"},\"value\":[1790826721.0,\"38802\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"output\"},\"value\":[1790826721.0,\"140113\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheRead\"},\"value\":[1790826721.0,\"2702638\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5\",\"type\":\"cacheRead\"},\"value\":[1790826721.0,\"12546301\"]},{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"model\":\"claude-opus-5-5\",\"type\":\"cacheCreation\"},\"value\":[1790826721.0,\"251555\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59691344": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59691344": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59691344": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59688464": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%2Ctype%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59688464": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2Cmodel%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59688464": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.enduser.sub%22%2C%22%40resource.user.email%22%2C%22%40resource.service.name%22%2C%22terminal.type%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59705744": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.service.name\":\"cowork\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"terminal.type\":\"non-interactive\"},\"value\":[1791172322.0,\"5\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2C%22%40resource.service.name%22%2C%22%40resource.service.version%22%2C%22%40instrumentation.%40version%22%2C%22%40resource.os.type%22%2C%22%40resource.os.version%22%2C%22%40resource.host.arch%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59705744": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@instrumentation.@version\":\"2.1.284\",\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.host.arch\":\"arm64\",\"@resource.os.type\":\"darwin\",\"@resource.os.version\":\"26.6.2\",\"@resource.service.name\":\"cowork\",\"@resource.service.version\":\"2.16120.0\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1791172322.0,\"5\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.enduser.sub%22%2C%22%40resource.user.email%22%2C%22%40resource.service.name%22%2C%22terminal.type%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59702864": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2C%22%40resource.service.name%22%2C%22%40resource.service.version%22%2C%22%40instrumentation.%40version%22%2C%22%40resource.os.type%22%2C%22%40resource.os.version%22%2C%22%40resource.host.arch%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59702864": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.enduser.sub%22%2C%22%40resource.user.email%22%2C%22%40resource.service.name%22%2C%22terminal.type%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59699984": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2C%22%40resource.service.name%22%2C%22%40resource.service.version%22%2C%22%40instrumentation.%40version%22%2C%22%40resource.os.type%22%2C%22%40resource.os.version%22%2C%22%40resource.host.arch%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59699984": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.enduser.sub%22%2C%22%40resource.user.email%22%2C%22%40resource.service.name%22%2C%22terminal.type%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59697104": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.service.name\":\"cowork\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"terminal.type\":\"non-interactive\"},\"value\":[1790913122.0,\"3\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2C%22%40resource.service.name%22%2C%22%40resource.service.version%22%2C%22%40instrumentation.%40version%22%2C%22%40resource.os.type%22%2C%22%40resource.os.version%22%2C%22%40resource.host.arch%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59697104": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@instrumentation.@version\":\"2.1.284\",\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.host.arch\":\"arm64\",\"@resource.os.type\":\"darwin\",\"@resource.os.version\":\"26.6.2\",\"@resource.service.name\":\"cowork\",\"@resource.service.version\":\"2.9939.4\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1790913122.0,\"3\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.enduser.sub%22%2C%22%40resource.user.email%22%2C%22%40resource.service.name%22%2C%22terminal.type%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59694224": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.service.name\":\"cowork\",\"@resource.user.email\":\"person-bc87c6@example.com\",\"terminal.type\":\"non-interactive\"},\"value\":[1790826722.0,\"5\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2C%22%40resource.service.name%22%2C%22%40resource.service.version%22%2C%22%40instrumentation.%40version%22%2C%22%40resource.os.type%22%2C%22%40resource.os.version%22%2C%22%40resource.host.arch%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59694224": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"@instrumentation.@version\":\"2.1.284\",\"@resource.enduser.sub\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"@resource.host.arch\":\"arm64\",\"@resource.os.type\":\"darwin\",\"@resource.os.version\":\"26.6.2\",\"@resource.service.name\":\"cowork\",\"@resource.service.version\":\"2.9939.4\",\"@resource.user.email\":\"person-bc87c6@example.com\"},\"value\":[1790826722.0,\"5\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.enduser.sub%22%2C%22%40resource.user.email%22%2C%22%40resource.service.name%22%2C%22terminal.type%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59691344": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2C%22%40resource.service.name%22%2C%22%40resource.service.version%22%2C%22%40instrumentation.%40version%22%2C%22%40resource.os.type%22%2C%22%40resource.os.version%22%2C%22%40resource.host.arch%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59691344": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.enduser.sub%22%2C%22%40resource.user.email%22%2C%22%40resource.service.name%22%2C%22terminal.type%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59688464": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28%22%40resource.user.email%22%2C%22%40resource.enduser.sub%22%2C%22%40resource.service.name%22%2C%22%40resource.service.version%22%2C%22%40instrumentation.%40version%22%2C%22%40resource.os.type%22%2C%22%40resource.os.version%22%2C%22%40resource.host.arch%22%29+%28sum_over_time%28%7B__name__%3D%22claude_code.session.count%22%7D%5B24h%5D%29%29&time=59688464": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B21h%5D%29%29&time=59688000": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59690880": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59696640": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"model\":\"claude-opus-5\"},\"value\":[1790899200.0,\"15.820642999999999\"]},{\"metric\":{\"model\":\"claude-fable-5\"},\"value\":[1790899200.0,\"22.287876999999998\"]},{\"metric\":{\"model\":\"claude-opus-5-5\"},\"value\":[1790899200.0,\"39.8561928\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59693760": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B4h%5D%29%29&time=59705744": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"model\":\"claude-haiku-4-5\"},\"value\":[1791172323.0,\"0.101732\"]},{\"metric\":{\"model\":\"claude-opus-5\"},\"value\":[1791172323.0,\"6.55430225\"]},{\"metric\":{\"model\":\"claude-fable-5\"},\"value\":[1791172323.0,\"45.047317\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B4h%5D%29%29&time=59705744": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"model\":\"claude-haiku-4-5\"},\"value\":[1791172323.0,\"49230\"]},{\"metric\":{\"model\":\"claude-opus-5\"},\"value\":[1791172323.0,\"4522169\"]},{\"metric\":{\"model\":\"claude-fable-5\"},\"value\":[1791172323.0,\"31295331\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59702400": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B21h%5D%29%29&time=59688000": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59705280": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59696640": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"model\":\"claude-opus-5\"},\"value\":[1790899200.0,\"13414385\"]},{\"metric\":{\"model\":\"claude-fable-5\"},\"value\":[1790899200.0,\"11455843\"]},{\"metric\":{\"model\":\"claude-opus-5-5\"},\"value\":[1790899200.0,\"41396315\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59699520": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59693760": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59690880": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59702400": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%7D%5B24h%5D%29%29&time=59705280": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.token.usage%22%7D%5B24h%5D%29%29&time=59699520": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%2C%22%40resource.enduser.sub%22%3D%229478b418-0000-7000-8000-fb96981cad0a%22%7D%5B21h%5D%29%29&time=59688000": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%2C%22%40resource.enduser.sub%22%3D%229478b418-0000-7000-8000-fb96981cad0a%22%7D%5B24h%5D%29%29&time=59696640": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"model\":\"claude-opus-5\"},\"value\":[1790899200.0,\"15.820642999999999\"]},{\"metric\":{\"model\":\"claude-fable-5\"},\"value\":[1790899200.0,\"22.287876999999998\"]},{\"metric\":{\"model\":\"claude-opus-5-5\"},\"value\":[1790899200.0,\"39.8561928\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%2C%22%40resource.enduser.sub%22%3D%229478b418-0000-7000-8000-fb96981cad0a%22%7D%5B24h%5D%29%29&time=59705280": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%2C%22%40resource.enduser.sub%22%3D%229478b418-0000-7000-8000-fb96981cad0a%22%7D%5B24h%5D%29%29&time=59693760": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%2C%22%40resource.enduser.sub%22%3D%229478b418-0000-7000-8000-fb96981cad0a%22%7D%5B24h%5D%29%29&time=59690880": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%2C%22%40resource.enduser.sub%22%3D%229478b418-0000-7000-8000-fb96981cad0a%22%7D%5B24h%5D%29%29&time=59702400": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%2C%22%40resource.enduser.sub%22%3D%229478b418-0000-7000-8000-fb96981cad0a%22%7D%5B4h%5D%29%29&time=59705744": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[{\"metric\":{\"model\":\"claude-haiku-4-5\"},\"value\":[1791172323.0,\"0.101732\"]},{\"metric\":{\"model\":\"claude-opus-5\"},\"value\":[1791172323.0,\"6.55430225\"]},{\"metric\":{\"model\":\"claude-fable-5\"},\"value\":[1791172323.0,\"45.047317\"]}]}}"
+  },
+  "https://monitoring.us-east-1.amazonaws.com/api/v1/query?query=sum+by+%28model%29+%28sum_over_time%28%7B__name__%3D%22claude_code.cost.usage%22%2C%22%40resource.enduser.sub%22%3D%229478b418-0000-7000-8000-fb96981cad0a%22%7D%5B24h%5D%29%29&time=59699520": {
+    "status": 200,
+    "body": "{\"status\":\"success\",\"data\":{\"resultType\":\"vector\",\"result\":[]}}"
+  },
+  "https://claude-gateway.example.com/v1/organizations/spend_limits?limit=100": {
+    "status": 200,
+    "body": "{\"data\":[],\"has_more\":false,\"first_id\":null,\"last_id\":null}"
+  },
+  "https://claude-gateway.example.com/v1/organizations/spend_limits/effective?limit=200": {
+    "status": 200,
+    "body": "{\"data\":[{\"scope\":{\"type\":\"user\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\"},\"groups\":[],\"actor\":{\"type\":\"user_actor\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"name\":null,\"email_address\":\"person-bc87c6@example.com\",\"deleted\":false},\"amount\":null,\"currency\":\"USD\",\"period\":\"daily\",\"source\":null,\"spend_limit_id\":null,\"period_to_date_spend\":\"4886.223\"},{\"scope\":{\"type\":\"user\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\"},\"groups\":[],\"actor\":{\"type\":\"user_actor\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"name\":null,\"email_address\":\"person-bc87c6@example.com\",\"deleted\":false},\"amount\":null,\"currency\":\"USD\",\"period\":\"weekly\",\"source\":null,\"spend_limit_id\":null,\"period_to_date_spend\":\"4886.223\"},{\"scope\":{\"type\":\"user\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\"},\"groups\":[],\"actor\":{\"type\":\"user_actor\",\"user_id\":\"9478b418-0000-7000-8000-fb96981cad0a\",\"name\":null,\"email_address\":\"person-bc87c6@example.com\",\"deleted\":false},\"amount\":null,\"currency\":\"USD\",\"period\":\"monthly\",\"source\":null,\"spend_limit_id\":null,\"period_to_date_spend\":\"7115.073\"}],\"next_page\":null}"
+  },
+  "https://claude-gateway.example.com/v1/organizations/spend_limits/audit?limit=100": {
+    "status": 200,
+    "body": "{\"data\":[],\"has_more\":false}"
+  },
+  "https://claude-gateway.example.com/v1/organizations/spend_limits/audit?limit=1": {
+    "status": 200,
+    "body": "{\"data\": [], \"has_more\": false}"
+  }
+}

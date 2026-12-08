@@ -1,0 +1,16 @@
+{
+  "savedSha256": "ddde4f4d44c45eb50df9ce7e81a66361dd40e71aaaadeaeaadf234bfd517df34",
+  "tasks": [],
+  "status": "match",
+  "runningImage": "123456789012.dkr.ecr.us-east-1.amazonaws.com/claude-gateway:2.1.274-ddde4f4d44c4",
+  "runningTagHash": "ddde4f4d44c4",
+  "method": "image-tag",
+  "note": "config.load sha256 is computed after secret expansion and cannot be reproduced from the saved file; verification uses the config hash embedded in the image tag.",
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter ispresent(evt) | sort @timestamp desc | limit 500",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

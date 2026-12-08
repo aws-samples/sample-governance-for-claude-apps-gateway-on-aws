@@ -1,0 +1,221 @@
+{
+  "sha256": "ddde4f4d44c45eb50df9ce7e81a66361dd40e71aaaadeaeaadf234bfd517df34",
+  "source": "file",
+  "listen": {
+    "public_url": "https://claude-gateway.example.com",
+    "port": 8080,
+    "trusted_proxies": [
+      "10.30.0.0/16"
+    ]
+  },
+  "oidc": {
+    "issuer": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE61",
+    "client_id": "exampleclient717bfeef8e6e9",
+    "allowed_email_domains": [
+      "example.com"
+    ],
+    "scopes": [
+      "openid",
+      "email",
+      "profile"
+    ]
+  },
+  "session": {
+    "ttl_hours": 1,
+    "jwt_secret_entries": 1
+  },
+  "store": {
+    "host": "${DB_HOST}",
+    "database": "claude_gateway",
+    "sslmode": "require"
+  },
+  "upstreams": [
+    {
+      "provider": "bedrock",
+      "region": "us-east-1",
+      "auth": "default-credential-chain"
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "upstreamModel": {
+        "bedrock": "us.anthropic.claude-opus-5-5"
+      },
+      "exposedByPolicies": [
+        0
+      ],
+      "isDefaultFor": [
+        0
+      ],
+      "profileScope": "us",
+      "isDesktopDefaultFor": [
+        0
+      ]
+    },
+    {
+      "id": "claude-opus-5",
+      "label": "Claude Opus 5",
+      "upstreamModel": {
+        "bedrock": "us.anthropic.claude-opus-5"
+      },
+      "exposedByPolicies": [
+        0
+      ],
+      "isDefaultFor": [],
+      "profileScope": "us",
+      "isDesktopDefaultFor": []
+    },
+    {
+      "id": "claude-fable-5",
+      "label": "Claude Fable 5",
+      "upstreamModel": {
+        "bedrock": "us.anthropic.claude-fable-5"
+      },
+      "exposedByPolicies": [
+        0
+      ],
+      "isDefaultFor": [],
+      "profileScope": "us",
+      "isDesktopDefaultFor": []
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "label": "Claude Haiku 4.5",
+      "upstreamModel": {
+        "bedrock": "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+      },
+      "exposedByPolicies": [
+        0
+      ],
+      "isDefaultFor": [],
+      "profileScope": "us",
+      "isDesktopDefaultFor": []
+    }
+  ],
+  "autoIncludeBuiltinModels": false,
+  "policies": [
+    {
+      "index": 0,
+      "match": {},
+      "isCatchAll": true,
+      "cli": {
+        "availableModels": [
+          "claude-opus-5-5",
+          "claude-opus-5",
+          "claude-fable-5",
+          "claude-haiku-4-5"
+        ],
+        "enforceAvailableModels": true
+      },
+      "desktop": {
+        "modelDiscoveryEnabled": false,
+        "chatTabEnabled": true,
+        "coworkTabEnabled": true,
+        "isClaudeCodeForDesktopEnabled": true,
+        "isLocalDevMcpEnabled": false,
+        "isDesktopExtensionEnabled": true,
+        "isDesktopExtensionSignatureRequired": true,
+        "banner": {
+          "enabled": true,
+          "text": "Claude via apps gateway (Amazon Bedrock)"
+        }
+      },
+      "effective": {
+        "cli": {
+          "availableModels": [
+            "claude-opus-5-5",
+            "claude-opus-5",
+            "claude-fable-5",
+            "claude-haiku-4-5"
+          ],
+          "enforceAvailableModels": true
+        },
+        "desktop": {
+          "modelDiscoveryEnabled": false,
+          "chatTabEnabled": true,
+          "coworkTabEnabled": true,
+          "isClaudeCodeForDesktopEnabled": true,
+          "isLocalDevMcpEnabled": false,
+          "isDesktopExtensionEnabled": true,
+          "isDesktopExtensionSignatureRequired": true,
+          "banner": {
+            "enabled": true,
+            "text": "Claude via apps gateway (Amazon Bedrock)"
+          }
+        }
+      }
+    }
+  ],
+  "telemetry": {
+    "forward_to": [
+      {
+        "url": "http://localhost:4318",
+        "metrics": true,
+        "logs": false,
+        "traces": false
+      }
+    ]
+  },
+  "accessControl": {
+    "allow_cidrs": [
+      "198.51.100.239/32"
+    ],
+    "deny_cidrs": []
+  },
+  "limits": {},
+  "timeouts": {},
+  "rateLimits": {},
+  "admin": {
+    "enabled": true,
+    "writeKeyIds": [
+      "operator"
+    ],
+    "readKeyIds": [
+      "console"
+    ],
+    "adminGroups": [],
+    "blockedMessage": "Spend limit reached for this period. Contact the gateway operator to raise it.",
+    "groupLimitMode": "min",
+    "retention": {}
+  },
+  "enforcement": {
+    "fail_closed_on_error": false
+  },
+  "pricing": null,
+  "loadTestMode": false,
+  "rawRedactedYaml": "# gateway.yaml.template — Claude apps gateway config for the AWS / Bedrock worked example.\n#\n# This file is COMMITTED. `stamp-config.sh` substitutes the build-time\n# double-at placeholders below with real literal values (from deploy inputs) to\n# produce `gateway.yaml`, which the Dockerfile COPYs into the image. Baking (vs. mounting)\n# for why config is baked into the image on ECS rather than mounted as a secret file.\n#\n# Two kinds of placeholder appear here, and they are resolved at DIFFERENT times:\n#\n#   double-at  (PUBLIC_URL, AWS_REGION, ...) — BUILD time. Replaced by\n#               stamp-config.sh before `docker build`. These are non-secret values\n#               known at deploy and rarely changed (public_url, region, issuer,\n#               client_id, email domains). Baking them means the image is\n#               per-environment by design (baked config = one image per environment).\n#\n#   dollar-brace  ${NAME} — BOOT time. Expanded by the gateway itself when it reads\n#               the file. Used for exactly two categories: secrets (never committed)\n#               and values that don't exist until the deploy creates them (the RDS\n#               endpoint + generated DB credentials). stamp-config.sh leaves these\n#               untouched.\n#\n# Run the gateway with:  claude gateway --config /etc/claude/gateway.yaml\n# Operational log verbosity is the CLAUDE_GATEWAY_LOG_LEVEL env var\n# (info | warn | error; default info). It never affects audit events.\n\nlisten:\n  host: 0.0.0.0\n  port: 8080\n  # The externally visible HTTPS origin. The gateway builds its OIDC redirect_uri\n  # and discovery doc ONLY from this — never from X-Forwarded-* (those are\n  # client-spoofable). Must resolve to PRIVATE IPs only on developer machines, or\n  # `/login` rejects it. Here it is the internal ALB's hostname.\n  public_url: https://claude-gateway.example.com\n  # The ALB terminates TLS (bring-your-own ACM cert), so the gateway speaks plain\n  # HTTP behind it — no `tls:` block. Trust X-Forwarded-For only from the ALB so\n  # real client IPs surface for per-IP rate limits and audit. Set to the ALB\n  # subnet CIDRs (the private-subnet ranges the ALB ENIs live in).\n  # [LOCAL CHANGE] ALB nodes live in the VPC's public subnets (10.30.0.0/16), so\n  # the gateway reads the real client IP from X-Forwarded-For for allow_cidrs.\n  trusted_proxies:\n    - 10.30.0.0/16\n\noidc:\n  # All three below are non-secret, known at deploy, and rarely change → baked.\n  issuer: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE61\n  client_id: exampleclient717bfeef8e6e9\n  client_secret: ${OIDC_CLIENT_SECRET}   # the one secret in this block (env-injected)\n  allowed_email_domains: [example.com]\n  # Cognito does not support offline_access; override default scopes here.\n  # [LOCAL CHANGE] Cognito issuer → scopes without offline_access (Cognito still\n  # issues refresh tokens for the authorization-code grant).\n  scopes: [openid, email, profile]\n  # Per-IdP notes — uncomment what your provider needs:\n  #   Okta (org server https://example.okta.com): id_token omits email/groups →\n  #     userinfo_fallback: true\n  #   Okta (custom server .../oauth2/default): emits claims directly, no fallback.\n  #   Microsoft Entra: issuer https://login.microsoftonline.com/<tenant>/v2.0 ;\n  #     groups arrive as Object IDs (GUIDs) — match on those, or use App Roles\n  #     with `groups_claim: roles`.\n  #   Keycloak / Dex behind corporate PKI: set `ca_cert_pem:`; lightweight access\n  #     tokens need `userinfo_fallback: true`.\n  # userinfo_fallback: true\n  # Google-only: stamp-config.sh auto-fills the block below when the issuer is\n  # accounts.google.com (Google rejects the default `offline_access` scope; refresh\n  # tokens come from access_type=offline + prompt=consent instead). Non-Google\n  # issuers stamp to nothing here and keep the default scopes.\n\n\nsession:\n  jwt_secret: ${GATEWAY_JWT_SECRET}   # >= 32 bytes, e.g. `openssl rand -base64 32`\n  # Bearer token lifetime. Default 1h is the secure choice: it assumes the IdP\n  # issues refresh tokens (offline_access, in the default scopes), so the CLI\n  # renews silently AND a disabled user loses access within <= 1h on the next\n  # failed refresh.\n  ttl_hours: 1\n  # Refresh-token recipes by IdP:\n  #   Okta / Entra: default `offline_access` scope suffices.\n  #   Google: ignores offline_access — set, in the oidc block:\n  #     scopes: [openid, profile, email]\n  #     extra_auth_params: { access_type: offline, prompt: consent }\n  # Opt-out: ONLY if your IdP can't issue refresh tokens, raise ttl_hours to 8-12\n  # (no silent renewal otherwise) — deprovisioning then lags by that TTL.\n\nstore:\n  # Credentials are split OUT of the URL (store.username/password take precedence\n  # over any creds in the URL) so they stay in the RDS-generated secret. The host\n  # is a deploy-created fact, so it's an env var, not baked; the db-name is baked.\n  postgres_url: postgres://${DB_HOST}:5432/claude_gateway?sslmode=require\n  username: ${DB_USER}\n  password: ${DB_PASSWORD}\n  # max_connections: 5   # keep replicas x this below RDS max_connections\n\nupstreams:\n  - provider: bedrock\n    region: us-east-1\n    auth: {}                 # AWS default credential chain → the ECS task role\n    # FIPS / VPC-endpoint override:\n    # base_url: https://bedrock-runtime-fips.us-east-1.amazonaws.com\n  # Multi-upstream failover (provisioned-throughput → on-demand → second region).\n  # Give each a distinct `name:`. On 2.1.198+ the gateway fails over on 5xx, 429,\n  # 401, 403, 404, and timeout — so an upstream that hasn't enabled a model (404)\n  # falls through to one that has; other 4xx (a bad request) does not. (Pre-2.1.198\n  # returned the first 404 to the client instead of trying later upstreams.)\n  # - name: bedrock-pt\n  #   provider: bedrock\n  #   region: us-east-1\n  #   auth: {}\n  # - name: bedrock-od\n  #   provider: bedrock\n  #   region: us-west-2\n  #   auth: {}\n  # (with a matching `models:` block mapping the PT ARN to bedrock-pt)\n  #\n  # Claude Platform on AWS (anthropicAws) — an alternative AWS-native upstream,\n  # distinct from Bedrock: it serves the first-party Anthropic API on AWS at\n  # aws-external-anthropic.<region>.api.aws, uses first-party model IDs, honors\n  # anthropic-beta headers, and serves count_tokens — none of Bedrock's translation\n  # applies. Requires CLAUDE_VERSION >= 2.1.198 (earlier gateways reject the provider\n  # at boot). It runs in a SEPARATE AWS account and signs SigV4 for its own service\n  # name (aws-external-anthropic), so the Bedrock-scoped task role does NOT authorize\n  # it — use an API key, or grant the task role access to that service:\n  # - provider: anthropicAws\n  #   region: us-east-1\n  #   workspace_id: wrkspc_...        # required; sent as a header on every request\n  #   auth:\n  #     api_key: ${ANTHROPIC_AWS_API_KEY}   # sent as x-api-key\n  #   # OR SigV4 via the AWS default credential chain: auth: {}\n  # (the built-in catalog routes here with no `models:` block, since it resolves\n  #  first-party model IDs; if you curate `models:`, key the entry `anthropicAws:`)\n\ntelemetry:\n  # Forwards to an ADOT collector sidecar running in the same Fargate task. The\n  # collector receives OTLP on localhost:4318 and relays to CloudWatch's native\n  # OTLP metrics endpoint using SigV4 via the task role — no bearer token or API\n  # key to manage or rotate.\n  # Telemetry turns on only when forward_to AND listen.public_url are both set;\n  # the gateway then pushes OTEL_* env to clients (one-time client approval dialog).\n  forward_to:\n    # No /v1/metrics suffix: the gateway appends the OTLP-standard signal path\n    # itself (like any OTLP HTTP exporter), so a base URL that already ends in\n    # /v1/metrics gets it doubled and 404s — see gotchas.md.\n    - url: http://localhost:4318\n      # Default is metrics-only. Metrics are aggregate counters (tokens, requests,\n      # latency, model, user identity). logs/traces carry sensitive data and should\n      # only be enabled on destinations with appropriate access controls.\n      metrics: true\n\n# Explicit model catalog (see `models:` at the bottom) instead of the built-in\n# one, so every model maps to a GLOBAL inference profile and no region-specific\n# us.* default can leak in. `availableModels` below is the picker allowlist —\n# align it with the models you've enabled access for; enforced server-side at\n# /v1/messages, so a patched client can't bypass it.\nauto_include_builtin_models: false\nmanaged:\n  policies:\n    # Example group-scoped policy (uncomment + adapt). Specific matches first;\n    # they inherit any key they don't set from the match:{} base below.\n    # - match: { groups: [eng-contractors] }\n    #   cli:\n    #     availableModels: [claude-haiku-4-5]\n    #     enforceAvailableModels: true\n    #     permissions: { allow: [Read, Grep] }\n    #   # Claude Desktop feature gates (see the desktop: note on the base policy below).\n    #   desktop:\n    #     isLocalDevMcpEnabled: false\n    #     disableAutoUpdates: true\n    #     # `enabled: true` is REQUIRED — Desktop's banner.enabled has no default, so a\n    #     # banner with only `text:` renders nothing.\n    #     banner: { enabled: true, text: \"Contractor build: internal use only\" }\n    # Per-team cost attribution: OTEL_RESOURCE_ATTRIBUTES is stamped on every\n    # OTLP export, so CloudWatch's PromQL layer can group spend/usage by team\n    # (sum by (\"@resource.team.id\") (...)) same as user.id/user.email already are.\n    # - match: { groups: [team-platform] }\n    #   cli:\n    #     env:\n    #       OTEL_RESOURCE_ATTRIBUTES: \"team.id=platform,department=engineering,cost_center=cc-1001\"\n    # Catch-all base: matches every authenticated user.\n    - match: {}\n      cli:\n        # [LOCAL CHANGE] Requested set: Opus 5.5 (first = Desktop default), Opus 5,\n        # Fable 5. Haiku 4.5 kept for background tasks (titles, summaries) that\n        # Desktop/Claude Code send to the small model.\n        availableModels:\n          - claude-opus-5-5\n          - claude-opus-5\n          - claude-fable-5\n          - claude-haiku-4-5\n        enforceAvailableModels: true\n        # CLAUDE DESKTOP, part 1 of 2 (uncomment if you deploy Desktop). Desktop hands\n        # this policy to the embedded Claude Code sessions it launches as PARENT\n        # settings, and Claude Code IGNORES parent settings on a machine with an\n        # admin-deployed managed source unless the WINNING source opts in with this key\n        # — so mirror it in the MDM managed-settings.json (and in any HKLM policy /\n        # macOS plist, which outrank the file). Machines that never sign in to the\n        # gateway get policy from that file alone. Left off by default because it also\n        # lets ANY launching host (Agent SDK app, IDE extension) supply parent settings;\n        # the filter is restrictive-only except for allow rules and sandbox allowlists,\n        # so pair it with the allowManaged*Only locks. See the README. NOTE those locks\n        # need gateway-served clients on 2.1.273+: through 2.1.272 allowManagedMcpServersOnly,\n        # deniedMcpServers and disableClaudeAiConnectors set via MDM or managed-settings.json\n        # were IGNORED whenever server-managed settings were also present — which is always\n        # true here — so on older clients the pairing above was silently inert.\n        # parentSettingsBehavior: merge\n      # [LOCAL CHANGE] Opt this base policy in to Claude Desktop (/user/bootstrap).\n      # Only keys supported by the pinned gateway (2.1.274) are used; unknown or\n      # too-new keys fail boot.\n      desktop:\n        modelDiscoveryEnabled: false\n        chatTabEnabled: true\n        coworkTabEnabled: true\n        isClaudeCodeForDesktopEnabled: true\n        isLocalDevMcpEnabled: false\n        isDesktopExtensionEnabled: true\n        isDesktopExtensionSignatureRequired: true\n        banner: { enabled: true, text: \"Claude via apps gateway (Amazon Bedrock)\" }\n      #\n      # CLAUDE DESKTOP, part 2 of 2 — the /user/bootstrap opt-in. Presence of a\n      # `desktop` key is what makes the gateway serve Desktop's configuration to this\n      # policy's users; without it /user/bootstrap 404s for everyone (the safe default,\n      # so this stays commented) and Desktop reports it can't fetch its config. Each\n      # request is audited as desktop_bootstrap.serve / .denied. On the match:{} base\n      # layer it opts in every policy that inherits. Requires gateway >= 2.1.203.\n      #\n      # `desktop: {}` on its own is a complete opt-in. The keys below are optional\n      # feature gates with no CLI equivalent; each one omitted keeps Desktop's own\n      # default. As of gateway 2.1.232 this block accepts every released Claude\n      # Desktop setting and is validated at boot against Desktop's OWN schema, so\n      # an UNKNOWN key — or a recognized key with a value Desktop would reject, a\n      # legacy alias, or a key the gateway computes itself (inference connection,\n      # model list, OTLP relay) — fails gateway boot. The rest of the response\n      # comes from the cli: block above — availableModels, bare tool-name\n      # permissions.deny entries, sandbox.network.allowedDomains, and an OTLP endpoint\n      # when telemetry.forward_to is set. hooks and scoped rules like Bash(npm *) have\n      # no Desktop equivalent and are dropped.\n      #\n      # Desktop clients need the other half: `bootstrapUrl` set to\n      # <public_url>/user/bootstrap in Claude Desktop's own managed configuration — a\n      # DIFFERENT key from the CLI's forceLoginGatewayUrl.\n      # desktop:\n      #   modelDiscoveryEnabled: false          # rely only on availableModels above\n      #   coworkTabEnabled: true\n      #   isClaudeCodeForDesktopEnabled: true\n      #   # Chat tab is HIDDEN unless set true (Cowork and Code default on). Both of\n      #   # these keys need gateway >= 2.1.227 — on an older pin they fail boot.\n      #   chatTabEnabled: true\n      #   chatAdvancedFileAnalysisEnabled: false  # no effect if permissions.deny blocks Bash\n      #   # These three need gateway >= 2.1.232. disabledBuiltinTools is UNIONED with\n      #   # the list derived from bare-tool-name permissions.deny above (so it can only\n      #   # disable more, never re-enable); coworkEgressAllowedHosts REPLACES the list\n      #   # derived from sandbox.network.allowedDomains. managedMcpServers HERE is\n      #   # Desktop-only and takes an ARRAY; to push MCP servers to CLI clients set\n      #   # managedMcpServers (an OBJECT keyed by server name) in the cli: block\n      #   # above instead, which needs 2.1.259+. Only the .mcp.json spelling\n      #   # mcpServers is rejected in a cli: block, at boot.\n      #   disabledBuiltinTools: [WebSearch]\n      #   coworkEgressAllowedHosts: [\"*.internal.example.com\"]\n      #   isDesktopExtensionEnabled: true\n      #   isDesktopExtensionSignatureRequired: true\n      #   isLocalDevMcpEnabled: false\n      #   disableAutoUpdates: false\n      #   autoUpdaterEnforcementHours: 72\n      #   banner: { enabled: true, text: \"Internal gateway build\", linkUrl: https://wiki.example.com/claude }\n\n# [LOCAL CHANGE] Internet-facing ALB: default-deny at the gateway too, in addition\n# to the ALB security group. Only the developer's public IP is admitted.\naccess_control:\n  allow_cidrs:\n    - 198.51.100.239/32\n\n# [LOCAL CHANGE] Admin API enabled: /v1/organizations/spend_limits (caps, spend-to-date, audit).\n# Both keys are injected from Secrets Manager by the task definition (same deploy as this block).\n# The read key is what the read-only console uses; the write key is for setting caps.\nadmin:\n  write_keys:\n    - { id: operator, key: \"${GATEWAY_ADMIN_WRITE_KEY}\" }\n  read_keys:\n    - { id: console, key: \"${GATEWAY_ADMIN_READ_KEY}\" }\n  blocked_message: \"Spend limit reached for this period. Contact the gateway operator to raise it.\"\n  group_limit_mode: min\n\n# Optional blocks, left commented:\n#\n# admin (reference):  enables /v1/organizations/spend_limits + per-developer spend caps\n#   write_keys:\n#     - { id: terraform, key: \"${GATEWAY_ADMIN_WRITE_KEY}\" }\n#   read_keys:\n#     - { id: reporting, key: \"${GATEWAY_ADMIN_READ_KEY}\" }\n#   # Both optional: admin_groups lets members of an IdP group call the admin API\n#   # with their session bearer token instead of an x-api-key; blocked_message is\n#   # appended to the 429 a capped developer sees. The admin block is validated\n#   # STRICTLY — an unknown key here fails the boot.\n#   admin_groups: [platform-finops]\n#   blocked_message: \"Contact platform-team@company-com.example to request a higher limit.\"\n#   # NOTE 1: enabling admin makes Postgres hold durable spend + audit + PII. Harden\n#   # RDS (backups, deletion protection, multi-AZ) — see the README \"Productionising\".\n#   # NOTE 2: uncommenting this is NOT sufficient on its own. The ${...} keys are\n#   # expanded by the gateway at boot from the task definition's env, so the two\n#   # secrets must be minted and injected in the SAME deploy or the container\n#   # crash-loops with \"undefined env var in config\". Full steps: README §5.\n#\n# Model catalog. Each id maps to a GLOBAL cross-region inference profile\n# (global.anthropic.*), which resolves from ANY Bedrock region — so this config is\n# region-agnostic. For data residency, swap global. for a geo profile (us./eu./au.,\n# and jp. for some models — geo coverage varies per model) and confirm the\n# exact id per model with `aws bedrock list-inference-profiles`\n# (see the README \"Regions & data residency\"). Claude Haiku 4.5 has no short alias —\n# it uses the dated profile id. For provisioned throughput, point `bedrock:` at the PT ARN.\n#\n# Claude Fable 5 is opt-in: on Bedrock it requires a non-default data retention mode\n# that isn't enabled in every region, so it 400s (\"data retention mode 'default' is\n# not available for this model\") where the default three deploy cleanly. To add it,\n# enable the retention prereq for your region, uncomment it in availableModels above,\n# and uncomment the entry below.\n# [LOCAL CHANGE] US geo inference profiles (us.*) instead of global.*: requests\n# stay in us-east-1 / us-east-2 / us-west-2. All four profiles verified ACTIVE.\n# Fable 5 additionally needs the account's Bedrock data retention mode set to\n# aws_review in us-east-1 (see data-retention docs).\nmodels:\n  - id: claude-opus-5-5\n    label: Claude Opus 5.5\n    upstream_model:\n      bedrock: us.anthropic.claude-opus-5-5\n  - id: claude-opus-5\n    label: Claude Opus 5\n    upstream_model:\n      bedrock: us.anthropic.claude-opus-5\n  - id: claude-fable-5\n    label: Claude Fable 5\n    upstream_model:\n      bedrock: us.anthropic.claude-fable-5\n  - id: claude-haiku-4-5\n    label: Claude Haiku 4.5\n    upstream_model:\n      bedrock: us.anthropic.claude-haiku-4-5-20251001-v1:0\n",
+  "propagation": {
+    "bySection": {
+      "listen": "redeploy",
+      "oidc": "redeploy",
+      "session": "redeploy",
+      "store": "redeploy",
+      "upstreams": "redeploy",
+      "models": "redeploy",
+      "managed.policies": "redeploy",
+      "telemetry": "redeploy",
+      "access_control": "redeploy",
+      "limits": "redeploy",
+      "timeouts": "redeploy",
+      "rate_limits": "redeploy",
+      "admin": "redeploy",
+      "enforcement": "redeploy",
+      "pricing": "redeploy",
+      "spend_limits": "live",
+      "alb.ingress": "redeploy-cdk",
+      "alb.cert": "redeploy-cdk",
+      "alb.dns": "redeploy-cdk",
+      "client.bootstrapUrl": "mdm",
+      "client.forceLogin": "mdm",
+      "client.parentSettingsBehavior": "mdm"
+    },
+    "legend": {
+      "live": "Takes effect immediately via the gateway admin API",
+      "redeploy": "Requires rebuilding/redeploying the gateway image (gateway.yaml is baked in)",
+      "redeploy-cdk": "Requires a CDK deploy of the gateway stack",
+      "mdm": "Device-resident; delivered by MDM or a local file, not by the gateway"
+    }
+  }
+}

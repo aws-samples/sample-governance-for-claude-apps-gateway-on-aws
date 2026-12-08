@@ -1,0 +1,123 @@
+{
+  "entries": [
+    {
+      "versionId": "c3C9jAKmnO.Qzdx5IgLTXgv0nUaBIUAF",
+      "uploadedAt": "2026-10-01T16:06:34.000Z",
+      "size": 18826,
+      "isLatest": true,
+      "sha256": "ddde4f4d44c45eb50df9ce7e81a66361dd40e71aaaadeaeaadf234bfd517df34",
+      "hash12": "ddde4f4d44c4",
+      "imageTag": "2.1.274-ddde4f4d44c4",
+      "builtAt": "2026-10-01T15:57:47.157Z",
+      "taskDefRevisions": [
+        {
+          "revision": 3,
+          "registeredAt": "2026-10-01T16:00:27.469Z"
+        }
+      ],
+      "deployedAt": "2026-10-01T16:00:27.469Z",
+      "running": true,
+      "summary": {
+        "models": [
+          "claude-opus-5-5→us.anthropic.claude-opus-5-5",
+          "claude-opus-5→us.anthropic.claude-opus-5",
+          "claude-fable-5→us.anthropic.claude-fable-5",
+          "claude-haiku-4-5→us.anthropic.claude-haiku-4-5-20251001-v1:0"
+        ],
+        "availableModels": [
+          "claude-opus-5-5",
+          "claude-opus-5",
+          "claude-fable-5",
+          "claude-haiku-4-5"
+        ],
+        "allowCidrs": [
+          "198.51.100.239/32"
+        ],
+        "policies": 1,
+        "admin": true,
+        "upstreams": [
+          "bedrock:us-east-1"
+        ]
+      }
+    },
+    {
+      "versionId": "0CKKGvrdYMNvJzwjXQK0qbHdvr0Nttn3",
+      "uploadedAt": "2026-10-01T15:56:26.000Z",
+      "size": 18268,
+      "isLatest": false,
+      "sha256": "1df25245efa37936fd1feec9bc44155d83a67eb447dbaed06d557b72204b4858",
+      "hash12": "1df25245efa3",
+      "imageTag": "2.1.274-1df25245efa3",
+      "builtAt": "2026-10-01T02:28:47.701Z",
+      "taskDefRevisions": [
+        {
+          "revision": 2,
+          "registeredAt": "2026-10-01T02:30:03.531Z"
+        }
+      ],
+      "deployedAt": "2026-10-01T02:30:03.531Z",
+      "running": false,
+      "summary": {
+        "models": [
+          "claude-opus-5-5→us.anthropic.claude-opus-5-5",
+          "claude-opus-5→us.anthropic.claude-opus-5",
+          "claude-fable-5→us.anthropic.claude-fable-5",
+          "claude-haiku-4-5→us.anthropic.claude-haiku-4-5-20251001-v1:0"
+        ],
+        "availableModels": [
+          "claude-opus-5-5",
+          "claude-opus-5",
+          "claude-fable-5",
+          "claude-haiku-4-5"
+        ],
+        "allowCidrs": [
+          "198.51.100.239/32"
+        ],
+        "policies": 1,
+        "admin": false,
+        "upstreams": [
+          "bedrock:us-east-1"
+        ]
+      }
+    },
+    {
+      "versionId": "5wgp9qUC8lhUZg91a2j72PckwcKlPRHb",
+      "uploadedAt": "2026-10-01T15:56:25.000Z",
+      "size": 17832,
+      "isLatest": false,
+      "sha256": "4404b51018a6d7862550061d61453b4d661eb3efbb344f0e913be8a763d05876",
+      "hash12": "4404b51018a6",
+      "imageTag": "2.1.274-4404b51018a6",
+      "builtAt": "2026-10-01T01:38:06.326Z",
+      "taskDefRevisions": [
+        {
+          "revision": 1,
+          "registeredAt": "2026-10-01T01:46:24.098Z"
+        }
+      ],
+      "deployedAt": "2026-10-01T01:46:24.098Z",
+      "running": false,
+      "summary": {
+        "models": [
+          "claude-opus-5→global.anthropic.claude-opus-5",
+          "claude-sonnet-5→global.anthropic.claude-sonnet-5",
+          "claude-haiku-4-5→global.anthropic.claude-haiku-4-5-20251001-v1:0"
+        ],
+        "availableModels": [
+          "claude-opus-5",
+          "claude-sonnet-5",
+          "claude-haiku-4-5"
+        ],
+        "allowCidrs": [
+          "198.51.100.239/32"
+        ],
+        "policies": 1,
+        "admin": false,
+        "upstreams": [
+          "bedrock:us-east-1"
+        ]
+      }
+    }
+  ],
+  "source": "s3://claude-gateway-console-config-123456789012/gateway.yaml"
+}

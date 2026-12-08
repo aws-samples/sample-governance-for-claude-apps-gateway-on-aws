@@ -1,0 +1,233 @@
+{
+  "note": "AWS/Bedrock metrics are account-wide per model, not per user. Token counts here come from Bedrock, independent of the gateway.",
+  "perModel": [
+    {
+      "id": "claude-opus-5-5",
+      "profileId": "us.anthropic.claude-opus-5-5",
+      "invocations": 369,
+      "throttles": 0,
+      "inputTokens": 464680,
+      "outputTokens": 625602,
+      "avgLatencyMs": 6569.065253033239,
+      "series": [
+        {
+          "t": "2026-10-01T01:51:00.000Z",
+          "v": 2
+        },
+        {
+          "t": "2026-10-01T02:51:00.000Z",
+          "v": 35
+        },
+        {
+          "t": "2026-10-01T03:51:00.000Z",
+          "v": 73
+        },
+        {
+          "t": "2026-10-01T12:51:00.000Z",
+          "v": 32
+        },
+        {
+          "t": "2026-10-01T13:51:00.000Z",
+          "v": 83
+        },
+        {
+          "t": "2026-10-01T14:51:00.000Z",
+          "v": 78
+        },
+        {
+          "t": "2026-10-01T15:51:00.000Z",
+          "v": 44
+        },
+        {
+          "t": "2026-10-01T17:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-01T18:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-01T19:51:00.000Z",
+          "v": 2
+        },
+        {
+          "t": "2026-10-01T20:51:00.000Z",
+          "v": 2
+        },
+        {
+          "t": "2026-10-01T21:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-02T15:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-02T19:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-02T20:51:00.000Z",
+          "v": 3
+        },
+        {
+          "t": "2026-10-03T18:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-03T20:51:00.000Z",
+          "v": 4
+        },
+        {
+          "t": "2026-10-04T19:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-04T22:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-05T01:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-05T02:51:00.000Z",
+          "v": 2
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5",
+      "profileId": "us.anthropic.claude-opus-5",
+      "invocations": 188,
+      "throttles": 0,
+      "inputTokens": 71399,
+      "outputTokens": 227370,
+      "avgLatencyMs": 17405.55136460033,
+      "series": [
+        {
+          "t": "2026-10-01T01:51:00.000Z",
+          "v": 47
+        },
+        {
+          "t": "2026-10-01T02:51:00.000Z",
+          "v": 67
+        },
+        {
+          "t": "2026-10-05T02:51:00.000Z",
+          "v": 74
+        }
+      ]
+    },
+    {
+      "id": "claude-fable-5",
+      "profileId": "us.anthropic.claude-fable-5",
+      "invocations": 173,
+      "throttles": 0,
+      "inputTokens": 16945,
+      "outputTokens": 195643,
+      "avgLatencyMs": 13676.049194571488,
+      "series": [
+        {
+          "t": "2026-10-01T01:51:00.000Z",
+          "v": 4
+        },
+        {
+          "t": "2026-10-01T15:51:00.000Z",
+          "v": 26
+        },
+        {
+          "t": "2026-10-01T16:51:00.000Z",
+          "v": 38
+        },
+        {
+          "t": "2026-10-01T17:51:00.000Z",
+          "v": 4
+        },
+        {
+          "t": "2026-10-02T19:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-05T01:51:00.000Z",
+          "v": 79
+        },
+        {
+          "t": "2026-10-05T02:51:00.000Z",
+          "v": 21
+        }
+      ]
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "profileId": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "invocations": 7,
+      "throttles": 0,
+      "inputTokens": 1111,
+      "outputTokens": 1128,
+      "avgLatencyMs": 2009,
+      "series": [
+        {
+          "t": "2026-10-01T01:51:00.000Z",
+          "v": 2
+        },
+        {
+          "t": "2026-10-01T02:51:00.000Z",
+          "v": 1
+        },
+        {
+          "t": "2026-10-05T01:51:00.000Z",
+          "v": 2
+        },
+        {
+          "t": "2026-10-05T02:51:00.000Z",
+          "v": 2
+        }
+      ]
+    }
+  ],
+  "quotas": [
+    {
+      "name": "Cross-region model inference tokens per minute for Anthropic Claude Opus 4.6 V1",
+      "value": 3000000,
+      "unit": "None",
+      "adjustable": true
+    },
+    {
+      "name": "Global cross-region model inference requests per minute for Anthropic Claude Sonnet 4.6",
+      "value": 10000,
+      "unit": "None",
+      "adjustable": true
+    },
+    {
+      "name": "Cross-region model inference requests per minute for Anthropic Claude Haiku 4.5",
+      "value": 10000,
+      "unit": "None",
+      "adjustable": true
+    },
+    {
+      "name": "Records per batch inference job for Claude Opus 4.5",
+      "value": 100000,
+      "unit": "None",
+      "adjustable": true
+    },
+    {
+      "name": "(Model customization) Sum of training and validation records for a Claude 3-5-Haiku v1 Fine-tuning job",
+      "value": 10000,
+      "unit": "None",
+      "adjustable": true
+    },
+    {
+      "name": "Batch inference job size (in GB) for Claude Sonnet 4.5",
+      "value": 5,
+      "unit": "None",
+      "adjustable": false
+    },
+    {
+      "name": "[bedrock-mantle endpoint] Output tokens per minute for Claude Fable 5",
+      "value": 200000,
+      "unit": "None",
+      "adjustable": true
+    }
+  ]
+}

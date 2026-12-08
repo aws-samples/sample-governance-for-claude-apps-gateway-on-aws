@@ -1,0 +1,391 @@
+{
+  "policyIndex": 0,
+  "source": "s3://claude-gateway-console-config-123456789012/gateway.yaml",
+  "entries": [
+    {
+      "versionId": "c3C9jAKmnO.Qzdx5IgLTXgv0nUaBIUAF",
+      "uploadedAt": "2026-10-01T16:06:34.000Z",
+      "hash12": "ddde4f4d44c4",
+      "imageTag": "2.1.274-ddde4f4d44c4",
+      "running": true,
+      "deployedAt": "2026-10-01T16:00:27.469Z",
+      "present": true,
+      "changed": false,
+      "added": 0,
+      "removed": 0,
+      "lines": [
+        {
+          "t": " ",
+          "l": "match: {}",
+          "an": 1,
+          "bn": 1
+        },
+        {
+          "t": " ",
+          "l": "cli:",
+          "an": 2,
+          "bn": 2
+        },
+        {
+          "t": " ",
+          "l": "  availableModels:",
+          "an": 3,
+          "bn": 3
+        },
+        {
+          "t": " ",
+          "l": "    - claude-opus-5-5",
+          "an": 4,
+          "bn": 4
+        },
+        {
+          "t": " ",
+          "l": "    - claude-opus-5",
+          "an": 5,
+          "bn": 5
+        },
+        {
+          "t": " ",
+          "l": "    - claude-fable-5",
+          "an": 6,
+          "bn": 6
+        },
+        {
+          "t": " ",
+          "l": "    - claude-haiku-4-5",
+          "an": 7,
+          "bn": 7
+        },
+        {
+          "t": " ",
+          "l": "  enforceAvailableModels: true",
+          "an": 8,
+          "bn": 8
+        },
+        {
+          "t": " ",
+          "l": "desktop:",
+          "an": 9,
+          "bn": 9
+        },
+        {
+          "t": " ",
+          "l": "  modelDiscoveryEnabled: false",
+          "an": 10,
+          "bn": 10
+        },
+        {
+          "t": " ",
+          "l": "  chatTabEnabled: true",
+          "an": 11,
+          "bn": 11
+        },
+        {
+          "t": " ",
+          "l": "  coworkTabEnabled: true",
+          "an": 12,
+          "bn": 12
+        },
+        {
+          "t": " ",
+          "l": "  isClaudeCodeForDesktopEnabled: true",
+          "an": 13,
+          "bn": 13
+        },
+        {
+          "t": " ",
+          "l": "  isLocalDevMcpEnabled: false",
+          "an": 14,
+          "bn": 14
+        },
+        {
+          "t": " ",
+          "l": "  isDesktopExtensionEnabled: true",
+          "an": 15,
+          "bn": 15
+        },
+        {
+          "t": " ",
+          "l": "  isDesktopExtensionSignatureRequired: true",
+          "an": 16,
+          "bn": 16
+        },
+        {
+          "t": " ",
+          "l": "  banner:",
+          "an": 17,
+          "bn": 17
+        },
+        {
+          "t": " ",
+          "l": "    enabled: true",
+          "an": 18,
+          "bn": 18
+        },
+        {
+          "t": " ",
+          "l": "    text: Claude via apps gateway (Amazon Bedrock)",
+          "an": 19,
+          "bn": 19
+        },
+        {
+          "t": " ",
+          "l": "",
+          "an": 20,
+          "bn": 20
+        }
+      ],
+      "yaml": "match: {}\ncli:\n  availableModels:\n    - claude-opus-5-5\n    - claude-opus-5\n    - claude-fable-5\n    - claude-haiku-4-5\n  enforceAvailableModels: true\ndesktop:\n  modelDiscoveryEnabled: false\n  chatTabEnabled: true\n  coworkTabEnabled: true\n  isClaudeCodeForDesktopEnabled: true\n  isLocalDevMcpEnabled: false\n  isDesktopExtensionEnabled: true\n  isDesktopExtensionSignatureRequired: true\n  banner:\n    enabled: true\n    text: Claude via apps gateway (Amazon Bedrock)\n"
+    },
+    {
+      "versionId": "0CKKGvrdYMNvJzwjXQK0qbHdvr0Nttn3",
+      "uploadedAt": "2026-10-01T15:56:26.000Z",
+      "hash12": "1df25245efa3",
+      "imageTag": "2.1.274-1df25245efa3",
+      "running": false,
+      "deployedAt": "2026-10-01T02:30:03.531Z",
+      "present": true,
+      "changed": true,
+      "added": 2,
+      "removed": 1,
+      "lines": [
+        {
+          "t": " ",
+          "l": "match: {}",
+          "an": 1,
+          "bn": 1
+        },
+        {
+          "t": " ",
+          "l": "cli:",
+          "an": 2,
+          "bn": 2
+        },
+        {
+          "t": " ",
+          "l": "  availableModels:",
+          "an": 3,
+          "bn": 3
+        },
+        {
+          "t": "+",
+          "l": "    - claude-opus-5-5",
+          "bn": 4
+        },
+        {
+          "t": " ",
+          "l": "    - claude-opus-5",
+          "an": 4,
+          "bn": 5
+        },
+        {
+          "t": "-",
+          "l": "    - claude-sonnet-5",
+          "an": 5
+        },
+        {
+          "t": "+",
+          "l": "    - claude-fable-5",
+          "bn": 6
+        },
+        {
+          "t": " ",
+          "l": "    - claude-haiku-4-5",
+          "an": 6,
+          "bn": 7
+        },
+        {
+          "t": " ",
+          "l": "  enforceAvailableModels: true",
+          "an": 7,
+          "bn": 8
+        },
+        {
+          "t": " ",
+          "l": "desktop:",
+          "an": 8,
+          "bn": 9
+        },
+        {
+          "t": " ",
+          "l": "  modelDiscoveryEnabled: false",
+          "an": 9,
+          "bn": 10
+        },
+        {
+          "t": " ",
+          "l": "  chatTabEnabled: true",
+          "an": 10,
+          "bn": 11
+        },
+        {
+          "t": " ",
+          "l": "  coworkTabEnabled: true",
+          "an": 11,
+          "bn": 12
+        },
+        {
+          "t": " ",
+          "l": "  isClaudeCodeForDesktopEnabled: true",
+          "an": 12,
+          "bn": 13
+        },
+        {
+          "t": " ",
+          "l": "  isLocalDevMcpEnabled: false",
+          "an": 13,
+          "bn": 14
+        },
+        {
+          "t": " ",
+          "l": "  isDesktopExtensionEnabled: true",
+          "an": 14,
+          "bn": 15
+        },
+        {
+          "t": " ",
+          "l": "  isDesktopExtensionSignatureRequired: true",
+          "an": 15,
+          "bn": 16
+        },
+        {
+          "t": " ",
+          "l": "  banner:",
+          "an": 16,
+          "bn": 17
+        },
+        {
+          "t": " ",
+          "l": "    enabled: true",
+          "an": 17,
+          "bn": 18
+        },
+        {
+          "t": " ",
+          "l": "    text: Claude via apps gateway (Amazon Bedrock)",
+          "an": 18,
+          "bn": 19
+        },
+        {
+          "t": " ",
+          "l": "",
+          "an": 19,
+          "bn": 20
+        }
+      ],
+      "yaml": "match: {}\ncli:\n  availableModels:\n    - claude-opus-5-5\n    - claude-opus-5\n    - claude-fable-5\n    - claude-haiku-4-5\n  enforceAvailableModels: true\ndesktop:\n  modelDiscoveryEnabled: false\n  chatTabEnabled: true\n  coworkTabEnabled: true\n  isClaudeCodeForDesktopEnabled: true\n  isLocalDevMcpEnabled: false\n  isDesktopExtensionEnabled: true\n  isDesktopExtensionSignatureRequired: true\n  banner:\n    enabled: true\n    text: Claude via apps gateway (Amazon Bedrock)\n"
+    },
+    {
+      "versionId": "5wgp9qUC8lhUZg91a2j72PckwcKlPRHb",
+      "uploadedAt": "2026-10-01T15:56:25.000Z",
+      "hash12": "4404b51018a6",
+      "imageTag": "2.1.274-4404b51018a6",
+      "running": false,
+      "deployedAt": "2026-10-01T01:46:24.098Z",
+      "present": true,
+      "changed": true,
+      "added": 18,
+      "removed": 0,
+      "lines": [
+        {
+          "t": "+",
+          "l": "match: {}",
+          "bn": 1
+        },
+        {
+          "t": "+",
+          "l": "cli:",
+          "bn": 2
+        },
+        {
+          "t": "+",
+          "l": "  availableModels:",
+          "bn": 3
+        },
+        {
+          "t": "+",
+          "l": "    - claude-opus-5",
+          "bn": 4
+        },
+        {
+          "t": "+",
+          "l": "    - claude-sonnet-5",
+          "bn": 5
+        },
+        {
+          "t": "+",
+          "l": "    - claude-haiku-4-5",
+          "bn": 6
+        },
+        {
+          "t": "+",
+          "l": "  enforceAvailableModels: true",
+          "bn": 7
+        },
+        {
+          "t": "+",
+          "l": "desktop:",
+          "bn": 8
+        },
+        {
+          "t": "+",
+          "l": "  modelDiscoveryEnabled: false",
+          "bn": 9
+        },
+        {
+          "t": "+",
+          "l": "  chatTabEnabled: true",
+          "bn": 10
+        },
+        {
+          "t": "+",
+          "l": "  coworkTabEnabled: true",
+          "bn": 11
+        },
+        {
+          "t": "+",
+          "l": "  isClaudeCodeForDesktopEnabled: true",
+          "bn": 12
+        },
+        {
+          "t": "+",
+          "l": "  isLocalDevMcpEnabled: false",
+          "bn": 13
+        },
+        {
+          "t": "+",
+          "l": "  isDesktopExtensionEnabled: true",
+          "bn": 14
+        },
+        {
+          "t": "+",
+          "l": "  isDesktopExtensionSignatureRequired: true",
+          "bn": 15
+        },
+        {
+          "t": "+",
+          "l": "  banner:",
+          "bn": 16
+        },
+        {
+          "t": "+",
+          "l": "    enabled: true",
+          "bn": 17
+        },
+        {
+          "t": "+",
+          "l": "    text: Claude via apps gateway (Amazon Bedrock)",
+          "bn": 18
+        },
+        {
+          "t": " ",
+          "l": "",
+          "an": 1,
+          "bn": 19
+        }
+      ],
+      "yaml": "match: {}\ncli:\n  availableModels:\n    - claude-opus-5\n    - claude-sonnet-5\n    - claude-haiku-4-5\n  enforceAvailableModels: true\ndesktop:\n  modelDiscoveryEnabled: false\n  chatTabEnabled: true\n  coworkTabEnabled: true\n  isClaudeCodeForDesktopEnabled: true\n  isLocalDevMcpEnabled: false\n  isDesktopExtensionEnabled: true\n  isDesktopExtensionSignatureRequired: true\n  banner:\n    enabled: true\n    text: Claude via apps gateway (Amazon Bedrock)\n"
+    }
+  ],
+  "note": "Matched across versions by match rule. Secrets are redacted."
+}

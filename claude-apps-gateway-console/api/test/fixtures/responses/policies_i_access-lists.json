@@ -1,0 +1,213 @@
+[
+  {
+    "dimension": "Identity",
+    "allow": [
+      "domain:example.com"
+    ],
+    "deny": [],
+    "ask": [],
+    "lock": null,
+    "enforcement": "server",
+    "appliesTo": "sign-in",
+    "definedIn": [
+      "oidc.allowed_email_domains",
+      "oidc.allowed_groups"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "Inbound network",
+    "allow": [
+      "198.51.100.239/32"
+    ],
+    "deny": [],
+    "ask": [],
+    "lock": null,
+    "enforcement": "server",
+    "appliesTo": "gateway",
+    "note": "Also enforced by the load balancer security group (ALB ingress changes are Redeploy via CDK)",
+    "definedIn": [
+      "access_control"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "Models",
+    "allow": [
+      "claude-opus-5-5",
+      "claude-opus-5",
+      "claude-fable-5",
+      "claude-haiku-4-5"
+    ],
+    "deny": [
+      "everything else → 400"
+    ],
+    "ask": [],
+    "lock": {
+      "key": "enforceAvailableModels",
+      "on": true
+    },
+    "enforcement": "server",
+    "appliesTo": "Code · Desktop",
+    "definedIn": [
+      "managed.policies[].cli.availableModels"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "Tools",
+    "allow": [],
+    "deny": [],
+    "ask": [],
+    "lock": {
+      "key": "allowManagedPermissionRulesOnly",
+      "on": false
+    },
+    "enforcement": "device",
+    "appliesTo": "Code · Desktop",
+    "definedIn": [
+      "cli.permissions",
+      "desktop.disabledBuiltinTools",
+      "desktop.builtinToolPolicy"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "Egress (tools)",
+    "allow": [],
+    "deny": [],
+    "ask": [],
+    "lock": {
+      "key": "allowManagedNetworkDomainsOnly",
+      "on": false
+    },
+    "enforcement": "device",
+    "appliesTo": "Code sandbox · Cowork · browser",
+    "note": "Empty: sandboxed tools reach the gateway host only",
+    "definedIn": [
+      "cli.sandbox.network.allowedDomains",
+      "desktop.coworkEgressAllowedHosts"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "Files",
+    "allow": [],
+    "deny": [],
+    "ask": [],
+    "lock": {
+      "key": "allowManagedReadPathsOnly",
+      "on": false
+    },
+    "enforcement": "device",
+    "appliesTo": "Code · Cowork",
+    "definedIn": [
+      "cli.sandbox.filesystem",
+      "desktop.allowedWorkspaceFolders"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "MCP servers",
+    "allow": [],
+    "deny": [
+      "user-added local servers"
+    ],
+    "ask": [],
+    "lock": {
+      "key": "allowManagedMcpServersOnly",
+      "on": false
+    },
+    "enforcement": "device",
+    "appliesTo": "Code · Desktop",
+    "definedIn": [
+      "cli.managedMcpServers",
+      "cli.allowedMcpServers",
+      "cli.deniedMcpServers",
+      "desktop.managedMcpServers",
+      "desktop.isLocalDevMcpEnabled"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "Plugins & marketplaces",
+    "allow": [],
+    "deny": [],
+    "ask": [],
+    "lock": {
+      "key": "strictKnownMarketplaces",
+      "on": false
+    },
+    "enforcement": "device",
+    "appliesTo": "Code · Desktop",
+    "definedIn": [
+      "cli.strictKnownMarketplaces",
+      "desktop.allowedPluginMarketplaces",
+      "desktop.orgPluginSettings"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "Hooks",
+    "allow": [],
+    "deny": [],
+    "ask": [],
+    "lock": {
+      "key": "allowManagedHooksOnly",
+      "on": false
+    },
+    "enforcement": "device",
+    "appliesTo": "Code",
+    "note": "Pushed hooks require a one-time user approval",
+    "definedIn": [
+      "cli.hooks"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "Desktop extensions",
+    "allow": [
+      "enabled"
+    ],
+    "deny": [],
+    "ask": [],
+    "lock": {
+      "key": "isDesktopExtensionSignatureRequired",
+      "on": true
+    },
+    "enforcement": "device",
+    "appliesTo": "Desktop",
+    "definedIn": [
+      "desktop.isDesktopExtensionEnabled",
+      "desktop.isDesktopExtensionSignatureRequired"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "SSH hosts",
+    "allow": [],
+    "deny": [],
+    "ask": [],
+    "lock": null,
+    "enforcement": "device",
+    "appliesTo": "Desktop Code tab",
+    "definedIn": [
+      "desktop.sshHostAllowlist"
+    ],
+    "propagation": "redeploy"
+  },
+  {
+    "dimension": "Providers",
+    "allow": [],
+    "deny": [],
+    "ask": [],
+    "lock": null,
+    "enforcement": "mdm",
+    "appliesTo": "device-resident",
+    "note": "allowedProviders / forceLogin* are MDM-only keys; not deliverable by the gateway",
+    "definedIn": [
+      "managed-settings.json (device)"
+    ],
+    "propagation": "mdm"
+  }
+]

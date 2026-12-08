@@ -1,0 +1,41 @@
+[
+  {
+    "id": "healthz",
+    "label": "ALB health check",
+    "status": "ok",
+    "detail": "2/2 targets healthy · /healthz",
+    "uptime24h": 1
+  },
+  {
+    "id": "readyz",
+    "label": "ECS tasks",
+    "status": "ok",
+    "detail": "2/2 tasks running · rollout completed"
+  },
+  {
+    "id": "oidc",
+    "label": "OIDC issuer",
+    "status": "ok",
+    "detail": "cognito-idp.us-east-1.amazonaws.com · discovery 200",
+    "ms": 163
+  },
+  {
+    "id": "postgres",
+    "label": "Postgres (RDS)",
+    "status": "ok",
+    "detail": "available · db.t4g.micro · postgres 16.13"
+  },
+  {
+    "id": "adot",
+    "label": "ADOT collector",
+    "status": "ok",
+    "detail": "otel-collector · aws-otel-collector:latest · non-essential"
+  },
+  {
+    "id": "upstream",
+    "label": "Bedrock (upstream)",
+    "status": "ok",
+    "detail": "15 Anthropic models listed in us-east-1",
+    "ms": 124
+  }
+]

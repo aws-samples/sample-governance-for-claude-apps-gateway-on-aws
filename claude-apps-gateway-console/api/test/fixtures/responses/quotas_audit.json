@@ -1,0 +1,22 @@
+{
+  "available": true,
+  "rows": [],
+  "hasMore": false,
+  "page": 1,
+  "limit": 25,
+  "pageCount": 1,
+  "total": 0,
+  "all": 0,
+  "counts": {
+    "all": 0,
+    "set": 0,
+    "changed": 0,
+    "removed": 0
+  },
+  "action": "all",
+  "period": null,
+  "who": null,
+  "entryPage": null,
+  "truncated": false,
+  "walkedAt": "2026-10-03T20:30:00.000Z"
+}

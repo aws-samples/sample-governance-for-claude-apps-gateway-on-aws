@@ -1,0 +1,110 @@
+{
+  "models": [
+    {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "upstreamModel": {
+        "bedrock": "us.anthropic.claude-opus-5-5"
+      },
+      "exposedByPolicies": [
+        0
+      ],
+      "isDefaultFor": [
+        0
+      ],
+      "profileScope": "us",
+      "profile": {
+        "status": "ACTIVE",
+        "regions": [
+          "us-east-1",
+          "us-east-2",
+          "us-west-2"
+        ]
+      },
+      "iamDecision": "allowed",
+      "retentionRequirement": "default",
+      "retentionSatisfied": true
+    },
+    {
+      "id": "claude-opus-5",
+      "label": "Claude Opus 5",
+      "upstreamModel": {
+        "bedrock": "us.anthropic.claude-opus-5"
+      },
+      "exposedByPolicies": [
+        0
+      ],
+      "isDefaultFor": [],
+      "profileScope": "us",
+      "profile": {
+        "status": "ACTIVE",
+        "regions": [
+          "us-east-1",
+          "us-east-2",
+          "us-west-2"
+        ]
+      },
+      "iamDecision": "allowed",
+      "retentionRequirement": "default",
+      "retentionSatisfied": true
+    },
+    {
+      "id": "claude-fable-5",
+      "label": "Claude Fable 5",
+      "upstreamModel": {
+        "bedrock": "us.anthropic.claude-fable-5"
+      },
+      "exposedByPolicies": [
+        0
+      ],
+      "isDefaultFor": [],
+      "profileScope": "us",
+      "profile": {
+        "status": "ACTIVE",
+        "regions": [
+          "us-east-1",
+          "us-east-2",
+          "us-west-2"
+        ]
+      },
+      "iamDecision": "allowed",
+      "retentionRequirement": "aws_review",
+      "retentionSatisfied": null
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "label": "Claude Haiku 4.5",
+      "upstreamModel": {
+        "bedrock": "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+      },
+      "exposedByPolicies": [
+        0
+      ],
+      "isDefaultFor": [],
+      "profileScope": "us",
+      "profile": {
+        "status": "ACTIVE",
+        "regions": [
+          "us-east-1",
+          "us-east-2",
+          "us-west-2"
+        ]
+      },
+      "iamDecision": "allowed",
+      "retentionRequirement": "default",
+      "retentionSatisfied": true
+    }
+  ],
+  "accountRetention": {
+    "mode": null,
+    "note": "SDK lacks GetAccountDataRetention; see Bedrock console → Data retention"
+  },
+  "autoIncludeBuiltinModels": false,
+  "upstreams": [
+    {
+      "provider": "bedrock",
+      "region": "us-east-1",
+      "auth": "default-credential-chain"
+    }
+  ]
+}

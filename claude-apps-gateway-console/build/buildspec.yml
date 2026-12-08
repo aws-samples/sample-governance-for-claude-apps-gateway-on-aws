@@ -1,0 +1,7 @@
+# The console's CodeBuild project (ClaudeConsoleStack): one script, one build at a time. Inputs come as environment
+# variables per build (MODE, CONFIG_VERSION_ID | CHECK_KEY, CHECK_IMAGE, CHECK_ENV_B64, …); see build.sh.
+version: 0.2
+phases:
+  build:
+    commands:
+      - bash build.sh

@@ -1,0 +1,115 @@
+{
+  "level": [
+    {
+      "v": "info",
+      "n": 1418
+    },
+    {
+      "v": "warn",
+      "n": 82
+    }
+  ],
+  "evt": [
+    {
+      "v": "inference",
+      "n": 872
+    },
+    {
+      "v": "desktop_bootstrap.serve",
+      "n": 458
+    },
+    {
+      "v": "session.refresh",
+      "n": 90
+    },
+    {
+      "v": "auth.denied",
+      "n": 61
+    },
+    {
+      "v": "config.load",
+      "n": 8
+    },
+    {
+      "v": "device.authorize",
+      "n": 5
+    },
+    {
+      "v": "device.verify",
+      "n": 3
+    },
+    {
+      "v": "session.mint",
+      "n": 2
+    },
+    {
+      "v": "admin.denied",
+      "n": 1
+    }
+  ],
+  "status": [
+    {
+      "v": "200",
+      "n": 688
+    },
+    {
+      "v": "501",
+      "n": 164
+    },
+    {
+      "v": "400",
+      "n": 19
+    },
+    {
+      "v": "403",
+      "n": 1
+    }
+  ],
+  "model": [
+    {
+      "v": "claude-opus-5-5",
+      "n": 479
+    },
+    {
+      "v": "claude-opus-5",
+      "n": 217
+    },
+    {
+      "v": "claude-fable-5",
+      "n": 168
+    },
+    {
+      "v": "claude-haiku-4-5",
+      "n": 7
+    }
+  ],
+  "upstream": [
+    {
+      "v": "bedrock",
+      "n": 871
+    }
+  ],
+  "ip": [
+    {
+      "v": "198.51.100.239",
+      "n": 162
+    }
+  ],
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter ispresent(evt) | stats count() as n by evt, status, model, upstream",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter ispresent(evt) and (evt in [\"auth.denied\",\"access.denied\",\"desktop_bootstrap.denied\",\"spend.blocked\",\"admin.denied\"] or (status >= 400 and path != \"/v1/messages/count_tokens\")) | stats count() as n",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter ispresent(evt) and ispresent(client_ip) | stats count() as n by client_ip | sort n desc | limit 10",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

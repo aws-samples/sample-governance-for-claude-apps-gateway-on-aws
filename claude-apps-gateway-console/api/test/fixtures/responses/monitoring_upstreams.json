@@ -1,0 +1,77 @@
+{
+  "primary": "bedrock",
+  "total": 707,
+  "shares": [
+    {
+      "upstream": "bedrock",
+      "n": 707,
+      "share": 1,
+      "errors": 0
+    }
+  ],
+  "failovers": 0,
+  "failoverNote": "Single upstream configured; failover cannot occur.",
+  "bin": "1h",
+  "series": [
+    {
+      "t": "2026-10-01 02:00:00.000",
+      "bedrock": 69
+    },
+    {
+      "t": "2026-10-01 03:00:00.000",
+      "bedrock": 102
+    },
+    {
+      "t": "2026-10-01 04:00:00.000",
+      "bedrock": 53
+    },
+    {
+      "t": "2026-10-01 12:00:00.000",
+      "bedrock": 9
+    },
+    {
+      "t": "2026-10-01 13:00:00.000",
+      "bedrock": 23
+    },
+    {
+      "t": "2026-10-01 14:00:00.000",
+      "bedrock": 104
+    },
+    {
+      "t": "2026-10-01 15:00:00.000",
+      "bedrock": 70
+    },
+    {
+      "t": "2026-10-01 16:00:00.000",
+      "bedrock": 57
+    },
+    {
+      "t": "2026-10-01 17:00:00.000",
+      "bedrock": 42
+    },
+    {
+      "t": "2026-10-05 01:00:00.000",
+      "bedrock": 6
+    },
+    {
+      "t": "2026-10-05 02:00:00.000",
+      "bedrock": 89
+    },
+    {
+      "t": "2026-10-05 03:00:00.000",
+      "bedrock": 83
+    }
+  ],
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"inference\" and path = \"/v1/messages\" and ispresent(upstream) | stats count() as n, sum(status>=500) as errors, sum(status<400) as okN by upstream | sort n desc",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"inference\" and path = \"/v1/messages\" and ispresent(upstream) | stats count() as n by bin(1h) as t, upstream | sort t asc",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

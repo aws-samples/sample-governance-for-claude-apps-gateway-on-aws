@@ -1,0 +1,80 @@
+{
+  "DescribeStacksCommand:{\"StackName\":\"ClaudeGatewayStack\"}": {
+    "Stacks": [
+      {
+        "StackId": "arn:aws:cloudformation:us-east-1:123456789012:stack/ClaudeGatewayStack/00000000-0000-0000-0000-da4d97aaea04",
+        "StackName": "ClaudeGatewayStack",
+        "ChangeSetId": "arn:aws:cloudformation:us-east-1:123456789012:changeSet/cdk-deploy-change-set/b0facb79-019f-4c31-88d5-8c3576808ac4",
+        "Description": "Claude apps gateway on ECS Fargate with Amazon Bedrock (worked example)",
+        "Parameters": [
+          {
+            "ParameterKey": "BootstrapVersion",
+            "ParameterValue": "/cdk-bootstrap/hnb659fds/version",
+            "ResolvedValue": "27"
+          }
+        ],
+        "CreationTime": {
+          "__date": "2026-10-01T01:35:00.208Z"
+        },
+        "LastUpdatedTime": {
+          "__date": "2026-10-01T15:59:41.860Z"
+        },
+        "RollbackConfiguration": {},
+        "StackStatus": "UPDATE_COMPLETE",
+        "DisableRollback": false,
+        "NotificationARNs": [],
+        "Capabilities": [
+          "CAPABILITY_IAM",
+          "CAPABILITY_NAMED_IAM",
+          "CAPABILITY_AUTO_EXPAND"
+        ],
+        "Outputs": [
+          {
+            "OutputKey": "TaskRoleArn",
+            "OutputValue": "arn:aws:iam::123456789012:role/ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063"
+          },
+          {
+            "OutputKey": "OAuthRedirectUri",
+            "OutputValue": "https://claude-gateway.example.com/oauth/callback",
+            "Description": "Register this redirect URI on your OIDC client"
+          },
+          {
+            "OutputKey": "GatewayLoadBalancerDNS57B83318",
+            "OutputValue": "claude-gateway-alb-EXAMPLE-359555908.us-east-1.elb.amazonaws.com"
+          },
+          {
+            "OutputKey": "GatewayServiceURLED74D286",
+            "OutputValue": "https://claude-gateway.example.com"
+          },
+          {
+            "OutputKey": "AlbDnsName",
+            "OutputValue": "claude-gateway-alb-EXAMPLE-359555908.us-east-1.elb.amazonaws.com"
+          },
+          {
+            "OutputKey": "EcrRepositoryUri",
+            "OutputValue": "123456789012.dkr.ecr.us-east-1.amazonaws.com/claude-gateway"
+          },
+          {
+            "OutputKey": "PublicUrl",
+            "OutputValue": "https://claude-gateway.example.com"
+          },
+          {
+            "OutputKey": "RdsEndpoint",
+            "OutputValue": "claudegatewaystack-db5d02a0a9-exampled7709.cexample57cb6.us-east-1.rds.amazonaws.com"
+          },
+          {
+            "OutputKey": "CertFingerprintHint",
+            "OutputValue": "openssl s_client -connect claude-gateway.example.com:443 -servername claude-gateway.example.com | openssl x509 -noout -fingerprint -sha256",
+            "Description": "Run this to get the cert SHA-256 to publish to developers (the CLI pins it)"
+          }
+        ],
+        "RoleARN": "arn:aws:iam::123456789012:role/cdk-hnb659fds-cfn-exec-role-123456789012-us-east-1",
+        "Tags": [],
+        "EnableTerminationProtection": false,
+        "DriftInformation": {
+          "StackDriftStatus": "NOT_CHECKED"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "ts": "2026-10-05T00:51:48.713Z",
+    "stream": "gateway/web/00000000105ff3a3920856778156b72e",
+    "message": "[gateway] 2026-10-05T00:51:48.713Z info admin GET /v1/organizations/spend_limits/effective -> 200 (req_7e1ad0a976764e49b6fe880b48e5eac1)"
+  },
+  {
+    "ts": "2026-10-05T00:52:50.014Z",
+    "stream": "gateway/web/00000000bbc03341ffb43cdf18bbc98b",
+    "message": "[gateway] 2026-10-05T00:52:50.013Z info admin GET /v1/organizations/spend_limits/effective -> 200 (req_93bd1e9912144de4bfba24142b053e84)"
+  },
+  {
+    "ts": "2026-10-05T00:53:51.330Z",
+    "stream": "gateway/web/00000000105ff3a3920856778156b72e",
+    "message": "[gateway] 2026-10-05T00:53:51.329Z info admin GET /v1/organizations/spend_limits/effective -> 200 (req_f50ea1abec8a40c8941a458725357172)"
+  },
+  {
+    "ts": "2026-10-05T00:54:52.624Z",
+    "stream": "gateway/web/00000000bbc03341ffb43cdf18bbc98b",
+    "message": "[gateway] 2026-10-05T00:54:52.624Z info admin GET /v1/organizations/spend_limits/effective -> 200 (req_c6d237c44bd84dc88c34b8f1b0925beb)"
+  }
+]

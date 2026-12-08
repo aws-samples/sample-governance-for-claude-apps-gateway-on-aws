@@ -1,0 +1,13 @@
+# The maintainers' pre-bump drift checklist and its tooling, both local-only.
+# Anthropic's config reference and CHANGELOG are the source of truth for per-feature
+# version gates, so the example links them rather than keeping a copy that goes stale.
+# (Anchored: /scripts/ does not affect the tracked cdk/scripts/.)
+/docs/upstream-watch.md
+/scripts/
+
+# Architecture decision records are kept local to the maintainers' repo, not
+# shipped with the example. Rationale lives inline in the docs and comments.
+/docs/adr/
+# Local-only telemetry test scratch — never shipped with the example.
+/local-test/
+/test-direct-otlp/

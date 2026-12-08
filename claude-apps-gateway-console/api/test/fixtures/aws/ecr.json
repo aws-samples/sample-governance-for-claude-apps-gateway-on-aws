@@ -1,0 +1,78 @@
+{
+  "DescribeImagesCommand:{\"repositoryName\":\"claude-gateway\"}": {
+    "imageDetails": [
+      {
+        "artifactMediaType": "application/vnd.docker.container.image.v1+json",
+        "imageDigest": "sha256:e6a8c423e93db62c33c5482db67a968fc16b99630184b2745b52573e6a9dc170",
+        "imageManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "imagePushedAt": {
+          "__date": "2026-10-01T15:57:47.157Z"
+        },
+        "imageSizeInBytes": 112459221,
+        "imageTags": [
+          "2.1.274-ddde4f4d44c4"
+        ],
+        "lastRecordedPullTime": {
+          "__date": "2026-10-01T16:01:01.324Z"
+        },
+        "registryId": "123456789012",
+        "repositoryName": "claude-gateway"
+      },
+      {
+        "artifactMediaType": "application/vnd.docker.container.image.v1+json",
+        "imageDigest": "sha256:2894bcc36c9b05925448df0719677d108f46274b62e4b02753a86177601dfb55",
+        "imageManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "imagePushedAt": {
+          "__date": "2026-10-01T02:28:47.701Z"
+        },
+        "imageSizeInBytes": 112459042,
+        "imageTags": [
+          "2.1.274-1df25245efa3"
+        ],
+        "lastRecordedPullTime": {
+          "__date": "2026-10-01T02:30:45.331Z"
+        },
+        "registryId": "123456789012",
+        "repositoryName": "claude-gateway"
+      },
+      {
+        "artifactMediaType": "application/vnd.docker.container.image.v1+json",
+        "imageDigest": "sha256:c49a879f49974063db76e7979e79552866af9b9f89bd0cb4d59de8dd4f08bef4",
+        "imageManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "imagePushedAt": {
+          "__date": "2026-10-01T01:38:06.326Z"
+        },
+        "imageSizeInBytes": 112458892,
+        "imageTags": [
+          "2.1.274-4404b51018a6"
+        ],
+        "lastRecordedPullTime": {
+          "__date": "2026-10-01T02:11:38.336Z"
+        },
+        "registryId": "123456789012",
+        "repositoryName": "claude-gateway"
+      }
+    ]
+  },
+  "DescribeImagesCommand:{\"repositoryName\":\"claude-gateway\",\"imageIds\":[{\"imageTag\":\"2.1.274-ddde4f4d44c4\"}]}": {
+    "imageDetails": [
+      {
+        "artifactMediaType": "application/vnd.docker.container.image.v1+json",
+        "imageDigest": "sha256:e6a8c423e93db62c33c5482db67a968fc16b99630184b2745b52573e6a9dc170",
+        "imageManifestMediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "imagePushedAt": {
+          "__date": "2026-10-01T15:57:47.157Z"
+        },
+        "imageSizeInBytes": 112459221,
+        "imageTags": [
+          "2.1.274-ddde4f4d44c4"
+        ],
+        "lastRecordedPullTime": {
+          "__date": "2026-10-01T16:01:01.324Z"
+        },
+        "registryId": "123456789012",
+        "repositoryName": "claude-gateway"
+      }
+    ]
+  }
+}

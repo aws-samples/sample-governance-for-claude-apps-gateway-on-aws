@@ -1,0 +1,40 @@
+{
+  "FilterLogEventsCommand:{\"logGroupName\":\"/claude-gateway/gateway\",\"startTime\":1791161487346,\"filterPattern\":\"\\\"[gateway]\\\"\",\"limit\":200}": {
+    "events": [
+      {
+        "eventId": "39944236415224301659090530276380463031265381378416377856",
+        "ingestionTime": 1791161512338,
+        "logStreamName": "gateway/web/00000000105ff3a3920856778156b72e",
+        "message": "[gateway] 2026-10-05T00:51:48.713Z info admin GET /v1/organizations/spend_limits/effective -> 200 (req_7e1ad0a976764e49b6fe880b48e5eac1)",
+        "timestamp": 1791161508713
+      },
+      {
+        "eventId": "39944237782282283074216259548719674936761548728670814208",
+        "ingestionTime": 1791161572770,
+        "logStreamName": "gateway/web/00000000bbc03341ffb43cdf18bbc98b",
+        "message": "[gateway] 2026-10-05T00:52:50.013Z info admin GET /v1/organizations/spend_limits/effective -> 200 (req_93bd1e9912144de4bfba24142b053e84)",
+        "timestamp": 1791161570014
+      },
+      {
+        "eventId": "39944239149674775667319948167135578774467742038694559744",
+        "ingestionTime": 1791161632337,
+        "logStreamName": "gateway/web/00000000105ff3a3920856778156b72e",
+        "message": "[gateway] 2026-10-05T00:53:51.329Z info admin GET /v1/organizations/spend_limits/effective -> 200 (req_f50ea1abec8a40c8941a458725357172)",
+        "timestamp": 1791161631330
+      },
+      {
+        "eventId": "39944240516576651866055963077488732376024293826795864064",
+        "ingestionTime": 1791161692773,
+        "logStreamName": "gateway/web/00000000bbc03341ffb43cdf18bbc98b",
+        "message": "[gateway] 2026-10-05T00:54:52.624Z info admin GET /v1/organizations/spend_limits/effective -> 200 (req_c6d237c44bd84dc88c34b8f1b0925beb)",
+        "timestamp": 1791161692624
+      }
+    ],
+    "nextToken": "EXAMPLE-next-page-token",
+    "searchStatistics": {
+      "approximateTotalLogStreamCount": 16,
+      "completedLogStreamCount": 0
+    },
+    "searchedLogStreams": []
+  }
+}

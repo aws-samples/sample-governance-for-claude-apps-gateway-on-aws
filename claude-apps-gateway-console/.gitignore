@@ -1,0 +1,19 @@
+node_modules/
+dist/
+cdk.out/
+.env
+*.js.map
+web/dist/
+api/dist/
+cdk/*.js
+cdk/**/*.js
+!cdk/jest.config.js
+cdk/*.d.ts
+cdk/**/*.d.ts
+cdk/outputs.json
+
+.local/
+cdk/cdk.context.json
+.DS_Store
+# threat model working files (account-specific)
+.threatmodel/

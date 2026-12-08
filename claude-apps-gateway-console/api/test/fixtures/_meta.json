@@ -1,0 +1,500 @@
+{
+  "recordedAt": "2026-10-05T03:52:11.265Z",
+  "now": 1791172261957,
+  "params": {
+    "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+    "i": "0",
+    "id": "claude-opus-5-5",
+    "versionId": "c3C9jAKmnO.Qzdx5IgLTXgv0nUaBIUAF",
+    "requestId": "872d6a2f-b0e7-4a8e-99cd-b0bf5230badb",
+    "a": "c3C9jAKmnO.Qzdx5IgLTXgv0nUaBIUAF",
+    "b": "0CKKGvrdYMNvJzwjXQK0qbHdvr0Nttn3"
+  },
+  "settingsUsed": {
+    "region": "us-east-1",
+    "gatewayStackName": "ClaudeGatewayStack",
+    "gatewayName": "claude-gateway",
+    "gatewayPublicUrl": "https://claude-gateway.example.com",
+    "logGroup": "/claude-gateway/gateway",
+    "cognitoUserPoolId": "us-east-1_EXAMPLE61",
+    "cognitoAdminGroup": "console-admins",
+    "configS3Uri": "s3://claude-gateway-console-config-123456789012/gateway.yaml",
+    "configFile": "/home/user/infra/claude-apps-gateway/cdk/gateway.yaml",
+    "gatewayVersion": "2.1.274"
+  },
+  "statuses": {
+    "meta": 200,
+    "meta_stack-outputs": 200,
+    "config": 200,
+    "config_integrity": 200,
+    "config_history": 200,
+    "config_history_versionId": 200,
+    "config_diff": 200,
+    "policies": 200,
+    "policies_i_desktop-preview": 200,
+    "policies_i_claude-code-preview": 200,
+    "policies_i_access-lists": 200,
+    "models": 200,
+    "models_profiles": 200,
+    "models_routing": 200,
+    "models_id_probe": 200,
+    "users": 200,
+    "users_sub": 200,
+    "security_posture": 200,
+    "security_denials": 200,
+    "security_signins": 200,
+    "monitoring_rpm": 200,
+    "monitoring_probes": 200,
+    "monitoring_health-summary": 200,
+    "monitoring_traffic": 200,
+    "monitoring_latency": 200,
+    "monitoring_errors-by-status": 200,
+    "monitoring_upstreams": 200,
+    "monitoring_signin": 200,
+    "monitoring_heatmap": 200,
+    "monitoring_infra": 200,
+    "monitoring_bedrock": 200,
+    "monitoring_alarms": 200,
+    "monitoring_ops-log": 200,
+    "logs_events": 200,
+    "logs_recent": 200,
+    "logs_counts": 200,
+    "logs_query": 200,
+    "logs_facets": 200,
+    "logs_histogram": 200,
+    "logs_related_requestId": 200,
+    "cost_by-user": 200,
+    "cost_bedrock": 200,
+    "cost_infra": 200,
+    "cost_budgets": 200,
+    "overview": 200,
+    "usage_by-user": 200,
+    "usage_clients": 200,
+    "usage_timeline": 200,
+    "usage_user_sub": 200,
+    "quotas": 200,
+    "quotas_effective": 200,
+    "quotas_audit": 200,
+    "policies_i_status": 200,
+    "policies_i_history": 200,
+    "policies_i_preview-diff": 200,
+    "onboarding": 200,
+    "logs_query_filtered": 200,
+    "settings_console": 200
+  },
+  "sha256": {
+    "meta": "sha256:4be25f1002bc5c711afce19050e3c44aa143dd826f20aa037f151b671e2164a4",
+    "meta_stack-outputs": "sha256:cd53eb56047690379376f6d7b21d5217e61c976f23d6469386c471a2c65e5c6b",
+    "config": "sha256:55c7a7acb0ef1731c260eed19c2ffaf159760d00e89ef061415559d424c63122",
+    "config_integrity": "sha256:fc438c442ea3df9e6889d898ac9280da0a27762a0e54f04c168a63b327b746ab",
+    "config_history": "sha256:32aeb36f7766fe19dc89786e98874c4683fa55b3f67617906461d20bd0c15bd7",
+    "config_history_versionId": "sha256:69cd50521f588c7c3e9ba3d53162f102df087bb4e10f22d7c7dc668a3eadbb45",
+    "config_diff": "sha256:bcc6292219dce31dc5fa78c56c5fba20be9207c672bc2085ae21fb727946f590",
+    "policies": "sha256:77964c2bbed28f89a558f6e7ea5ed8848902a0c4a5cfb95a34422c4802a5bd23",
+    "policies_i_desktop-preview": "sha256:0e7a934551c0828d1ca73fe27e1d13c652de9248d1993df082f4670dd0e37dae",
+    "policies_i_claude-code-preview": "sha256:5fb422d255dd33d1ef15c28f127483c6a1289c5689d671a7413ef22d59eb43f9",
+    "policies_i_access-lists": "sha256:1a002ed733d155d81e001df718c8825645a802779c11a84b125e8078a05f9128",
+    "models": "sha256:5a562494c6d251efe133bd17131cc84b3153ab5adaa801ec0d26a0395bc6634a",
+    "models_profiles": "sha256:347a42dbcaef9ea69671a9f138142f10a88815eb6bfd4c59b9ef2a30f66919c2",
+    "models_routing": "sha256:a3280ca8cb75eaa3df88882fe313f67668897d8e06764887059ca61ebf84dd05",
+    "models_id_probe": "sha256:2a0b2fbf66f032716e4f0079916305ccb0281fe389e8da35ea6998ce7af541c4",
+    "users": "sha256:07a0ccaf6eb749c5a1fd589ce3eb58d829975733f47c3e005f3909c7cdd17f97",
+    "users_sub": "sha256:6a1a412b6ca0785c744e8f447fab9a5974f8f67e8ff9c38f430a3b39e0f10b19",
+    "security_posture": "sha256:89af372755b176e5c6165409eca4630bbf9f97fe40cc35600bc653ffbda9278e",
+    "security_denials": "sha256:4b3cd3923280a69319f13c0b8d7e95e21fa78591fb833713676c669665439d94",
+    "security_signins": "sha256:05bc365afeb92b4e7a16a2b6ec7700fc2801c67d319a1dc58b2b1d87e756422c",
+    "monitoring_rpm": "sha256:dba41837285d537b79d54238c9022d55423a53413da657b806376c3af3b717fc",
+    "monitoring_probes": "sha256:6efa0933c8c2239ce98eec2d88d3de4cfeac86a6566bd46791ed273f110bfd9a",
+    "monitoring_health-summary": "sha256:506edf1fa368a410806790e485bb1ad8ade15b877b3054df9e88456c0317c75f",
+    "monitoring_traffic": "sha256:ecccca53b24cef3698c78d1d8107b8a83af5014726e3e799628e8430444e6810",
+    "monitoring_latency": "sha256:3f1aa501254766ff82ea5a98ed2f3379cf0f5f48b1e1fe2ba328c0f5ad949605",
+    "monitoring_errors-by-status": "sha256:b6aca2f7e3c57e1653d79d122e1bd6b0b37d4e70941ab0338e095324f79b4979",
+    "monitoring_upstreams": "sha256:7baab62b81c39d2de60618cb66b75693b221b24e42ece243e80e47d9750679bb",
+    "monitoring_signin": "sha256:9a4f42f5c6d6d5bf2403173aedf412b2eee7891e975e462454a5fe3cccafa815",
+    "monitoring_heatmap": "sha256:cae7ecf70e6d315288c944606e9a80ff7cd7c3a6da47bee6a209d8afec014582",
+    "monitoring_infra": "sha256:80de8e765d5a314da6231c2d44aec5c75285c76f06241cfa516bce509e609c63",
+    "monitoring_bedrock": "sha256:e92e7eafdb395671a981c025a398cecc24972681cdda940da7ae1db028ab1982",
+    "monitoring_alarms": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "monitoring_ops-log": "sha256:cec8df39cae790eaf51e23c96ea0deedb4fd50d7537b1b0dc7ed94af1301e77f",
+    "logs_events": "sha256:4f82e9f962a3c81f29294f36cf2005732e90fb106865c2a432ee77e538107204",
+    "logs_recent": "sha256:fc677b0524d8aa775187d9fd0011726d24d71b142f803392fc3da721a65ad916",
+    "logs_counts": "sha256:cb8303c6617b1e1b1a28cb8b75e02cddf2a5b7b93877d0836bbc962c5113da22",
+    "logs_query": "sha256:831cbf8a0da585ee29c93832759d8627ec1c4710215d2068c54af7b8f7238a73",
+    "logs_facets": "sha256:5321ef630eb63e990970bd3232562cde711b14cbca6417d07d90d27f8790a5a0",
+    "logs_histogram": "sha256:da4830d66c762119cf8936a83a6498249ed17a8172a2ecccf59e85e2ed6128e8",
+    "logs_related_requestId": "sha256:37b8d355c29a394a4ef96210b9dec6e0f343a395e039443e9845ab84a1cb0bf5",
+    "cost_by-user": "sha256:113cc7592cf68134c49f5df6ec92117eaf9e4447da41053982355be6f9e38b8e",
+    "cost_bedrock": "sha256:83aa3d4d7130132f2182d99fa27e81571b5dfc9a5a640fefd4b1dbcf3e14fc4c",
+    "cost_infra": "sha256:e5d9b48b764ed83c0dc097b53119832dce409fe662823a187f926abcb2de4922",
+    "cost_budgets": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "overview": "sha256:9ef12e36325011a73085ffd7918784652beac2b0245fcf90e7c055baa224ab66",
+    "usage_by-user": "sha256:b2136418956fed3c5bca0fd0f30833b8f04f480ecb1b5f09b10cc4973c999cda",
+    "usage_clients": "sha256:ab20018785d89cb180cd592648f0417c6558818eb0af8d42e31ed94c5ba17137",
+    "usage_timeline": "sha256:8d28724f524143667c8c3a425889f796c37f50b0b7c7d741fc36efdf1f0c0f03",
+    "usage_user_sub": "sha256:90c505617fcfdaa5f67f56bb0c19cf811ea2f14be0f6aeb248b596514829e73c",
+    "quotas": "sha256:cc4c77f6adc45971e0ab90e6d1c0092407f8b75793305532a4e8eda6571ee335",
+    "quotas_effective": "sha256:1d6ddcada3ed6460a2f9ffc2651c7c570a6015e5f8542ac96b9a2bbbbcc05348",
+    "quotas_audit": "sha256:95263ff1314e075945fa496ba808217037141e6d205ed0a7a58eb3644cddfdb1",
+    "policies_i_status": "sha256:e87ebce8e3e94d5cad3b497ea8a054e743316d8f5cc87a3a0e7b5dd877dd9587",
+    "policies_i_history": "sha256:eba632dafda7563a10c4edae075bf040e0eebf7ec0f2b69ec62c9b71f9919899",
+    "policies_i_preview-diff": "sha256:ee804cc203941d6b29d0da8070a388004b6f75123909033a60834e65d482d395",
+    "onboarding": "sha256:43c9208616f93dd7bcac784d2bf83ba4b4e8bf58e414db9838e864006215368b",
+    "logs_query_filtered": "sha256:47b940867e3f64d4152586cd72f203b178836e99f9196f3d86fa7780995fbef0",
+    "settings_console": "sha256:36b4ce6fa0071155fdf0211d4f00f0a8077452de640ed947f5a5c8199873c356"
+  },
+  "requests": {
+    "meta": {
+      "path": "/meta",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "meta_stack-outputs": {
+      "path": "/meta/stack-outputs",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "config": {
+      "path": "/config",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "config_integrity": {
+      "path": "/config/integrity",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "config_history": {
+      "path": "/config/history",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "config_history_versionId": {
+      "path": "/config/history/c3C9jAKmnO.Qzdx5IgLTXgv0nUaBIUAF",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "config_diff": {
+      "path": "/config/diff",
+      "query": {
+        "range": "7d",
+        "a": "c3C9jAKmnO.Qzdx5IgLTXgv0nUaBIUAF",
+        "b": "0CKKGvrdYMNvJzwjXQK0qbHdvr0Nttn3"
+      }
+    },
+    "policies": {
+      "path": "/policies",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "policies_i_desktop-preview": {
+      "path": "/policies/0/desktop-preview",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "policies_i_claude-code-preview": {
+      "path": "/policies/0/claude-code-preview",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "policies_i_access-lists": {
+      "path": "/policies/0/access-lists",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "models": {
+      "path": "/models",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "models_profiles": {
+      "path": "/models/profiles",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "models_routing": {
+      "path": "/models/routing",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "models_id_probe": {
+      "path": "/models/claude-opus-5-5/probe",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "users": {
+      "path": "/users",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "users_sub": {
+      "path": "/users/9478b418-0000-7000-8000-fb96981cad0a",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "security_posture": {
+      "path": "/security/posture",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "security_denials": {
+      "path": "/security/denials",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "security_signins": {
+      "path": "/security/signins",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_rpm": {
+      "path": "/monitoring/rpm",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_probes": {
+      "path": "/monitoring/probes",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_health-summary": {
+      "path": "/monitoring/health-summary",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_traffic": {
+      "path": "/monitoring/traffic",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_latency": {
+      "path": "/monitoring/latency",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_errors-by-status": {
+      "path": "/monitoring/errors-by-status",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_upstreams": {
+      "path": "/monitoring/upstreams",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_signin": {
+      "path": "/monitoring/signin",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_heatmap": {
+      "path": "/monitoring/heatmap",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_infra": {
+      "path": "/monitoring/infra",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_bedrock": {
+      "path": "/monitoring/bedrock",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_alarms": {
+      "path": "/monitoring/alarms",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "monitoring_ops-log": {
+      "path": "/monitoring/ops-log",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "logs_events": {
+      "path": "/logs/events",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "logs_recent": {
+      "path": "/logs/recent",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "logs_counts": {
+      "path": "/logs/counts",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "logs_query": {
+      "path": "/logs/query",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "logs_facets": {
+      "path": "/logs/facets",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "logs_histogram": {
+      "path": "/logs/histogram",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "logs_related_requestId": {
+      "path": "/logs/related/872d6a2f-b0e7-4a8e-99cd-b0bf5230badb",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "cost_by-user": {
+      "path": "/cost/by-user",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "cost_bedrock": {
+      "path": "/cost/bedrock",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "cost_infra": {
+      "path": "/cost/infra",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "cost_budgets": {
+      "path": "/cost/budgets",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "overview": {
+      "path": "/overview",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "usage_by-user": {
+      "path": "/usage/by-user",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "usage_clients": {
+      "path": "/usage/clients",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "usage_timeline": {
+      "path": "/usage/timeline",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "usage_user_sub": {
+      "path": "/usage/user/9478b418-0000-7000-8000-fb96981cad0a",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "quotas": {
+      "path": "/quotas",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "quotas_effective": {
+      "path": "/quotas/effective",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "quotas_audit": {
+      "path": "/quotas/audit",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "policies_i_status": {
+      "path": "/policies/0/status",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "policies_i_history": {
+      "path": "/policies/0/history",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "policies_i_preview-diff": {
+      "path": "/policies/0/preview-diff",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "onboarding": {
+      "path": "/onboarding",
+      "query": {
+        "range": "7d"
+      }
+    },
+    "logs_query_filtered": {
+      "path": "/logs/query",
+      "query": {
+        "range": "7d",
+        "evt": "inference",
+        "status": "error",
+        "model": "claude-opus-5-5"
+      }
+    },
+    "settings_console": {
+      "path": "/settings/console",
+      "query": {
+        "range": "7d"
+      }
+    }
+  }
+}

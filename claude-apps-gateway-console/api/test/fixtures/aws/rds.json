@@ -1,0 +1,124 @@
+{
+  "DescribeDBInstancesCommand:{\"DBInstanceIdentifier\":\"claudegatewaystack-db5d02a0a9-exampled7709\"}": {
+    "DBInstances": [
+      {
+        "DBInstanceIdentifier": "claudegatewaystack-db5d02a0a9-exampled7709",
+        "DBInstanceClass": "db.t4g.micro",
+        "Engine": "postgres",
+        "DBInstanceStatus": "available",
+        "MasterUsername": "gateway",
+        "DBName": "claude_gateway",
+        "Endpoint": {
+          "Address": "claudegatewaystack-db5d02a0a9-exampled7709.cexample57cb6.us-east-1.rds.amazonaws.com",
+          "Port": 5432,
+          "HostedZoneId": "Z2R2ITUGPM61AM"
+        },
+        "AllocatedStorage": 20,
+        "InstanceCreateTime": {
+          "__date": "2026-10-01T01:43:43.048Z"
+        },
+        "PreferredBackupWindow": "07:04-07:34",
+        "BackupRetentionPeriod": 7,
+        "DBSecurityGroups": [],
+        "VpcSecurityGroups": [
+          {
+            "VpcSecurityGroupId": "sg-0example1b5c85fc8",
+            "Status": "active"
+          }
+        ],
+        "DBParameterGroups": [
+          {
+            "DBParameterGroupName": "default.postgres16",
+            "ParameterApplyStatus": "in-sync"
+          }
+        ],
+        "AvailabilityZone": "us-east-1a",
+        "DBSubnetGroup": {
+          "DBSubnetGroupName": "claudegatewaystack-dbsubnetgroup6f6c177a-example70d3e",
+          "DBSubnetGroupDescription": "Subnet group for Db database",
+          "VpcId": "vpc-0exampleb11548bc0",
+          "SubnetGroupStatus": "Complete",
+          "Subnets": [
+            {
+              "SubnetIdentifier": "subnet-0examplebc2e9fa5a",
+              "SubnetAvailabilityZone": {
+                "Name": "us-east-1b"
+              },
+              "SubnetOutpost": {},
+              "SubnetStatus": "Active"
+            },
+            {
+              "SubnetIdentifier": "subnet-0examplecbf2b354b",
+              "SubnetAvailabilityZone": {
+                "Name": "us-east-1a"
+              },
+              "SubnetOutpost": {},
+              "SubnetStatus": "Active"
+            }
+          ]
+        },
+        "PreferredMaintenanceWindow": "sat:03:15-sat:03:45",
+        "PendingModifiedValues": {},
+        "LatestRestorableTime": {
+          "__date": "2026-10-05T03:47:30.000Z"
+        },
+        "MultiAZ": false,
+        "EngineVersion": "16.13",
+        "AutoMinorVersionUpgrade": true,
+        "ReadReplicaDBInstanceIdentifiers": [],
+        "LicenseModel": "postgresql-license",
+        "Iops": 3000,
+        "OptionGroupMemberships": [
+          {
+            "OptionGroupName": "default:postgres-16",
+            "Status": "in-sync"
+          }
+        ],
+        "PubliclyAccessible": false,
+        "StorageType": "gp3",
+        "DbInstancePort": 0,
+        "StorageEncrypted": true,
+        "KmsKeyId": "arn:aws:kms:us-east-1:123456789012:key/00000000-0000-0000-0000-fb46b2b6de5f",
+        "DbiResourceId": "db-CULLVMD7TOOSXGHKP4JCJ6UYOU",
+        "CACertificateIdentifier": "rds-ca-rsa2048-g1",
+        "DomainMemberships": [],
+        "CopyTagsToSnapshot": true,
+        "MonitoringInterval": 0,
+        "DBInstanceArn": "arn:aws:rds:us-east-1:123456789012:db:claudegatewaystack-db5d02a0a9-exampled7709",
+        "IAMDatabaseAuthenticationEnabled": false,
+        "DatabaseInsightsMode": "standard",
+        "PerformanceInsightsEnabled": false,
+        "DeletionProtection": true,
+        "AssociatedRoles": [],
+        "TagList": [
+          {
+            "Key": "aws:cloudformation:stack-id",
+            "Value": "arn:aws:cloudformation:us-east-1:123456789012:stack/ClaudeGatewayStack/00000000-0000-0000-0000-da4d97aaea04"
+          },
+          {
+            "Key": "aws:cloudformation:stack-name",
+            "Value": "ClaudeGatewayStack"
+          },
+          {
+            "Key": "aws:cloudformation:logical-id",
+            "Value": "Db5D02A0A9"
+          }
+        ],
+        "CustomerOwnedIpEnabled": false,
+        "ActivityStreamStatus": "stopped",
+        "BackupTarget": "region",
+        "NetworkType": "IPV4",
+        "StorageThroughput": 125,
+        "CertificateDetails": {
+          "CAIdentifier": "rds-ca-rsa2048-g1",
+          "ValidTill": {
+            "__date": "2027-10-01T01:42:30.000Z"
+          }
+        },
+        "DedicatedLogVolume": false,
+        "IsStorageConfigUpgradeAvailable": false,
+        "EngineLifecycleSupport": "open-source-rds-extended-support"
+      }
+    ]
+  }
+}

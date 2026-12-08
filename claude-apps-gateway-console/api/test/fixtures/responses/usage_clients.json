@@ -1,0 +1,55 @@
+{
+  "users": [
+    {
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "clients": [
+        {
+          "service": "cowork",
+          "version": "2.16120.0",
+          "claudeCodeVersion": "2.1.284",
+          "os": "darwin",
+          "osVersion": "26.6.2",
+          "arch": "arm64",
+          "sessions": 5,
+          "lastSeen": "2026-10-05T03:52:02.575Z",
+          "terminalTypes": [
+            "non-interactive"
+          ]
+        },
+        {
+          "service": "cowork",
+          "version": "2.9939.4",
+          "claudeCodeVersion": "2.1.284",
+          "os": "darwin",
+          "osVersion": "26.6.2",
+          "arch": "arm64",
+          "sessions": 8,
+          "lastSeen": "2026-10-02T03:52:02.575Z",
+          "terminalTypes": [
+            "non-interactive"
+          ]
+        }
+      ],
+      "newestVersions": {
+        "cowork": "2.16120.0"
+      }
+    }
+  ],
+  "newestVersions": {
+    "cowork": "2.16120.0"
+  },
+  "note": "From Desktop/Cowork/Claude Code telemetry resource attributes; only clients that export telemetry appear. \"Newest\" is the newest version seen across users, not the latest release. lastSeen has slice resolution (≈ day for ranges over 24h).",
+  "queries": [
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\",\"@resource.service.name\",\"@resource.service.version\",\"@instrumentation.@version\",\"@resource.os.type\",\"@resource.os.version\",\"@resource.host.arch\") (sum_over_time({__name__=\"claude_code.session.count\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.enduser.sub\",\"@resource.user.email\",\"@resource.service.name\",\"terminal.type\") (sum_over_time({__name__=\"claude_code.session.count\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    }
+  ]
+}

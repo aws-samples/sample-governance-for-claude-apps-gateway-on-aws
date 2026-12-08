@@ -1,0 +1,508 @@
+{
+  "range": {
+    "from": "2026-09-28T03:51:59.763Z",
+    "to": "2026-10-05T03:51:59.763Z"
+  },
+  "gateway": {
+    "running": 2,
+    "desired": 2,
+    "rollout": "COMPLETED",
+    "targets": [
+      {
+        "id": "10.30.1.106",
+        "state": "healthy"
+      },
+      {
+        "id": "10.30.0.26",
+        "state": "healthy"
+      }
+    ],
+    "healthCheck": "/healthz"
+  },
+  "config": {
+    "savedSha256": "ddde4f4d44c45eb50df9ce7e81a66361dd40e71aaaadeaeaadf234bfd517df34",
+    "tasks": [],
+    "status": "match",
+    "runningImage": "123456789012.dkr.ecr.us-east-1.amazonaws.com/claude-gateway:2.1.274-ddde4f4d44c4",
+    "runningTagHash": "ddde4f4d44c4",
+    "method": "image-tag",
+    "note": "config.load sha256 is computed after secret expansion and cannot be reproduced from the saved file; verification uses the config hash embedded in the image tag."
+  },
+  "users": {
+    "active": 1,
+    "sessions": 2,
+    "bootstraps": 458,
+    "enrolled": 1,
+    "activeRemoved": 0
+  },
+  "requests": {
+    "total": 708,
+    "errors": 20,
+    "blocked429": 0,
+    "upstream5xx": 0,
+    "p50": 1895.4793,
+    "countTokens": {
+      "total": 164,
+      "errors": 164,
+      "note": "count_tokens is a client-side token estimate call; Bedrock upstreams return 501 for most models and clients fall back locally. Not a model request."
+    },
+    "authDenied": 61,
+    "accessDenied": 0
+  },
+  "byModel": [
+    {
+      "model": "claude-opus-5-5",
+      "ok": 343,
+      "errors": 2
+    },
+    {
+      "model": "claude-opus-5",
+      "ok": 170,
+      "errors": 17
+    },
+    {
+      "model": "claude-fable-5",
+      "ok": 168,
+      "errors": 0
+    },
+    {
+      "model": "claude-haiku-4-5",
+      "ok": 7,
+      "errors": 0
+    },
+    {
+      "model": "(rejected)",
+      "ok": 0,
+      "errors": 1
+    }
+  ],
+  "funnel": [
+    {
+      "step": "device.authorize",
+      "n": 5
+    },
+    {
+      "step": "device.verify",
+      "n": 3
+    },
+    {
+      "step": "session.mint",
+      "n": 2
+    },
+    {
+      "step": "desktop_bootstrap.serve",
+      "n": 458
+    }
+  ],
+  "flow": {
+    "clients": {
+      "count": 1,
+      "allowCidrs": [
+        "198.51.100.239/32"
+      ]
+    },
+    "alb": {
+      "scheme": "internet-facing",
+      "targets": 2,
+      "tls": "Amazon"
+    },
+    "gateway": {
+      "tasks": 2,
+      "policies": 1,
+      "oidcIssuer": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE61"
+    },
+    "upstream": {
+      "provider": "bedrock",
+      "region": "us-east-1",
+      "models": 4,
+      "p50": 1895.4793
+    },
+    "rejectedAtGateway": 20,
+    "deniedBeforeAuth": 61
+  },
+  "spend": {
+    "enabled": true,
+    "truncated": false
+  },
+  "recent": [
+    {
+      "ts": "2026-10-05T03:44:08.563Z",
+      "evt": "desktop_bootstrap.serve",
+      "request_id": "872d6a2f-b0e7-4a8e-99cd-b0bf5230badb",
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "policy_index": 0,
+      "explain": "Claude Desktop fetched its configuration for the matched policy."
+    },
+    {
+      "ts": "2026-10-05T03:43:44.342Z",
+      "evt": "inference",
+      "request_id": "c06a61b2-2217-44ba-8502-35ff36b96d4b",
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "path": "/v1/messages",
+      "model": "claude-opus-5",
+      "upstream": "bedrock",
+      "status": 200,
+      "ms": 1379,
+      "explain": "Served by upstream successfully."
+    },
+    {
+      "ts": "2026-10-05T03:43:40.975Z",
+      "evt": "inference",
+      "request_id": "18f60d41-2417-4d2d-a2c9-3921452941d2",
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "path": "/v1/messages",
+      "model": "claude-opus-5",
+      "upstream": "bedrock",
+      "status": 200,
+      "ms": 1287,
+      "explain": "Served by upstream successfully."
+    },
+    {
+      "ts": "2026-10-05T03:43:35.273Z",
+      "evt": "inference",
+      "request_id": "4e81c581-4d0e-4607-91e2-8845254bfe90",
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "path": "/v1/messages",
+      "model": "claude-opus-5",
+      "upstream": "bedrock",
+      "status": 200,
+      "ms": 1205,
+      "explain": "Served by upstream successfully."
+    },
+    {
+      "ts": "2026-10-05T03:43:30.023Z",
+      "evt": "inference",
+      "request_id": "d24866d6-2aae-4773-a7d2-ac10d0b24091",
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "path": "/v1/messages",
+      "model": "claude-opus-5",
+      "upstream": "bedrock",
+      "status": 200,
+      "ms": 1338,
+      "explain": "Served by upstream successfully."
+    },
+    {
+      "ts": "2026-10-05T03:43:08.704Z",
+      "evt": "inference",
+      "request_id": "c01d590e-1c9b-4f45-8035-bfab46c363d0",
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "path": "/v1/messages",
+      "model": "claude-opus-5",
+      "upstream": "bedrock",
+      "status": 200,
+      "ms": 1456,
+      "explain": "Served by upstream successfully."
+    },
+    {
+      "ts": "2026-10-05T03:43:06.237Z",
+      "evt": "inference",
+      "request_id": "6c2ac75f-3a10-4d70-862e-42bb9cd9c90f",
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "path": "/v1/messages",
+      "model": "claude-opus-5",
+      "upstream": "bedrock",
+      "status": 200,
+      "ms": 1292,
+      "explain": "Served by upstream successfully."
+    },
+    {
+      "ts": "2026-10-05T03:34:38.192Z",
+      "evt": "desktop_bootstrap.serve",
+      "request_id": "9302d959-984a-4eea-b48e-058fdb54f25a",
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "policy_index": 0,
+      "explain": "Claude Desktop fetched its configuration for the matched policy."
+    },
+    {
+      "ts": "2026-10-05T03:32:31.320Z",
+      "evt": "auth.denied",
+      "request_id": "9a467fc3-39f2-447e-8e33-64e73b530c02",
+      "path": "/healthz",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /healthz. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:08.186Z",
+      "evt": "auth.denied",
+      "request_id": "f6cb54f3-93b1-4854-a7f0-2c328a1705e1",
+      "path": "/nonexistent-xyz",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /nonexistent-xyz. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:07.967Z",
+      "evt": "auth.denied",
+      "request_id": "72325d51-d599-49fa-9a5e-e954a9cdba32",
+      "path": "/debug",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /debug. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:07.755Z",
+      "evt": "auth.denied",
+      "request_id": "0b06600e-5f04-4e1a-8c58-1d1a92fe6d61",
+      "path": "/admin",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /admin. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:07.509Z",
+      "evt": "auth.denied",
+      "request_id": "8dad0f9b-851d-49fe-a32f-e6cf382b17df",
+      "path": "/metrics",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /metrics. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:07.265Z",
+      "evt": "auth.denied",
+      "request_id": "422c4bde-d681-4cf2-86c5-0fdb7d50f6d9",
+      "path": "/v1/organizations/usage",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /v1/organizations/usage. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:07.085Z",
+      "evt": "admin.denied",
+      "path": "/v1/organizations/spend_limits",
+      "client_ip": "198.51.100.239",
+      "reason": "no_credentials",
+      "explain": null
+    },
+    {
+      "ts": "2026-10-05T03:32:06.791Z",
+      "evt": "auth.denied",
+      "request_id": "b2228d9d-5c4c-4ac4-8a36-6ef4cd669b35",
+      "path": "/v1/traces",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /v1/traces. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:06.581Z",
+      "evt": "auth.denied",
+      "request_id": "b53d0543-7418-49cb-a80e-cce8050ea215",
+      "path": "/v1/logs",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /v1/logs. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:06.400Z",
+      "evt": "auth.denied",
+      "request_id": "8d7c8ef8-6e34-4914-9088-6d42bc0c973f",
+      "path": "/v1/metrics",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /v1/metrics. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:06.221Z",
+      "evt": "auth.denied",
+      "request_id": "f16cdc4a-40a7-4c59-8f2a-cdc729809879",
+      "path": "/v1/messages/count_tokens",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /v1/messages/count_tokens. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:06.055Z",
+      "evt": "auth.denied",
+      "request_id": "f55cbc06-b119-467c-aa6e-6049f985840f",
+      "path": "/v1/messages",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /v1/messages. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:05.885Z",
+      "evt": "auth.denied",
+      "request_id": "1a490531-ca3c-4aad-ad38-56fef9f01ede",
+      "path": "/v1/models",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /v1/models. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:05.693Z",
+      "evt": "auth.denied",
+      "request_id": "910e19ce-e750-4116-8f2b-2bd6a32a54e3",
+      "path": "/managed/settings",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /managed/settings. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:05.516Z",
+      "evt": "auth.denied",
+      "request_id": "63aa2eec-4de7-4ee6-97bb-76841e467728",
+      "path": "/user/bootstrap",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /user/bootstrap. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:05.364Z",
+      "evt": "auth.denied",
+      "request_id": "129972ae-45ac-477c-88ad-13fb3b3fb9bf",
+      "path": "/api/hello",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /api/hello. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    },
+    {
+      "ts": "2026-10-05T03:32:05.189Z",
+      "evt": "auth.denied",
+      "request_id": "45db09f9-3015-4d6a-94ee-b46c1232dbb6",
+      "path": "/login",
+      "client_ip": "198.51.100.239",
+      "reason": "missing_token",
+      "explain": "Unauthenticated request to /login. Expected before sign-in (clients probe /user/bootstrap and /api/hello first)."
+    }
+  ],
+  "prior": {
+    "range": {
+      "from": "2026-09-21T03:51:59.763Z",
+      "to": "2026-09-28T03:51:59.763Z"
+    },
+    "requests": {
+      "total": 0,
+      "errors": 0,
+      "blocked429": 0,
+      "upstream5xx": 0
+    },
+    "users": {
+      "active": 0,
+      "sessions": 0
+    }
+  },
+  "deployments": [
+    {
+      "deployedAt": "2026-10-01T16:00:27.469Z",
+      "imageTag": "2.1.274-ddde4f4d44c4",
+      "summary": {
+        "models": [
+          "claude-opus-5-5\u2192us.anthropic.claude-opus-5-5",
+          "claude-opus-5\u2192us.anthropic.claude-opus-5",
+          "claude-fable-5\u2192us.anthropic.claude-fable-5",
+          "claude-haiku-4-5\u2192us.anthropic.claude-haiku-4-5-20251001-v1:0"
+        ],
+        "availableModels": [
+          "claude-opus-5-5",
+          "claude-opus-5",
+          "claude-fable-5",
+          "claude-haiku-4-5"
+        ],
+        "allowCidrs": [
+          "198.51.100.239/32"
+        ],
+        "policies": 1,
+        "admin": true,
+        "upstreams": [
+          "bedrock:us-east-1"
+        ]
+      }
+    },
+    {
+      "deployedAt": "2026-10-01T02:30:03.531Z",
+      "imageTag": "2.1.274-1df25245efa3",
+      "summary": {
+        "models": [
+          "claude-opus-5-5\u2192us.anthropic.claude-opus-5-5",
+          "claude-opus-5\u2192us.anthropic.claude-opus-5",
+          "claude-fable-5\u2192us.anthropic.claude-fable-5",
+          "claude-haiku-4-5\u2192us.anthropic.claude-haiku-4-5-20251001-v1:0"
+        ],
+        "availableModels": [
+          "claude-opus-5-5",
+          "claude-opus-5",
+          "claude-fable-5",
+          "claude-haiku-4-5"
+        ],
+        "allowCidrs": [
+          "198.51.100.239/32"
+        ],
+        "policies": 1,
+        "admin": false,
+        "upstreams": [
+          "bedrock:us-east-1"
+        ]
+      }
+    },
+    {
+      "deployedAt": "2026-10-01T01:46:24.098Z",
+      "imageTag": "2.1.274-4404b51018a6",
+      "summary": {
+        "models": [
+          "claude-opus-5\u2192global.anthropic.claude-opus-5",
+          "claude-sonnet-5\u2192global.anthropic.claude-sonnet-5",
+          "claude-haiku-4-5\u2192global.anthropic.claude-haiku-4-5-20251001-v1:0"
+        ],
+        "availableModels": [
+          "claude-opus-5",
+          "claude-sonnet-5",
+          "claude-haiku-4-5"
+        ],
+        "allowCidrs": [
+          "198.51.100.239/32"
+        ],
+        "policies": 1,
+        "admin": false,
+        "upstreams": [
+          "bedrock:us-east-1"
+        ]
+      }
+    }
+  ],
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter ispresent(evt) | sort @timestamp desc | limit 500",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | stats sum(evt=\"inference\" and path=\"/v1/messages\") as requests, sum(evt=\"inference\" and path=\"/v1/messages\" and status>=400) as errors, sum(evt=\"inference\" and path=\"/v1/messages\" and status=429) as blocked, sum(evt=\"inference\" and path=\"/v1/messages\" and status>=500) as upstreamErrors, pct(ms,50) as p50, count_distinct(sub) as activeUsers, sum(evt=\"inference\" and path=\"/v1/messages/count_tokens\") as countTokens, sum(evt=\"inference\" and path=\"/v1/messages/count_tokens\" and status>=400) as countTokensErrors, sum(evt=\"session.mint\") as sessions, sum(evt=\"desktop_bootstrap.serve\") as bootstraps, sum(evt=\"auth.denied\") as authDenied, sum(evt=\"access.denied\") as accessDenied",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"inference\" and path = \"/v1/messages\" | stats sum(status<400) as ok, sum(status>=400) as errors by model | sort ok desc",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt in [\"device.authorize\",\"device.verify\",\"session.mint\",\"desktop_bootstrap.serve\"] | stats count() as n by evt",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter ispresent(evt) | sort @timestamp desc | limit 60",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"inference\" and path = \"/v1/messages\" and status < 400 and ms > 0 | stats pct(ms,50) as p50",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt in [\"auth.denied\",\"access.denied\",\"access.public_client\",\"admin.denied\",\"desktop_bootstrap.denied\"] | stats count() as n by evt, reason",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

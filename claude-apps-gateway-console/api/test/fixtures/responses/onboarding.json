@@ -1,0 +1,20 @@
+{
+  "writable": false,
+  "maxInvites": 25,
+  "allowedEmailDomains": [
+    "example.com"
+  ],
+  "groups": [],
+  "groupMatch": "none",
+  "pool": {
+    "adminCreateOnly": true,
+    "inviteValidDays": 7,
+    "emailSending": "COGNITO_DEFAULT",
+    "mfa": "OFF"
+  },
+  "gateway": {
+    "publicUrl": "https://claude-gateway.example.com",
+    "bootstrapUrl": "https://claude-gateway.example.com/user/bootstrap"
+  },
+  "basePolicyServesDesktop": true
+}

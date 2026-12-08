@@ -1,0 +1,15 @@
+{
+  "account": "123456789012",
+  "region": "us-east-1",
+  "gatewayName": "claude-gateway",
+  "gatewayPublicUrl": "https://claude-gateway.example.com",
+  "gatewayVersion": "2.1.274",
+  "stackName": "ClaudeGatewayStack",
+  "readOnly": true,
+  "editMode": "off",
+  "viewerIp": "198.51.100.239",
+  "configSource": "file",
+  "generatedAt": "2026-10-05T03:51:04.430Z",
+  "taskDefinition": "arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:3",
+  "buildVersion": "2.1.274"
+}

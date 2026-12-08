@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "telemetryUsd": 129.66806405,
+      "tokens": {
+        "input": 552670,
+        "output": 1048659,
+        "cacheRead": 96516091,
+        "cacheCreation": 4015853,
+        "total": 102133273
+      },
+      "byModel": {
+        "claude-fable-5": {
+          "cost": 67.335194,
+          "input": 16837,
+          "output": 194723,
+          "cacheRead": 41755874,
+          "cacheCreation": 783740
+        },
+        "claude-opus-5": {
+          "cost": 22.37494525,
+          "input": 71383,
+          "output": 227360,
+          "cacheRead": 16699898,
+          "cacheCreation": 937913
+        },
+        "claude-haiku-4-5": {
+          "cost": 0.101732,
+          "input": 10,
+          "output": 1094,
+          "cacheRead": 0,
+          "cacheCreation": 48126
+        },
+        "claude-opus-5-5": {
+          "cost": 39.8561928,
+          "input": 464440,
+          "output": 625482,
+          "cacheRead": 38060319,
+          "cacheCreation": 2246074
+        }
+      },
+      "sessions": 13,
+      "share": 1,
+      "invoiceShareUsd": 85.76904358,
+      "meterMonthToDateUsd": 71.15073000000001,
+      "capUsd": null,
+      "utilization": null
+    }
+  ],
+  "totals": {
+    "telemetryUsd": 129.66806405,
+    "tokens": 102133273,
+    "invoiceUsd": 85.76904358,
+    "meterMonthToDateUsd": 71.15073000000001
+  },
+  "meter": {
+    "unknownRateModels": [
+      "us.anthropic.claude-opus-5-5"
+    ],
+    "defaultTier": {
+      "inputPerMtok": 5,
+      "outputPerMtok": 25,
+      "cacheWritePerMtok": 6.25,
+      "cacheReadPerMtok": 0.5
+    },
+    "note": "Models listed here are metered at the unknown-model default tier, so cap spend under-counts them. Add pricing.overrides for these upstream ids in gateway.yaml for exact metering.",
+    "checked": true
+  },
+  "meterAvailable": true,
+  "meterUnavailable": null,
+  "prior": {
+    "from": "2026-09-21T03:51:56.972Z",
+    "to": "2026-09-28T03:51:56.972Z",
+    "telemetryUsd": 0,
+    "tokens": 0
+  },
+  "notes": {
+    "telemetry": "Claude Code's list-price estimate per user from Desktop/Cowork telemetry. Exact attribution; pricing is an estimate and only covers clients that export telemetry.",
+    "meter": "Gateway spend meter, month-to-date, the figure caps are enforced against. Started when the admin block was enabled; models without exact rates are metered at the default tier.",
+    "invoiceShare": "Account-wide Bedrock invoice for the range (Cost Explorer, 8\u201324 h behind) split by each user's telemetry share. Estimate; includes non-gateway Bedrock usage in the account."
+  },
+  "queries": [
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\",model,type) (sum_over_time({__name__=\"claude_code.token.usage\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\",model) (sum_over_time({__name__=\"claude_code.cost.usage\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\") (sum_over_time({__name__=\"claude_code.session.count\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @message | filter @message like /spend meter has no exact rates/ | sort @timestamp desc | limit 50",
+      "source": "/claude-gateway/gateway"
+    }
+  ],
+  "invoiceWindow": {
+    "from": "2026-10-03",
+    "to": "2026-10-09"
+  },
+  "invoiceError": null
+}

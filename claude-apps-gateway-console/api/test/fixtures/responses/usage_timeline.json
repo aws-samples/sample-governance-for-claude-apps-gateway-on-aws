@@ -1,0 +1,157 @@
+{
+  "step": 86400,
+  "cost": [
+    {
+      "t": "2026-09-28T03:52:03.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-09-29T00:00:00.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-09-30T00:00:00.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-10-01T00:00:00.000Z",
+      "claude-opus-5": 15.820642999999999,
+      "claude-fable-5": 22.287876999999998,
+      "claude-opus-5-5": 39.8561928,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-10-02T00:00:00.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-10-03T00:00:00.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-10-04T00:00:00.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-10-05T00:00:00.000Z",
+      "claude-opus-5": 6.55430225,
+      "claude-fable-5": 45.047317,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0.101732
+    }
+  ],
+  "tokens": [
+    {
+      "t": "2026-09-28T03:52:03.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-09-29T00:00:00.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-09-30T00:00:00.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-10-01T00:00:00.000Z",
+      "claude-opus-5": 13414385,
+      "claude-fable-5": 11455843,
+      "claude-opus-5-5": 41396315,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-10-02T00:00:00.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-10-03T00:00:00.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-10-04T00:00:00.000Z",
+      "claude-opus-5": 0,
+      "claude-fable-5": 0,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 0
+    },
+    {
+      "t": "2026-10-05T00:00:00.000Z",
+      "claude-opus-5": 4522169,
+      "claude-fable-5": 31295331,
+      "claude-opus-5-5": 0,
+      "claude-haiku-4-5": 49230
+    }
+  ],
+  "series": [
+    "claude-opus-5",
+    "claude-fable-5",
+    "claude-opus-5-5",
+    "claude-haiku-4-5"
+  ],
+  "queries": [
+    {
+      "kind": "promql",
+      "text": "sum by (model) (sum_over_time({__name__=\"claude_code.cost.usage\"}[21h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (model) (sum_over_time({__name__=\"claude_code.cost.usage\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (model) (sum_over_time({__name__=\"claude_code.cost.usage\"}[4h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (model) (sum_over_time({__name__=\"claude_code.token.usage\"}[21h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (model) (sum_over_time({__name__=\"claude_code.token.usage\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (model) (sum_over_time({__name__=\"claude_code.token.usage\"}[4h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "users": [
+    {
+      "username": "9478b418-0000-7000-8000-fb96981cad0a",
+      "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "emailVerified": true,
+      "status": "CONFIRMED",
+      "enabled": true,
+      "created": "2026-10-01T01:33:36.715Z",
+      "modified": "2026-10-05T01:56:04.855Z",
+      "groups": [],
+      "activity": {
+        "requests": 708,
+        "errors": 20,
+        "sessions": 2,
+        "bootstraps": 458,
+        "managed": 0,
+        "lastSeen": "2026-10-05T03:44:08.563Z"
+      },
+      "policyIndex": 0,
+      "usage": {
+        "cost": 129.66806405,
+        "tokens": 102133273,
+        "input": 552670,
+        "output": 1048659,
+        "sessions": 13,
+        "todayUsd": 51.703351250000004
+      },
+      "spend": {
+        "monthToDate": 71.15073000000001,
+        "cap": null,
+        "utilization": null
+      },
+      "neverSignedIn": false
+    }
+  ],
+  "orphans": [],
+  "groups": [],
+  "groupsClaimConfigured": false,
+  "groupsClaim": null,
+  "groupMatch": "none",
+  "usageAvailable": true,
+  "spendAvailable": true,
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter ispresent(sub) | stats sum(evt=\"inference\" and path=\"/v1/messages\") as requests, sum(evt=\"inference\" and path=\"/v1/messages\" and status>=400) as errors, sum(evt=\"session.mint\") as sessions, sum(evt=\"desktop_bootstrap.serve\") as bootstraps, sum(evt=\"managed.serve\") as managed, max(@timestamp) as lastSeen, latest(email) as email by sub",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\",model,type) (sum_over_time({__name__=\"claude_code.token.usage\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\",model) (sum_over_time({__name__=\"claude_code.cost.usage\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\") (sum_over_time({__name__=\"claude_code.session.count\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\") (sum_over_time({__name__=\"claude_code.cost.usage\"}[4h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"session.mint\" | stats count() as n by sub",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @message | filter @message like /spend meter has no exact rates/ | sort @timestamp desc | limit 50",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

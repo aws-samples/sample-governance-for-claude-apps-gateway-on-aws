@@ -1,0 +1,61 @@
+{
+  "available": true,
+  "period": "monthly",
+  "rows": [
+    {
+      "userId": "9478b418-0000-7000-8000-fb96981cad0a",
+      "email": "person-bc87c6@example.com",
+      "name": null,
+      "groups": [],
+      "period": "monthly",
+      "spendUsd": 71.15073000000001,
+      "capUsd": null,
+      "capSource": null,
+      "spendLimitId": null,
+      "utilization": null,
+      "blocked": false,
+      "suspended": false
+    }
+  ],
+  "hasMore": false,
+  "page": 1,
+  "limit": 25,
+  "pageCount": 1,
+  "total": 1,
+  "sort": "spend_desc",
+  "filter": "all",
+  "q": null,
+  "counts": {
+    "all": 1,
+    "capped": 0,
+    "near": 0,
+    "none": 1,
+    "suspended": 0
+  },
+  "totals": {
+    "people": 1,
+    "spentUsd": 71.15073,
+    "near": 0,
+    "highest": null
+  },
+  "truncated": false,
+  "walkedAt": "2026-10-03T20:30:00.000Z",
+  "meter": {
+    "unknownRateModels": [],
+    "defaultTier": {
+      "inputPerMtok": 5,
+      "outputPerMtok": 25,
+      "cacheWritePerMtok": 6.25,
+      "cacheReadPerMtok": 0.5
+    },
+    "note": "All configured models are metered at exact rates.",
+    "checked": true
+  },
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @message | filter @message like /spend meter has no exact rates/ or evt = \"config.load\" | sort @timestamp desc | limit 200",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

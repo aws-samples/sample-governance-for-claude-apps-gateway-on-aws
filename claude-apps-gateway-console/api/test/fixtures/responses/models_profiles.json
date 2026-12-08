@@ -1,0 +1,253 @@
+{
+  "profiles": [
+    {
+      "id": "us.anthropic.claude-3-sonnet-20240229-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-3-haiku-20240307-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-opus-4-1-20250805-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-opus-4-5-20251101-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-opus-4-7",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-sonnet-4-20250514-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-sonnet-4-20250514-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-opus-4-5-20251101-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-opus-4-8",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-fable-5",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-fable-5",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-sonnet-5",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-opus-5",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-opus-4-6-v1",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-opus-4-6-v1",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-fable-5-1",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-fable-5-1",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-sonnet-4-6",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-opus-5-5",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-opus-5-5",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-opus-5",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-opus-4-8",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-sonnet-5",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-opus-4-7",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-sonnet-4-6",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    },
+    {
+      "id": "global.anthropic.claude-sonnet-5-5",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1"
+      ]
+    },
+    {
+      "id": "us.anthropic.claude-sonnet-5-5",
+      "status": "ACTIVE",
+      "regions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-2"
+      ]
+    }
+  ]
+}

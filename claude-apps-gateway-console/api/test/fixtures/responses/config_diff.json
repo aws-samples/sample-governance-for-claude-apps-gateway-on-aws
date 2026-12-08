@@ -1,0 +1,2011 @@
+{
+  "a": "c3C9jAKmnO.Qzdx5IgLTXgv0nUaBIUAF",
+  "b": "0CKKGvrdYMNvJzwjXQK0qbHdvr0Nttn3",
+  "added": 1,
+  "removed": 12,
+  "lines": [
+    {
+      "t": " ",
+      "l": "# gateway.yaml.template — Claude apps gateway config for the AWS / Bedrock worked example.",
+      "an": 1,
+      "bn": 1
+    },
+    {
+      "t": " ",
+      "l": "#",
+      "an": 2,
+      "bn": 2
+    },
+    {
+      "t": " ",
+      "l": "# This file is COMMITTED. `stamp-config.sh` substitutes the build-time",
+      "an": 3,
+      "bn": 3
+    },
+    {
+      "t": " ",
+      "l": "# double-at placeholders below with real literal values (from deploy inputs) to",
+      "an": 4,
+      "bn": 4
+    },
+    {
+      "t": " ",
+      "l": "# produce `gateway.yaml`, which the Dockerfile COPYs into the image. Baking (vs. mounting)",
+      "an": 5,
+      "bn": 5
+    },
+    {
+      "t": " ",
+      "l": "# for why config is baked into the image on ECS rather than mounted as a secret file.",
+      "an": 6,
+      "bn": 6
+    },
+    {
+      "t": " ",
+      "l": "#",
+      "an": 7,
+      "bn": 7
+    },
+    {
+      "t": " ",
+      "l": "# Two kinds of placeholder appear here, and they are resolved at DIFFERENT times:",
+      "an": 8,
+      "bn": 8
+    },
+    {
+      "t": " ",
+      "l": "#",
+      "an": 9,
+      "bn": 9
+    },
+    {
+      "t": " ",
+      "l": "#   double-at  (PUBLIC_URL, AWS_REGION, ...) — BUILD time. Replaced by",
+      "an": 10,
+      "bn": 10
+    },
+    {
+      "t": " ",
+      "l": "#               stamp-config.sh before `docker build`. These are non-secret values",
+      "an": 11,
+      "bn": 11
+    },
+    {
+      "t": " ",
+      "l": "#               known at deploy and rarely changed (public_url, region, issuer,",
+      "an": 12,
+      "bn": 12
+    },
+    {
+      "t": " ",
+      "l": "#               client_id, email domains). Baking them means the image is",
+      "an": 13,
+      "bn": 13
+    },
+    {
+      "t": " ",
+      "l": "#               per-environment by design (baked config = one image per environment).",
+      "an": 14,
+      "bn": 14
+    },
+    {
+      "t": " ",
+      "l": "#",
+      "an": 15,
+      "bn": 15
+    },
+    {
+      "t": " ",
+      "l": "#   dollar-brace  ${NAME} — BOOT time. Expanded by the gateway itself when it reads",
+      "an": 16,
+      "bn": 16
+    },
+    {
+      "t": " ",
+      "l": "#               the file. Used for exactly two categories: secrets (never committed)",
+      "an": 17,
+      "bn": 17
+    },
+    {
+      "t": " ",
+      "l": "#               and values that don't exist until the deploy creates them (the RDS",
+      "an": 18,
+      "bn": 18
+    },
+    {
+      "t": " ",
+      "l": "#               endpoint + generated DB credentials). stamp-config.sh leaves these",
+      "an": 19,
+      "bn": 19
+    },
+    {
+      "t": " ",
+      "l": "#               untouched.",
+      "an": 20,
+      "bn": 20
+    },
+    {
+      "t": " ",
+      "l": "#",
+      "an": 21,
+      "bn": 21
+    },
+    {
+      "t": " ",
+      "l": "# Run the gateway with:  claude gateway --config /etc/claude/gateway.yaml",
+      "an": 22,
+      "bn": 22
+    },
+    {
+      "t": " ",
+      "l": "# Operational log verbosity is the CLAUDE_GATEWAY_LOG_LEVEL env var",
+      "an": 23,
+      "bn": 23
+    },
+    {
+      "t": " ",
+      "l": "# (info | warn | error; default info). It never affects audit events.",
+      "an": 24,
+      "bn": 24
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 25,
+      "bn": 25
+    },
+    {
+      "t": " ",
+      "l": "listen:",
+      "an": 26,
+      "bn": 26
+    },
+    {
+      "t": " ",
+      "l": "  host: 0.0.0.0",
+      "an": 27,
+      "bn": 27
+    },
+    {
+      "t": " ",
+      "l": "  port: 8080",
+      "an": 28,
+      "bn": 28
+    },
+    {
+      "t": " ",
+      "l": "  # The externally visible HTTPS origin. The gateway builds its OIDC redirect_uri",
+      "an": 29,
+      "bn": 29
+    },
+    {
+      "t": " ",
+      "l": "  # and discovery doc ONLY from this — never from X-Forwarded-* (those are",
+      "an": 30,
+      "bn": 30
+    },
+    {
+      "t": " ",
+      "l": "  # client-spoofable). Must resolve to PRIVATE IPs only on developer machines, or",
+      "an": 31,
+      "bn": 31
+    },
+    {
+      "t": " ",
+      "l": "  # `/login` rejects it. Here it is the internal ALB's hostname.",
+      "an": 32,
+      "bn": 32
+    },
+    {
+      "t": " ",
+      "l": "  public_url: https://claude-gateway.example.com",
+      "an": 33,
+      "bn": 33
+    },
+    {
+      "t": " ",
+      "l": "  # The ALB terminates TLS (bring-your-own ACM cert), so the gateway speaks plain",
+      "an": 34,
+      "bn": 34
+    },
+    {
+      "t": " ",
+      "l": "  # HTTP behind it — no `tls:` block. Trust X-Forwarded-For only from the ALB so",
+      "an": 35,
+      "bn": 35
+    },
+    {
+      "t": " ",
+      "l": "  # real client IPs surface for per-IP rate limits and audit. Set to the ALB",
+      "an": 36,
+      "bn": 36
+    },
+    {
+      "t": " ",
+      "l": "  # subnet CIDRs (the private-subnet ranges the ALB ENIs live in).",
+      "an": 37,
+      "bn": 37
+    },
+    {
+      "t": " ",
+      "l": "  # [LOCAL CHANGE] ALB nodes live in the VPC's public subnets (10.30.0.0/16), so",
+      "an": 38,
+      "bn": 38
+    },
+    {
+      "t": " ",
+      "l": "  # the gateway reads the real client IP from X-Forwarded-For for allow_cidrs.",
+      "an": 39,
+      "bn": 39
+    },
+    {
+      "t": " ",
+      "l": "  trusted_proxies:",
+      "an": 40,
+      "bn": 40
+    },
+    {
+      "t": " ",
+      "l": "    - 10.30.0.0/16",
+      "an": 41,
+      "bn": 41
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 42,
+      "bn": 42
+    },
+    {
+      "t": " ",
+      "l": "oidc:",
+      "an": 43,
+      "bn": 43
+    },
+    {
+      "t": " ",
+      "l": "  # All three below are non-secret, known at deploy, and rarely change → baked.",
+      "an": 44,
+      "bn": 44
+    },
+    {
+      "t": " ",
+      "l": "  issuer: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE61",
+      "an": 45,
+      "bn": 45
+    },
+    {
+      "t": " ",
+      "l": "  client_id: exampleclient717bfeef8e6e9",
+      "an": 46,
+      "bn": 46
+    },
+    {
+      "t": " ",
+      "l": "  client_secret: ${OIDC_CLIENT_SECRET}   # the one secret in this block (env-injected)",
+      "an": 47,
+      "bn": 47
+    },
+    {
+      "t": " ",
+      "l": "  allowed_email_domains: [example.com]",
+      "an": 48,
+      "bn": 48
+    },
+    {
+      "t": " ",
+      "l": "  # Cognito does not support offline_access; override default scopes here.",
+      "an": 49,
+      "bn": 49
+    },
+    {
+      "t": " ",
+      "l": "  # [LOCAL CHANGE] Cognito issuer → scopes without offline_access (Cognito still",
+      "an": 50,
+      "bn": 50
+    },
+    {
+      "t": " ",
+      "l": "  # issues refresh tokens for the authorization-code grant).",
+      "an": 51,
+      "bn": 51
+    },
+    {
+      "t": " ",
+      "l": "  scopes: [openid, email, profile]",
+      "an": 52,
+      "bn": 52
+    },
+    {
+      "t": " ",
+      "l": "  # Per-IdP notes — uncomment what your provider needs:",
+      "an": 53,
+      "bn": 53
+    },
+    {
+      "t": " ",
+      "l": "  #   Okta (org server https://example.okta.com): id_token omits email/groups →",
+      "an": 54,
+      "bn": 54
+    },
+    {
+      "t": " ",
+      "l": "  #     userinfo_fallback: true",
+      "an": 55,
+      "bn": 55
+    },
+    {
+      "t": " ",
+      "l": "  #   Okta (custom server .../oauth2/default): emits claims directly, no fallback.",
+      "an": 56,
+      "bn": 56
+    },
+    {
+      "t": " ",
+      "l": "  #   Microsoft Entra: issuer https://login.microsoftonline.com/<tenant>/v2.0 ;",
+      "an": 57,
+      "bn": 57
+    },
+    {
+      "t": " ",
+      "l": "  #     groups arrive as Object IDs (GUIDs) — match on those, or use App Roles",
+      "an": 58,
+      "bn": 58
+    },
+    {
+      "t": " ",
+      "l": "  #     with `groups_claim: roles`.",
+      "an": 59,
+      "bn": 59
+    },
+    {
+      "t": " ",
+      "l": "  #   Keycloak / Dex behind corporate PKI: set `ca_cert_pem:`; lightweight access",
+      "an": 60,
+      "bn": 60
+    },
+    {
+      "t": " ",
+      "l": "  #     tokens need `userinfo_fallback: true`.",
+      "an": 61,
+      "bn": 61
+    },
+    {
+      "t": " ",
+      "l": "  # userinfo_fallback: true",
+      "an": 62,
+      "bn": 62
+    },
+    {
+      "t": " ",
+      "l": "  # Google-only: stamp-config.sh auto-fills the block below when the issuer is",
+      "an": 63,
+      "bn": 63
+    },
+    {
+      "t": " ",
+      "l": "  # accounts.google.com (Google rejects the default `offline_access` scope; refresh",
+      "an": 64,
+      "bn": 64
+    },
+    {
+      "t": " ",
+      "l": "  # tokens come from access_type=offline + prompt=consent instead). Non-Google",
+      "an": 65,
+      "bn": 65
+    },
+    {
+      "t": " ",
+      "l": "  # issuers stamp to nothing here and keep the default scopes.",
+      "an": 66,
+      "bn": 66
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 67,
+      "bn": 67
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 68,
+      "bn": 68
+    },
+    {
+      "t": " ",
+      "l": "session:",
+      "an": 69,
+      "bn": 69
+    },
+    {
+      "t": " ",
+      "l": "  jwt_secret: ${GATEWAY_JWT_SECRET}   # >= 32 bytes, e.g. `openssl rand -base64 32`",
+      "an": 70,
+      "bn": 70
+    },
+    {
+      "t": " ",
+      "l": "  # Bearer token lifetime. Default 1h is the secure choice: it assumes the IdP",
+      "an": 71,
+      "bn": 71
+    },
+    {
+      "t": " ",
+      "l": "  # issues refresh tokens (offline_access, in the default scopes), so the CLI",
+      "an": 72,
+      "bn": 72
+    },
+    {
+      "t": " ",
+      "l": "  # renews silently AND a disabled user loses access within <= 1h on the next",
+      "an": 73,
+      "bn": 73
+    },
+    {
+      "t": " ",
+      "l": "  # failed refresh.",
+      "an": 74,
+      "bn": 74
+    },
+    {
+      "t": " ",
+      "l": "  ttl_hours: 1",
+      "an": 75,
+      "bn": 75
+    },
+    {
+      "t": " ",
+      "l": "  # Refresh-token recipes by IdP:",
+      "an": 76,
+      "bn": 76
+    },
+    {
+      "t": " ",
+      "l": "  #   Okta / Entra: default `offline_access` scope suffices.",
+      "an": 77,
+      "bn": 77
+    },
+    {
+      "t": " ",
+      "l": "  #   Google: ignores offline_access — set, in the oidc block:",
+      "an": 78,
+      "bn": 78
+    },
+    {
+      "t": " ",
+      "l": "  #     scopes: [openid, profile, email]",
+      "an": 79,
+      "bn": 79
+    },
+    {
+      "t": " ",
+      "l": "  #     extra_auth_params: { access_type: offline, prompt: consent }",
+      "an": 80,
+      "bn": 80
+    },
+    {
+      "t": " ",
+      "l": "  # Opt-out: ONLY if your IdP can't issue refresh tokens, raise ttl_hours to 8-12",
+      "an": 81,
+      "bn": 81
+    },
+    {
+      "t": " ",
+      "l": "  # (no silent renewal otherwise) — deprovisioning then lags by that TTL.",
+      "an": 82,
+      "bn": 82
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 83,
+      "bn": 83
+    },
+    {
+      "t": " ",
+      "l": "store:",
+      "an": 84,
+      "bn": 84
+    },
+    {
+      "t": " ",
+      "l": "  # Credentials are split OUT of the URL (store.username/password take precedence",
+      "an": 85,
+      "bn": 85
+    },
+    {
+      "t": " ",
+      "l": "  # over any creds in the URL) so they stay in the RDS-generated secret. The host",
+      "an": 86,
+      "bn": 86
+    },
+    {
+      "t": " ",
+      "l": "  # is a deploy-created fact, so it's an env var, not baked; the db-name is baked.",
+      "an": 87,
+      "bn": 87
+    },
+    {
+      "t": " ",
+      "l": "  postgres_url: postgres://${DB_HOST}:5432/claude_gateway?sslmode=require",
+      "an": 88,
+      "bn": 88
+    },
+    {
+      "t": " ",
+      "l": "  username: ${DB_USER}",
+      "an": 89,
+      "bn": 89
+    },
+    {
+      "t": " ",
+      "l": "  password: ${DB_PASSWORD}",
+      "an": 90,
+      "bn": 90
+    },
+    {
+      "t": " ",
+      "l": "  # max_connections: 5   # keep replicas x this below RDS max_connections",
+      "an": 91,
+      "bn": 91
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 92,
+      "bn": 92
+    },
+    {
+      "t": " ",
+      "l": "upstreams:",
+      "an": 93,
+      "bn": 93
+    },
+    {
+      "t": " ",
+      "l": "  - provider: bedrock",
+      "an": 94,
+      "bn": 94
+    },
+    {
+      "t": " ",
+      "l": "    region: us-east-1",
+      "an": 95,
+      "bn": 95
+    },
+    {
+      "t": " ",
+      "l": "    auth: {}                 # AWS default credential chain → the ECS task role",
+      "an": 96,
+      "bn": 96
+    },
+    {
+      "t": " ",
+      "l": "    # FIPS / VPC-endpoint override:",
+      "an": 97,
+      "bn": 97
+    },
+    {
+      "t": " ",
+      "l": "    # base_url: https://bedrock-runtime-fips.us-east-1.amazonaws.com",
+      "an": 98,
+      "bn": 98
+    },
+    {
+      "t": " ",
+      "l": "  # Multi-upstream failover (provisioned-throughput → on-demand → second region).",
+      "an": 99,
+      "bn": 99
+    },
+    {
+      "t": " ",
+      "l": "  # Give each a distinct `name:`. On 2.1.198+ the gateway fails over on 5xx, 429,",
+      "an": 100,
+      "bn": 100
+    },
+    {
+      "t": " ",
+      "l": "  # 401, 403, 404, and timeout — so an upstream that hasn't enabled a model (404)",
+      "an": 101,
+      "bn": 101
+    },
+    {
+      "t": " ",
+      "l": "  # falls through to one that has; other 4xx (a bad request) does not. (Pre-2.1.198",
+      "an": 102,
+      "bn": 102
+    },
+    {
+      "t": " ",
+      "l": "  # returned the first 404 to the client instead of trying later upstreams.)",
+      "an": 103,
+      "bn": 103
+    },
+    {
+      "t": " ",
+      "l": "  # - name: bedrock-pt",
+      "an": 104,
+      "bn": 104
+    },
+    {
+      "t": " ",
+      "l": "  #   provider: bedrock",
+      "an": 105,
+      "bn": 105
+    },
+    {
+      "t": " ",
+      "l": "  #   region: us-east-1",
+      "an": 106,
+      "bn": 106
+    },
+    {
+      "t": " ",
+      "l": "  #   auth: {}",
+      "an": 107,
+      "bn": 107
+    },
+    {
+      "t": " ",
+      "l": "  # - name: bedrock-od",
+      "an": 108,
+      "bn": 108
+    },
+    {
+      "t": " ",
+      "l": "  #   provider: bedrock",
+      "an": 109,
+      "bn": 109
+    },
+    {
+      "t": " ",
+      "l": "  #   region: us-west-2",
+      "an": 110,
+      "bn": 110
+    },
+    {
+      "t": " ",
+      "l": "  #   auth: {}",
+      "an": 111,
+      "bn": 111
+    },
+    {
+      "t": " ",
+      "l": "  # (with a matching `models:` block mapping the PT ARN to bedrock-pt)",
+      "an": 112,
+      "bn": 112
+    },
+    {
+      "t": " ",
+      "l": "  #",
+      "an": 113,
+      "bn": 113
+    },
+    {
+      "t": " ",
+      "l": "  # Claude Platform on AWS (anthropicAws) — an alternative AWS-native upstream,",
+      "an": 114,
+      "bn": 114
+    },
+    {
+      "t": " ",
+      "l": "  # distinct from Bedrock: it serves the first-party Anthropic API on AWS at",
+      "an": 115,
+      "bn": 115
+    },
+    {
+      "t": " ",
+      "l": "  # aws-external-anthropic.<region>.api.aws, uses first-party model IDs, honors",
+      "an": 116,
+      "bn": 116
+    },
+    {
+      "t": " ",
+      "l": "  # anthropic-beta headers, and serves count_tokens — none of Bedrock's translation",
+      "an": 117,
+      "bn": 117
+    },
+    {
+      "t": " ",
+      "l": "  # applies. Requires CLAUDE_VERSION >= 2.1.198 (earlier gateways reject the provider",
+      "an": 118,
+      "bn": 118
+    },
+    {
+      "t": " ",
+      "l": "  # at boot). It runs in a SEPARATE AWS account and signs SigV4 for its own service",
+      "an": 119,
+      "bn": 119
+    },
+    {
+      "t": " ",
+      "l": "  # name (aws-external-anthropic), so the Bedrock-scoped task role does NOT authorize",
+      "an": 120,
+      "bn": 120
+    },
+    {
+      "t": " ",
+      "l": "  # it — use an API key, or grant the task role access to that service:",
+      "an": 121,
+      "bn": 121
+    },
+    {
+      "t": " ",
+      "l": "  # - provider: anthropicAws",
+      "an": 122,
+      "bn": 122
+    },
+    {
+      "t": " ",
+      "l": "  #   region: us-east-1",
+      "an": 123,
+      "bn": 123
+    },
+    {
+      "t": " ",
+      "l": "  #   workspace_id: wrkspc_...        # required; sent as a header on every request",
+      "an": 124,
+      "bn": 124
+    },
+    {
+      "t": " ",
+      "l": "  #   auth:",
+      "an": 125,
+      "bn": 125
+    },
+    {
+      "t": " ",
+      "l": "  #     api_key: ${ANTHROPIC_AWS_API_KEY}   # sent as x-api-key",
+      "an": 126,
+      "bn": 126
+    },
+    {
+      "t": " ",
+      "l": "  #   # OR SigV4 via the AWS default credential chain: auth: {}",
+      "an": 127,
+      "bn": 127
+    },
+    {
+      "t": " ",
+      "l": "  # (the built-in catalog routes here with no `models:` block, since it resolves",
+      "an": 128,
+      "bn": 128
+    },
+    {
+      "t": " ",
+      "l": "  #  first-party model IDs; if you curate `models:`, key the entry `anthropicAws:`)",
+      "an": 129,
+      "bn": 129
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 130,
+      "bn": 130
+    },
+    {
+      "t": " ",
+      "l": "telemetry:",
+      "an": 131,
+      "bn": 131
+    },
+    {
+      "t": " ",
+      "l": "  # Forwards to an ADOT collector sidecar running in the same Fargate task. The",
+      "an": 132,
+      "bn": 132
+    },
+    {
+      "t": " ",
+      "l": "  # collector receives OTLP on localhost:4318 and relays to CloudWatch's native",
+      "an": 133,
+      "bn": 133
+    },
+    {
+      "t": " ",
+      "l": "  # OTLP metrics endpoint using SigV4 via the task role — no bearer token or API",
+      "an": 134,
+      "bn": 134
+    },
+    {
+      "t": " ",
+      "l": "  # key to manage or rotate.",
+      "an": 135,
+      "bn": 135
+    },
+    {
+      "t": " ",
+      "l": "  # Telemetry turns on only when forward_to AND listen.public_url are both set;",
+      "an": 136,
+      "bn": 136
+    },
+    {
+      "t": " ",
+      "l": "  # the gateway then pushes OTEL_* env to clients (one-time client approval dialog).",
+      "an": 137,
+      "bn": 137
+    },
+    {
+      "t": " ",
+      "l": "  forward_to:",
+      "an": 138,
+      "bn": 138
+    },
+    {
+      "t": " ",
+      "l": "    # No /v1/metrics suffix: the gateway appends the OTLP-standard signal path",
+      "an": 139,
+      "bn": 139
+    },
+    {
+      "t": " ",
+      "l": "    # itself (like any OTLP HTTP exporter), so a base URL that already ends in",
+      "an": 140,
+      "bn": 140
+    },
+    {
+      "t": " ",
+      "l": "    # /v1/metrics gets it doubled and 404s — see gotchas.md.",
+      "an": 141,
+      "bn": 141
+    },
+    {
+      "t": " ",
+      "l": "    - url: http://localhost:4318",
+      "an": 142,
+      "bn": 142
+    },
+    {
+      "t": " ",
+      "l": "      # Default is metrics-only. Metrics are aggregate counters (tokens, requests,",
+      "an": 143,
+      "bn": 143
+    },
+    {
+      "t": " ",
+      "l": "      # latency, model, user identity). logs/traces carry sensitive data and should",
+      "an": 144,
+      "bn": 144
+    },
+    {
+      "t": " ",
+      "l": "      # only be enabled on destinations with appropriate access controls.",
+      "an": 145,
+      "bn": 145
+    },
+    {
+      "t": " ",
+      "l": "      metrics: true",
+      "an": 146,
+      "bn": 146
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 147,
+      "bn": 147
+    },
+    {
+      "t": " ",
+      "l": "# Explicit model catalog (see `models:` at the bottom) instead of the built-in",
+      "an": 148,
+      "bn": 148
+    },
+    {
+      "t": " ",
+      "l": "# one, so every model maps to a GLOBAL inference profile and no region-specific",
+      "an": 149,
+      "bn": 149
+    },
+    {
+      "t": " ",
+      "l": "# us.* default can leak in. `availableModels` below is the picker allowlist —",
+      "an": 150,
+      "bn": 150
+    },
+    {
+      "t": " ",
+      "l": "# align it with the models you've enabled access for; enforced server-side at",
+      "an": 151,
+      "bn": 151
+    },
+    {
+      "t": " ",
+      "l": "# /v1/messages, so a patched client can't bypass it.",
+      "an": 152,
+      "bn": 152
+    },
+    {
+      "t": " ",
+      "l": "auto_include_builtin_models: false",
+      "an": 153,
+      "bn": 153
+    },
+    {
+      "t": " ",
+      "l": "managed:",
+      "an": 154,
+      "bn": 154
+    },
+    {
+      "t": " ",
+      "l": "  policies:",
+      "an": 155,
+      "bn": 155
+    },
+    {
+      "t": " ",
+      "l": "    # Example group-scoped policy (uncomment + adapt). Specific matches first;",
+      "an": 156,
+      "bn": 156
+    },
+    {
+      "t": " ",
+      "l": "    # they inherit any key they don't set from the match:{} base below.",
+      "an": 157,
+      "bn": 157
+    },
+    {
+      "t": " ",
+      "l": "    # - match: { groups: [eng-contractors] }",
+      "an": 158,
+      "bn": 158
+    },
+    {
+      "t": " ",
+      "l": "    #   cli:",
+      "an": 159,
+      "bn": 159
+    },
+    {
+      "t": " ",
+      "l": "    #     availableModels: [claude-haiku-4-5]",
+      "an": 160,
+      "bn": 160
+    },
+    {
+      "t": " ",
+      "l": "    #     enforceAvailableModels: true",
+      "an": 161,
+      "bn": 161
+    },
+    {
+      "t": " ",
+      "l": "    #     permissions: { allow: [Read, Grep] }",
+      "an": 162,
+      "bn": 162
+    },
+    {
+      "t": " ",
+      "l": "    #   # Claude Desktop feature gates (see the desktop: note on the base policy below).",
+      "an": 163,
+      "bn": 163
+    },
+    {
+      "t": " ",
+      "l": "    #   desktop:",
+      "an": 164,
+      "bn": 164
+    },
+    {
+      "t": " ",
+      "l": "    #     isLocalDevMcpEnabled: false",
+      "an": 165,
+      "bn": 165
+    },
+    {
+      "t": " ",
+      "l": "    #     disableAutoUpdates: true",
+      "an": 166,
+      "bn": 166
+    },
+    {
+      "t": " ",
+      "l": "    #     # `enabled: true` is REQUIRED — Desktop's banner.enabled has no default, so a",
+      "an": 167,
+      "bn": 167
+    },
+    {
+      "t": " ",
+      "l": "    #     # banner with only `text:` renders nothing.",
+      "an": 168,
+      "bn": 168
+    },
+    {
+      "t": " ",
+      "l": "    #     banner: { enabled: true, text: \"Contractor build: internal use only\" }",
+      "an": 169,
+      "bn": 169
+    },
+    {
+      "t": " ",
+      "l": "    # Per-team cost attribution: OTEL_RESOURCE_ATTRIBUTES is stamped on every",
+      "an": 170,
+      "bn": 170
+    },
+    {
+      "t": " ",
+      "l": "    # OTLP export, so CloudWatch's PromQL layer can group spend/usage by team",
+      "an": 171,
+      "bn": 171
+    },
+    {
+      "t": " ",
+      "l": "    # (sum by (\"@resource.team.id\") (...)) same as user.id/user.email already are.",
+      "an": 172,
+      "bn": 172
+    },
+    {
+      "t": " ",
+      "l": "    # - match: { groups: [team-platform] }",
+      "an": 173,
+      "bn": 173
+    },
+    {
+      "t": " ",
+      "l": "    #   cli:",
+      "an": 174,
+      "bn": 174
+    },
+    {
+      "t": " ",
+      "l": "    #     env:",
+      "an": 175,
+      "bn": 175
+    },
+    {
+      "t": " ",
+      "l": "    #       OTEL_RESOURCE_ATTRIBUTES: \"team.id=platform,department=engineering,cost_center=cc-1001\"",
+      "an": 176,
+      "bn": 176
+    },
+    {
+      "t": " ",
+      "l": "    # Catch-all base: matches every authenticated user.",
+      "an": 177,
+      "bn": 177
+    },
+    {
+      "t": " ",
+      "l": "    - match: {}",
+      "an": 178,
+      "bn": 178
+    },
+    {
+      "t": " ",
+      "l": "      cli:",
+      "an": 179,
+      "bn": 179
+    },
+    {
+      "t": " ",
+      "l": "        # [LOCAL CHANGE] Requested set: Opus 5.5 (first = Desktop default), Opus 5,",
+      "an": 180,
+      "bn": 180
+    },
+    {
+      "t": " ",
+      "l": "        # Fable 5. Haiku 4.5 kept for background tasks (titles, summaries) that",
+      "an": 181,
+      "bn": 181
+    },
+    {
+      "t": " ",
+      "l": "        # Desktop/Claude Code send to the small model.",
+      "an": 182,
+      "bn": 182
+    },
+    {
+      "t": " ",
+      "l": "        availableModels:",
+      "an": 183,
+      "bn": 183
+    },
+    {
+      "t": " ",
+      "l": "          - claude-opus-5-5",
+      "an": 184,
+      "bn": 184
+    },
+    {
+      "t": " ",
+      "l": "          - claude-opus-5",
+      "an": 185,
+      "bn": 185
+    },
+    {
+      "t": " ",
+      "l": "          - claude-fable-5",
+      "an": 186,
+      "bn": 186
+    },
+    {
+      "t": " ",
+      "l": "          - claude-haiku-4-5",
+      "an": 187,
+      "bn": 187
+    },
+    {
+      "t": " ",
+      "l": "        enforceAvailableModels: true",
+      "an": 188,
+      "bn": 188
+    },
+    {
+      "t": " ",
+      "l": "        # CLAUDE DESKTOP, part 1 of 2 (uncomment if you deploy Desktop). Desktop hands",
+      "an": 189,
+      "bn": 189
+    },
+    {
+      "t": " ",
+      "l": "        # this policy to the embedded Claude Code sessions it launches as PARENT",
+      "an": 190,
+      "bn": 190
+    },
+    {
+      "t": " ",
+      "l": "        # settings, and Claude Code IGNORES parent settings on a machine with an",
+      "an": 191,
+      "bn": 191
+    },
+    {
+      "t": " ",
+      "l": "        # admin-deployed managed source unless the WINNING source opts in with this key",
+      "an": 192,
+      "bn": 192
+    },
+    {
+      "t": " ",
+      "l": "        # — so mirror it in the MDM managed-settings.json (and in any HKLM policy /",
+      "an": 193,
+      "bn": 193
+    },
+    {
+      "t": " ",
+      "l": "        # macOS plist, which outrank the file). Machines that never sign in to the",
+      "an": 194,
+      "bn": 194
+    },
+    {
+      "t": " ",
+      "l": "        # gateway get policy from that file alone. Left off by default because it also",
+      "an": 195,
+      "bn": 195
+    },
+    {
+      "t": " ",
+      "l": "        # lets ANY launching host (Agent SDK app, IDE extension) supply parent settings;",
+      "an": 196,
+      "bn": 196
+    },
+    {
+      "t": " ",
+      "l": "        # the filter is restrictive-only except for allow rules and sandbox allowlists,",
+      "an": 197,
+      "bn": 197
+    },
+    {
+      "t": " ",
+      "l": "        # so pair it with the allowManaged*Only locks. See the README. NOTE those locks",
+      "an": 198,
+      "bn": 198
+    },
+    {
+      "t": " ",
+      "l": "        # need gateway-served clients on 2.1.273+: through 2.1.272 allowManagedMcpServersOnly,",
+      "an": 199,
+      "bn": 199
+    },
+    {
+      "t": " ",
+      "l": "        # deniedMcpServers and disableClaudeAiConnectors set via MDM or managed-settings.json",
+      "an": 200,
+      "bn": 200
+    },
+    {
+      "t": " ",
+      "l": "        # were IGNORED whenever server-managed settings were also present — which is always",
+      "an": 201,
+      "bn": 201
+    },
+    {
+      "t": " ",
+      "l": "        # true here — so on older clients the pairing above was silently inert.",
+      "an": 202,
+      "bn": 202
+    },
+    {
+      "t": " ",
+      "l": "        # parentSettingsBehavior: merge",
+      "an": 203,
+      "bn": 203
+    },
+    {
+      "t": " ",
+      "l": "      # [LOCAL CHANGE] Opt this base policy in to Claude Desktop (/user/bootstrap).",
+      "an": 204,
+      "bn": 204
+    },
+    {
+      "t": " ",
+      "l": "      # Only keys supported by the pinned gateway (2.1.274) are used; unknown or",
+      "an": 205,
+      "bn": 205
+    },
+    {
+      "t": " ",
+      "l": "      # too-new keys fail boot.",
+      "an": 206,
+      "bn": 206
+    },
+    {
+      "t": " ",
+      "l": "      desktop:",
+      "an": 207,
+      "bn": 207
+    },
+    {
+      "t": " ",
+      "l": "        modelDiscoveryEnabled: false",
+      "an": 208,
+      "bn": 208
+    },
+    {
+      "t": " ",
+      "l": "        chatTabEnabled: true",
+      "an": 209,
+      "bn": 209
+    },
+    {
+      "t": " ",
+      "l": "        coworkTabEnabled: true",
+      "an": 210,
+      "bn": 210
+    },
+    {
+      "t": " ",
+      "l": "        isClaudeCodeForDesktopEnabled: true",
+      "an": 211,
+      "bn": 211
+    },
+    {
+      "t": " ",
+      "l": "        isLocalDevMcpEnabled: false",
+      "an": 212,
+      "bn": 212
+    },
+    {
+      "t": " ",
+      "l": "        isDesktopExtensionEnabled: true",
+      "an": 213,
+      "bn": 213
+    },
+    {
+      "t": " ",
+      "l": "        isDesktopExtensionSignatureRequired: true",
+      "an": 214,
+      "bn": 214
+    },
+    {
+      "t": " ",
+      "l": "        banner: { enabled: true, text: \"Claude via apps gateway (Amazon Bedrock)\" }",
+      "an": 215,
+      "bn": 215
+    },
+    {
+      "t": " ",
+      "l": "      #",
+      "an": 216,
+      "bn": 216
+    },
+    {
+      "t": " ",
+      "l": "      # CLAUDE DESKTOP, part 2 of 2 — the /user/bootstrap opt-in. Presence of a",
+      "an": 217,
+      "bn": 217
+    },
+    {
+      "t": " ",
+      "l": "      # `desktop` key is what makes the gateway serve Desktop's configuration to this",
+      "an": 218,
+      "bn": 218
+    },
+    {
+      "t": " ",
+      "l": "      # policy's users; without it /user/bootstrap 404s for everyone (the safe default,",
+      "an": 219,
+      "bn": 219
+    },
+    {
+      "t": " ",
+      "l": "      # so this stays commented) and Desktop reports it can't fetch its config. Each",
+      "an": 220,
+      "bn": 220
+    },
+    {
+      "t": " ",
+      "l": "      # request is audited as desktop_bootstrap.serve / .denied. On the match:{} base",
+      "an": 221,
+      "bn": 221
+    },
+    {
+      "t": " ",
+      "l": "      # layer it opts in every policy that inherits. Requires gateway >= 2.1.203.",
+      "an": 222,
+      "bn": 222
+    },
+    {
+      "t": " ",
+      "l": "      #",
+      "an": 223,
+      "bn": 223
+    },
+    {
+      "t": " ",
+      "l": "      # `desktop: {}` on its own is a complete opt-in. The keys below are optional",
+      "an": 224,
+      "bn": 224
+    },
+    {
+      "t": " ",
+      "l": "      # feature gates with no CLI equivalent; each one omitted keeps Desktop's own",
+      "an": 225,
+      "bn": 225
+    },
+    {
+      "t": " ",
+      "l": "      # default. As of gateway 2.1.232 this block accepts every released Claude",
+      "an": 226,
+      "bn": 226
+    },
+    {
+      "t": " ",
+      "l": "      # Desktop setting and is validated at boot against Desktop's OWN schema, so",
+      "an": 227,
+      "bn": 227
+    },
+    {
+      "t": " ",
+      "l": "      # an UNKNOWN key — or a recognized key with a value Desktop would reject, a",
+      "an": 228,
+      "bn": 228
+    },
+    {
+      "t": " ",
+      "l": "      # legacy alias, or a key the gateway computes itself (inference connection,",
+      "an": 229,
+      "bn": 229
+    },
+    {
+      "t": " ",
+      "l": "      # model list, OTLP relay) — fails gateway boot. The rest of the response",
+      "an": 230,
+      "bn": 230
+    },
+    {
+      "t": " ",
+      "l": "      # comes from the cli: block above — availableModels, bare tool-name",
+      "an": 231,
+      "bn": 231
+    },
+    {
+      "t": " ",
+      "l": "      # permissions.deny entries, sandbox.network.allowedDomains, and an OTLP endpoint",
+      "an": 232,
+      "bn": 232
+    },
+    {
+      "t": " ",
+      "l": "      # when telemetry.forward_to is set. hooks and scoped rules like Bash(npm *) have",
+      "an": 233,
+      "bn": 233
+    },
+    {
+      "t": " ",
+      "l": "      # no Desktop equivalent and are dropped.",
+      "an": 234,
+      "bn": 234
+    },
+    {
+      "t": " ",
+      "l": "      #",
+      "an": 235,
+      "bn": 235
+    },
+    {
+      "t": " ",
+      "l": "      # Desktop clients need the other half: `bootstrapUrl` set to",
+      "an": 236,
+      "bn": 236
+    },
+    {
+      "t": " ",
+      "l": "      # <public_url>/user/bootstrap in Claude Desktop's own managed configuration — a",
+      "an": 237,
+      "bn": 237
+    },
+    {
+      "t": " ",
+      "l": "      # DIFFERENT key from the CLI's forceLoginGatewayUrl.",
+      "an": 238,
+      "bn": 238
+    },
+    {
+      "t": " ",
+      "l": "      # desktop:",
+      "an": 239,
+      "bn": 239
+    },
+    {
+      "t": " ",
+      "l": "      #   modelDiscoveryEnabled: false          # rely only on availableModels above",
+      "an": 240,
+      "bn": 240
+    },
+    {
+      "t": " ",
+      "l": "      #   coworkTabEnabled: true",
+      "an": 241,
+      "bn": 241
+    },
+    {
+      "t": " ",
+      "l": "      #   isClaudeCodeForDesktopEnabled: true",
+      "an": 242,
+      "bn": 242
+    },
+    {
+      "t": " ",
+      "l": "      #   # Chat tab is HIDDEN unless set true (Cowork and Code default on). Both of",
+      "an": 243,
+      "bn": 243
+    },
+    {
+      "t": " ",
+      "l": "      #   # these keys need gateway >= 2.1.227 — on an older pin they fail boot.",
+      "an": 244,
+      "bn": 244
+    },
+    {
+      "t": " ",
+      "l": "      #   chatTabEnabled: true",
+      "an": 245,
+      "bn": 245
+    },
+    {
+      "t": " ",
+      "l": "      #   chatAdvancedFileAnalysisEnabled: false  # no effect if permissions.deny blocks Bash",
+      "an": 246,
+      "bn": 246
+    },
+    {
+      "t": " ",
+      "l": "      #   # These three need gateway >= 2.1.232. disabledBuiltinTools is UNIONED with",
+      "an": 247,
+      "bn": 247
+    },
+    {
+      "t": " ",
+      "l": "      #   # the list derived from bare-tool-name permissions.deny above (so it can only",
+      "an": 248,
+      "bn": 248
+    },
+    {
+      "t": " ",
+      "l": "      #   # disable more, never re-enable); coworkEgressAllowedHosts REPLACES the list",
+      "an": 249,
+      "bn": 249
+    },
+    {
+      "t": " ",
+      "l": "      #   # derived from sandbox.network.allowedDomains. managedMcpServers HERE is",
+      "an": 250,
+      "bn": 250
+    },
+    {
+      "t": " ",
+      "l": "      #   # Desktop-only and takes an ARRAY; to push MCP servers to CLI clients set",
+      "an": 251,
+      "bn": 251
+    },
+    {
+      "t": " ",
+      "l": "      #   # managedMcpServers (an OBJECT keyed by server name) in the cli: block",
+      "an": 252,
+      "bn": 252
+    },
+    {
+      "t": " ",
+      "l": "      #   # above instead, which needs 2.1.259+. Only the .mcp.json spelling",
+      "an": 253,
+      "bn": 253
+    },
+    {
+      "t": " ",
+      "l": "      #   # mcpServers is rejected in a cli: block, at boot.",
+      "an": 254,
+      "bn": 254
+    },
+    {
+      "t": " ",
+      "l": "      #   disabledBuiltinTools: [WebSearch]",
+      "an": 255,
+      "bn": 255
+    },
+    {
+      "t": " ",
+      "l": "      #   coworkEgressAllowedHosts: [\"*.internal.example.com\"]",
+      "an": 256,
+      "bn": 256
+    },
+    {
+      "t": " ",
+      "l": "      #   isDesktopExtensionEnabled: true",
+      "an": 257,
+      "bn": 257
+    },
+    {
+      "t": " ",
+      "l": "      #   isDesktopExtensionSignatureRequired: true",
+      "an": 258,
+      "bn": 258
+    },
+    {
+      "t": " ",
+      "l": "      #   isLocalDevMcpEnabled: false",
+      "an": 259,
+      "bn": 259
+    },
+    {
+      "t": " ",
+      "l": "      #   disableAutoUpdates: false",
+      "an": 260,
+      "bn": 260
+    },
+    {
+      "t": " ",
+      "l": "      #   autoUpdaterEnforcementHours: 72",
+      "an": 261,
+      "bn": 261
+    },
+    {
+      "t": " ",
+      "l": "      #   banner: { enabled: true, text: \"Internal gateway build\", linkUrl: https://wiki.example.com/claude }",
+      "an": 262,
+      "bn": 262
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 263,
+      "bn": 263
+    },
+    {
+      "t": " ",
+      "l": "# [LOCAL CHANGE] Internet-facing ALB: default-deny at the gateway too, in addition",
+      "an": 264,
+      "bn": 264
+    },
+    {
+      "t": " ",
+      "l": "# to the ALB security group. Only the developer's public IP is admitted.",
+      "an": 265,
+      "bn": 265
+    },
+    {
+      "t": " ",
+      "l": "access_control:",
+      "an": 266,
+      "bn": 266
+    },
+    {
+      "t": " ",
+      "l": "  allow_cidrs:",
+      "an": 267,
+      "bn": 267
+    },
+    {
+      "t": " ",
+      "l": "    - 198.51.100.239/32",
+      "an": 268,
+      "bn": 268
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 269,
+      "bn": 269
+    },
+    {
+      "t": "-",
+      "l": "# [LOCAL CHANGE] Admin API enabled: /v1/organizations/spend_limits (caps, spend-to-date, audit).",
+      "an": 270
+    },
+    {
+      "t": "-",
+      "l": "# Both keys are injected from Secrets Manager by the task definition (same deploy as this block).",
+      "an": 271
+    },
+    {
+      "t": "-",
+      "l": "# The read key is what the read-only console uses; the write key is for setting caps.",
+      "an": 272
+    },
+    {
+      "t": "-",
+      "l": "admin:",
+      "an": 273
+    },
+    {
+      "t": "-",
+      "l": "  write_keys:",
+      "an": 274
+    },
+    {
+      "t": "-",
+      "l": "    - { id: operator, key: \"${GATEWAY_ADMIN_WRITE_KEY}\" }",
+      "an": 275
+    },
+    {
+      "t": "-",
+      "l": "  read_keys:",
+      "an": 276
+    },
+    {
+      "t": "-",
+      "l": "    - { id: console, key: \"${GATEWAY_ADMIN_READ_KEY}\" }",
+      "an": 277
+    },
+    {
+      "t": "-",
+      "l": "  blocked_message: \"Spend limit reached for this period. Contact the gateway operator to raise it.\"",
+      "an": 278
+    },
+    {
+      "t": "-",
+      "l": "  group_limit_mode: min",
+      "an": 279
+    },
+    {
+      "t": "-",
+      "l": "",
+      "an": 280
+    },
+    {
+      "t": " ",
+      "l": "# Optional blocks, left commented:",
+      "an": 281,
+      "bn": 270
+    },
+    {
+      "t": " ",
+      "l": "#",
+      "an": 282,
+      "bn": 271
+    },
+    {
+      "t": "-",
+      "l": "# admin (reference):  enables /v1/organizations/spend_limits + per-developer spend caps",
+      "an": 283
+    },
+    {
+      "t": "+",
+      "l": "# admin:        # enables /v1/organizations/spend_limits + per-developer spend caps",
+      "bn": 272
+    },
+    {
+      "t": " ",
+      "l": "#   write_keys:",
+      "an": 284,
+      "bn": 273
+    },
+    {
+      "t": " ",
+      "l": "#     - { id: terraform, key: \"${GATEWAY_ADMIN_WRITE_KEY}\" }",
+      "an": 285,
+      "bn": 274
+    },
+    {
+      "t": " ",
+      "l": "#   read_keys:",
+      "an": 286,
+      "bn": 275
+    },
+    {
+      "t": " ",
+      "l": "#     - { id: reporting, key: \"${GATEWAY_ADMIN_READ_KEY}\" }",
+      "an": 287,
+      "bn": 276
+    },
+    {
+      "t": " ",
+      "l": "#   # Both optional: admin_groups lets members of an IdP group call the admin API",
+      "an": 288,
+      "bn": 277
+    },
+    {
+      "t": " ",
+      "l": "#   # with their session bearer token instead of an x-api-key; blocked_message is",
+      "an": 289,
+      "bn": 278
+    },
+    {
+      "t": " ",
+      "l": "#   # appended to the 429 a capped developer sees. The admin block is validated",
+      "an": 290,
+      "bn": 279
+    },
+    {
+      "t": " ",
+      "l": "#   # STRICTLY — an unknown key here fails the boot.",
+      "an": 291,
+      "bn": 280
+    },
+    {
+      "t": " ",
+      "l": "#   admin_groups: [platform-finops]",
+      "an": 292,
+      "bn": 281
+    },
+    {
+      "t": " ",
+      "l": "#   blocked_message: \"Contact platform-team@company-com.example to request a higher limit.\"",
+      "an": 293,
+      "bn": 282
+    },
+    {
+      "t": " ",
+      "l": "#   # NOTE 1: enabling admin makes Postgres hold durable spend + audit + PII. Harden",
+      "an": 294,
+      "bn": 283
+    },
+    {
+      "t": " ",
+      "l": "#   # RDS (backups, deletion protection, multi-AZ) — see the README \"Productionising\".",
+      "an": 295,
+      "bn": 284
+    },
+    {
+      "t": " ",
+      "l": "#   # NOTE 2: uncommenting this is NOT sufficient on its own. The ${...} keys are",
+      "an": 296,
+      "bn": 285
+    },
+    {
+      "t": " ",
+      "l": "#   # expanded by the gateway at boot from the task definition's env, so the two",
+      "an": 297,
+      "bn": 286
+    },
+    {
+      "t": " ",
+      "l": "#   # secrets must be minted and injected in the SAME deploy or the container",
+      "an": 298,
+      "bn": 287
+    },
+    {
+      "t": " ",
+      "l": "#   # crash-loops with \"undefined env var in config\". Full steps: README §5.",
+      "an": 299,
+      "bn": 288
+    },
+    {
+      "t": " ",
+      "l": "#",
+      "an": 300,
+      "bn": 289
+    },
+    {
+      "t": " ",
+      "l": "# Model catalog. Each id maps to a GLOBAL cross-region inference profile",
+      "an": 301,
+      "bn": 290
+    },
+    {
+      "t": " ",
+      "l": "# (global.anthropic.*), which resolves from ANY Bedrock region — so this config is",
+      "an": 302,
+      "bn": 291
+    },
+    {
+      "t": " ",
+      "l": "# region-agnostic. For data residency, swap global. for a geo profile (us./eu./au.,",
+      "an": 303,
+      "bn": 292
+    },
+    {
+      "t": " ",
+      "l": "# and jp. for some models — geo coverage varies per model) and confirm the",
+      "an": 304,
+      "bn": 293
+    },
+    {
+      "t": " ",
+      "l": "# exact id per model with `aws bedrock list-inference-profiles`",
+      "an": 305,
+      "bn": 294
+    },
+    {
+      "t": " ",
+      "l": "# (see the README \"Regions & data residency\"). Claude Haiku 4.5 has no short alias —",
+      "an": 306,
+      "bn": 295
+    },
+    {
+      "t": " ",
+      "l": "# it uses the dated profile id. For provisioned throughput, point `bedrock:` at the PT ARN.",
+      "an": 307,
+      "bn": 296
+    },
+    {
+      "t": " ",
+      "l": "#",
+      "an": 308,
+      "bn": 297
+    },
+    {
+      "t": " ",
+      "l": "# Claude Fable 5 is opt-in: on Bedrock it requires a non-default data retention mode",
+      "an": 309,
+      "bn": 298
+    },
+    {
+      "t": " ",
+      "l": "# that isn't enabled in every region, so it 400s (\"data retention mode 'default' is",
+      "an": 310,
+      "bn": 299
+    },
+    {
+      "t": " ",
+      "l": "# not available for this model\") where the default three deploy cleanly. To add it,",
+      "an": 311,
+      "bn": 300
+    },
+    {
+      "t": " ",
+      "l": "# enable the retention prereq for your region, uncomment it in availableModels above,",
+      "an": 312,
+      "bn": 301
+    },
+    {
+      "t": " ",
+      "l": "# and uncomment the entry below.",
+      "an": 313,
+      "bn": 302
+    },
+    {
+      "t": " ",
+      "l": "# [LOCAL CHANGE] US geo inference profiles (us.*) instead of global.*: requests",
+      "an": 314,
+      "bn": 303
+    },
+    {
+      "t": " ",
+      "l": "# stay in us-east-1 / us-east-2 / us-west-2. All four profiles verified ACTIVE.",
+      "an": 315,
+      "bn": 304
+    },
+    {
+      "t": " ",
+      "l": "# Fable 5 additionally needs the account's Bedrock data retention mode set to",
+      "an": 316,
+      "bn": 305
+    },
+    {
+      "t": " ",
+      "l": "# aws_review in us-east-1 (see data-retention docs).",
+      "an": 317,
+      "bn": 306
+    },
+    {
+      "t": " ",
+      "l": "models:",
+      "an": 318,
+      "bn": 307
+    },
+    {
+      "t": " ",
+      "l": "  - id: claude-opus-5-5",
+      "an": 319,
+      "bn": 308
+    },
+    {
+      "t": " ",
+      "l": "    label: Claude Opus 5.5",
+      "an": 320,
+      "bn": 309
+    },
+    {
+      "t": " ",
+      "l": "    upstream_model:",
+      "an": 321,
+      "bn": 310
+    },
+    {
+      "t": " ",
+      "l": "      bedrock: us.anthropic.claude-opus-5-5",
+      "an": 322,
+      "bn": 311
+    },
+    {
+      "t": " ",
+      "l": "  - id: claude-opus-5",
+      "an": 323,
+      "bn": 312
+    },
+    {
+      "t": " ",
+      "l": "    label: Claude Opus 5",
+      "an": 324,
+      "bn": 313
+    },
+    {
+      "t": " ",
+      "l": "    upstream_model:",
+      "an": 325,
+      "bn": 314
+    },
+    {
+      "t": " ",
+      "l": "      bedrock: us.anthropic.claude-opus-5",
+      "an": 326,
+      "bn": 315
+    },
+    {
+      "t": " ",
+      "l": "  - id: claude-fable-5",
+      "an": 327,
+      "bn": 316
+    },
+    {
+      "t": " ",
+      "l": "    label: Claude Fable 5",
+      "an": 328,
+      "bn": 317
+    },
+    {
+      "t": " ",
+      "l": "    upstream_model:",
+      "an": 329,
+      "bn": 318
+    },
+    {
+      "t": " ",
+      "l": "      bedrock: us.anthropic.claude-fable-5",
+      "an": 330,
+      "bn": 319
+    },
+    {
+      "t": " ",
+      "l": "  - id: claude-haiku-4-5",
+      "an": 331,
+      "bn": 320
+    },
+    {
+      "t": " ",
+      "l": "    label: Claude Haiku 4.5",
+      "an": 332,
+      "bn": 321
+    },
+    {
+      "t": " ",
+      "l": "    upstream_model:",
+      "an": 333,
+      "bn": 322
+    },
+    {
+      "t": " ",
+      "l": "      bedrock: us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "an": 334,
+      "bn": 323
+    },
+    {
+      "t": " ",
+      "l": "",
+      "an": 335,
+      "bn": 324
+    }
+  ]
+}

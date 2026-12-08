@@ -1,0 +1,6 @@
+{
+  "byService": [],
+  "total": null,
+  "untagged": true,
+  "note": "No cost carries the aws:cloudformation:stack-name tag (ClaudeGatewayStack) in the last 30 days. Activate it in Billing → Cost allocation tags; figures appear about 24 h later."
+}

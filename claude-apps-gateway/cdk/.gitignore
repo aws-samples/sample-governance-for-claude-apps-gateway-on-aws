@@ -1,0 +1,18 @@
+node_modules/
+dist/
+cdk.out/
+.env
+
+# setup.sh / stamp-config.sh build artifacts — the docker build context is this
+# directory, so the pinned binary and the stamped (per-environment) config land here.
+claude
+gateway.yaml
+manifest.json
+manifest.json.sig
+
+# Deployment-specific, written by cdk and by the console's pull-config
+cdk.context.json
+.console-pull.json
+# The admin API CA certificate: setup.sh writes it from Secrets Manager (or creates the CA). Each deployment has its own;
+# a committed one would make every deployment trust client certificates from whoever holds that CA's key.
+mtls/admin-ca.pem

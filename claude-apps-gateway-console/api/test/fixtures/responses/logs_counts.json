@@ -1,0 +1,38 @@
+[
+  {
+    "evt": "inference",
+    "n": 872
+  },
+  {
+    "evt": "desktop_bootstrap.serve",
+    "n": 458
+  },
+  {
+    "evt": "session.refresh",
+    "n": 90
+  },
+  {
+    "evt": "auth.denied",
+    "n": 61
+  },
+  {
+    "evt": "config.load",
+    "n": 8
+  },
+  {
+    "evt": "device.authorize",
+    "n": 5
+  },
+  {
+    "evt": "device.verify",
+    "n": 3
+  },
+  {
+    "evt": "session.mint",
+    "n": 2
+  },
+  {
+    "evt": "admin.denied",
+    "n": 1
+  }
+]

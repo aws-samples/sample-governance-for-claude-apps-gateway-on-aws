@@ -1,0 +1,10 @@
+[
+  {
+    "ts": "2026-10-05T03:44:08.563Z",
+    "evt": "desktop_bootstrap.serve",
+    "request_id": "872d6a2f-b0e7-4a8e-99cd-b0bf5230badb",
+    "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+    "email": "person-bc87c6@example.com",
+    "policy_index": 0
+  }
+]

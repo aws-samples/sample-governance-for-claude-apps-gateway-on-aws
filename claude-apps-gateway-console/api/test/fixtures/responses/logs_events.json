@@ -1,0 +1,20 @@
+[
+  "config.load",
+  "session.mint",
+  "session.refresh",
+  "device.authorize",
+  "device.verify",
+  "device.callback",
+  "device.deny",
+  "auth.denied",
+  "access.denied",
+  "access.public_client",
+  "inference",
+  "managed.serve",
+  "desktop_bootstrap.serve",
+  "desktop_bootstrap.denied",
+  "spend.blocked",
+  "admin.denied",
+  "admin.limit.upsert",
+  "admin.limit.delete"
+]

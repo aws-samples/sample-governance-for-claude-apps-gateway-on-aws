@@ -1,0 +1,1100 @@
+{
+  "DescribeServicesCommand:{\"cluster\":\"claude-gateway\",\"services\":[\"claude-gateway\"]}": {
+    "failures": [],
+    "services": [
+      {
+        "availabilityZoneRebalancing": "ENABLED",
+        "clusterArn": "arn:aws:ecs:us-east-1:123456789012:cluster/claude-gateway",
+        "createdAt": {
+          "__date": "2026-10-01T01:46:27.504Z"
+        },
+        "createdBy": "arn:aws:iam::123456789012:role/cdk-hnb659fds-cfn-exec-role-123456789012-us-east-1",
+        "deploymentConfiguration": {
+          "alarms": {
+            "alarmNames": [],
+            "enable": false,
+            "rollback": false
+          },
+          "bakeTimeInMinutes": 0,
+          "deploymentCircuitBreaker": {
+            "enable": true,
+            "resetOnHealthyTask": true,
+            "rollback": true,
+            "thresholdConfiguration": {
+              "type": "BOUNDED_PERCENT",
+              "value": 50
+            }
+          },
+          "maximumPercent": 200,
+          "minimumHealthyPercent": 100,
+          "strategy": "ROLLING"
+        },
+        "deploymentController": {
+          "type": "ECS"
+        },
+        "deployments": [
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:00:31.040Z"
+            },
+            "desiredCount": 2,
+            "failedTasks": 0,
+            "id": "ecs-svc/4179647302360230561",
+            "launchType": "FARGATE",
+            "networkConfiguration": {
+              "awsvpcConfiguration": {
+                "assignPublicIp": "ENABLED",
+                "securityGroups": [
+                  "sg-0exampleb67c9f5f0"
+                ],
+                "subnets": [
+                  "subnet-0examplecb45b82cf",
+                  "subnet-0example7fe94bc02"
+                ]
+              }
+            },
+            "pendingCount": 0,
+            "platformFamily": "Linux",
+            "platformVersion": "1.4.0",
+            "rolloutState": "COMPLETED",
+            "rolloutStateReason": "ECS deployment ecs-svc/4179647302360230561 completed.",
+            "runningCount": 2,
+            "status": "PRIMARY",
+            "taskDefinition": "arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:3",
+            "updatedAt": {
+              "__date": "2026-10-01T16:04:23.195Z"
+            }
+          }
+        ],
+        "desiredCount": 2,
+        "enableECSManagedTags": false,
+        "enableExecuteCommand": false,
+        "events": [
+          {
+            "createdAt": {
+              "__date": "2026-10-04T22:07:33.690Z"
+            },
+            "id": "b837055b-1932-421c-b9e8-e3fa6f8f6669",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-04T16:07:23.919Z"
+            },
+            "id": "8f9a26ca-bd81-4af3-ba19-389fa9e3ecb9",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-04T10:07:05.860Z"
+            },
+            "id": "f6e01fe7-5bc0-4154-aeb7-5ca0c28d198a",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-04T04:06:51.303Z"
+            },
+            "id": "99ab21b8-96ea-48c4-8bd0-b8d6edbc4581",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-03T22:06:25.395Z"
+            },
+            "id": "b1a91ba5-d864-485b-a64a-c6a77bf507a3",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-03T16:05:51.455Z"
+            },
+            "id": "aedab420-b794-4039-b731-b173da150a6d",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-03T10:05:40.472Z"
+            },
+            "id": "d53cca66-4dba-4ee9-b24d-2a5f6119ef56",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-03T04:05:33.961Z"
+            },
+            "id": "79de0110-ed72-4704-8d56-640eb570142c",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-02T22:05:33.471Z"
+            },
+            "id": "2a9a5c0c-ea83-4fbe-9ef7-b0f86860361f",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-02T16:05:08.540Z"
+            },
+            "id": "265fa033-d2a1-49bc-bfa5-e2fe4ec56c33",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-02T10:05:01.976Z"
+            },
+            "id": "7d844642-1f7c-4ae9-8c2e-6eaa831896b0",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-02T04:05:01.703Z"
+            },
+            "id": "cc2efc7f-85e5-45bd-b88e-1fab4700a9d8",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T22:04:57.207Z"
+            },
+            "id": "268a9bb5-2f8b-442d-996f-fa99ae34a9cf",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:04:23.201Z"
+            },
+            "id": "68c6483e-25f4-4744-bae7-9bb490599ba9",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:04:23.200Z"
+            },
+            "id": "7dc8ea5a-db4a-4976-abb3-ff31bb79505a",
+            "message": "(service claude-gateway) (deployment ecs-svc/4179647302360230561) deployment completed."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:03:22.940Z"
+            },
+            "id": "6ec55293-ffc0-4f01-9fad-a7e06a3324a8",
+            "message": "(service claude-gateway, taskSet ecs-svc/9417865478683615080) has begun draining connections on 1 tasks."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:03:22.935Z"
+            },
+            "id": "3a613189-0b00-453d-88b0-0a97c29bd591",
+            "message": "(service claude-gateway) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:03:13.333Z"
+            },
+            "id": "9723eb6c-44c3-4b39-b3de-c100b11e0d5b",
+            "message": "(service claude-gateway) has stopped 1 running tasks: (task 00000000fc072273afc8ed028991b449)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:02:23.835Z"
+            },
+            "id": "79ebc7a2-aa92-467c-93c9-8d60a5afe505",
+            "message": "(service claude-gateway) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:02:13.312Z"
+            },
+            "id": "2e775ebc-b9a9-45fa-a9ce-5a163571fbbd",
+            "message": "(service claude-gateway, taskSet ecs-svc/9417865478683615080) has begun draining connections on 1 tasks."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:02:13.307Z"
+            },
+            "id": "f727a7a8-c807-4920-8005-fc94871a90cc",
+            "message": "(service claude-gateway) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:02:03.402Z"
+            },
+            "id": "82b2ca4d-1030-4d5f-9f8e-3167fa3b73ea",
+            "message": "(service claude-gateway) has stopped 1 running tasks: (task 00000000609b3e6383f9197a486c1261)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:01:25.271Z"
+            },
+            "id": "e49d2327-29f0-40c4-aa19-87d18126007e",
+            "message": "(service claude-gateway) has started 1 tasks: (task 00000000105ff3a3920856778156b72e)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:01:13.324Z"
+            },
+            "id": "6aac32e6-0d2d-4d10-b04b-76b1d4dba7cf",
+            "message": "(service claude-gateway) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T16:00:43.908Z"
+            },
+            "id": "a07e8d32-bc9c-4d11-8437-c4afede899f0",
+            "message": "(service claude-gateway) has started 1 tasks: (task 00000000bbc03341ffb43cdf18bbc98b)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T14:34:03.423Z"
+            },
+            "id": "2157512f-1dc3-4402-a887-888ea2b3fbe0",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T08:33:41.905Z"
+            },
+            "id": "5c33daaf-acbc-451f-bf91-62daf5b4e09a",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:33:32.678Z"
+            },
+            "id": "45853d5a-56a9-4fe8-959a-2021bf48834c",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:33:32.677Z"
+            },
+            "id": "9c66d265-73d6-4e49-ab62-770f1fdf876f",
+            "message": "(service claude-gateway) (deployment ecs-svc/9417865478683615080) deployment completed."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:32:32.639Z"
+            },
+            "id": "0bec9628-5c6a-43e9-8091-df9d9f5d2217",
+            "message": "(service claude-gateway, taskSet ecs-svc/1300702101703619407) has begun draining connections on 1 tasks."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:32:32.634Z"
+            },
+            "id": "890be388-10b5-4b95-ad91-d5bff4e4dcc6",
+            "message": "(service claude-gateway) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:32:23.024Z"
+            },
+            "id": "433d3fda-cdc5-4336-b1f3-07de7da31850",
+            "message": "(service claude-gateway) has stopped 1 running tasks: (task 00000000c49a05113d11e3c280bea445)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:32:02.579Z"
+            },
+            "id": "64a3bfb8-b13f-4290-986d-d14b87a5deeb",
+            "message": "(service claude-gateway, taskSet ecs-svc/1300702101703619407) has begun draining connections on 1 tasks."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:32:02.572Z"
+            },
+            "id": "0636ef15-164d-45a4-a37f-1f3434a5f9f9",
+            "message": "(service claude-gateway) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:31:52.517Z"
+            },
+            "id": "e3168abe-c451-4c40-8a96-5e29b6d23959",
+            "message": "(service claude-gateway) has stopped 1 running tasks: (task 000000000e36b4f74dac3e5639b4e199)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:31:33.394Z"
+            },
+            "id": "3685a3d8-f19a-4866-9fa7-f0a813da6f4d",
+            "message": "(service claude-gateway) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:31:03.948Z"
+            },
+            "id": "eb5e4d07-1b4c-42f0-bd44-e9955738514b",
+            "message": "(service claude-gateway) has started 1 tasks: (task 00000000609b3e6383f9197a486c1261)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:31:03.136Z"
+            },
+            "id": "9862edf7-f9cd-49f3-854c-4c633ddf758f",
+            "message": "(service claude-gateway) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:30:33.428Z"
+            },
+            "id": "957d7d27-f811-4cee-8e7d-8b1450d07396",
+            "message": "(service claude-gateway) has started 1 tasks: (task 00000000fc072273afc8ed028991b449)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:14:09.123Z"
+            },
+            "id": "a9efd574-6c01-4502-92a8-e43fd90f3737",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:14:09.122Z"
+            },
+            "id": "20198142-6e46-4d94-aeb5-fe1df086424a",
+            "message": "(service claude-gateway) (deployment ecs-svc/1300702101703619407) deployment completed."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:13:18.071Z"
+            },
+            "id": "b8a83994-6708-44bc-8ed4-26ba41d90eca",
+            "message": "(service claude-gateway, taskSet ecs-svc/0923839110241823332) has begun draining connections on 1 tasks."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:13:18.066Z"
+            },
+            "id": "ff9baaf1-b1bb-419d-b185-fcd31fbe5eae",
+            "message": "(service claude-gateway) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:13:08.153Z"
+            },
+            "id": "54ad056a-eabe-4209-8661-652d58818ec5",
+            "message": "(service claude-gateway) has stopped 1 running tasks: (task 00000000eebddc80e7a6a743b5ab32f2)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:12:58.130Z"
+            },
+            "id": "ba156f29-ac43-4081-97c6-49565b06efd7",
+            "message": "(service claude-gateway, taskSet ecs-svc/0923839110241823332) has begun draining connections on 1 tasks."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:12:58.124Z"
+            },
+            "id": "601669a9-49c0-4558-8fb5-4c92d931fd1a",
+            "message": "(service claude-gateway) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:12:48.004Z"
+            },
+            "id": "f85f1ba8-1479-4de9-bb78-2a2f1dda62cf",
+            "message": "(service claude-gateway) has stopped 1 running tasks: (task 00000000e8c12469838ad1fff9aff2d6)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:11:58.372Z"
+            },
+            "id": "425d41d5-9d55-40ae-9b20-8c84154a387a",
+            "message": "(service claude-gateway) registered 1 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:11:49.397Z"
+            },
+            "id": "5dbffb15-0345-4858-aeb2-28f1e7a49b8b",
+            "message": "(service claude-gateway) has started 1 tasks: (task 000000000e36b4f74dac3e5639b4e199)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:11:48.582Z"
+            },
+            "id": "321201c3-ebcb-4be7-84e9-9ae9fdfbf40f",
+            "message": "(service claude-gateway) registered 2 targets in (target-group arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f)"
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:11:28.264Z"
+            },
+            "id": "54da5d68-fac9-4b50-a19a-a5618bcd4037",
+            "message": "(service claude-gateway) has started 1 tasks: (task 00000000c49a05113d11e3c280bea445)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T02:11:19.441Z"
+            },
+            "id": "7a5bdb97-12cf-4c8a-8259-0a44d4d3ba33",
+            "message": "(service claude-gateway) has started 2 tasks: (task 00000000e8c12469838ad1fff9aff2d6) (task 00000000eebddc80e7a6a743b5ab32f2)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T01:59:15.397Z"
+            },
+            "id": "c83d4d66-2b94-46c3-8623-45ec5d5b2748",
+            "message": "(service claude-gateway) has reached a steady state."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T01:59:15.396Z"
+            },
+            "id": "f50fc8e0-21c8-41b6-8ada-7ce156e44b27",
+            "message": "(service claude-gateway) (deployment ecs-svc/0923839110241823332) deployment completed."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T01:59:05.686Z"
+            },
+            "id": "a0f6e60c-a8da-4bdc-ba02-78d212e892df",
+            "message": "(service claude-gateway) stopped 1 pending tasks."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T01:57:30.136Z"
+            },
+            "id": "27b64be3-d9d5-47f2-b655-dc025ddf95bd",
+            "message": "(service claude-gateway) has started 1 tasks: (task 000000001cd5a08c5b8dcb716342b974)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T01:56:59.347Z"
+            },
+            "id": "a5f52862-f68e-4f67-810e-97b2f1b88992",
+            "message": "(service claude-gateway) was unable to place a task. Reason: CannotPullContainerError: pull image manifest has been retried 7 time(s): failed to resolve ref public.ecr.aws/aws-observability/aws-otel-collector:latest: failed to do request: Head \"https://public.ecr.aws/v2/aws-observability/aws-otel-collector/manifests/latest\": dial tcp 203.0.113.111:443: i/o timeout."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T01:52:05.352Z"
+            },
+            "id": "95dd4049-ffb6-4557-960c-ab12bbe9af07",
+            "message": "(service claude-gateway) has started 1 tasks: (task 00000000b0f423fd751a781d095fce3b)."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T01:51:33.571Z"
+            },
+            "id": "74709e1c-7999-49df-8708-733453637ae6",
+            "message": "(service claude-gateway) was unable to place a task. Reason: CannotPullContainerError: pull image manifest has been retried 7 time(s): failed to resolve ref public.ecr.aws/aws-observability/aws-otel-collector:latest: failed to do request: Head \"https://public.ecr.aws/v2/aws-observability/aws-otel-collector/manifests/latest\": dial tcp 203.0.113.111:443: i/o timeout."
+          },
+          {
+            "createdAt": {
+              "__date": "2026-10-01T01:46:43.102Z"
+            },
+            "id": "372a544a-ac10-4434-8dd1-6e328a4dc87e",
+            "message": "(service claude-gateway) has started 1 tasks: (task 00000000b21dc8a4312bb51f4f33b9ce)."
+          }
+        ],
+        "healthCheckGracePeriodSeconds": 120,
+        "launchType": "FARGATE",
+        "loadBalancers": [
+          {
+            "containerName": "web",
+            "containerPort": 8080,
+            "targetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f"
+          }
+        ],
+        "networkConfiguration": {
+          "awsvpcConfiguration": {
+            "assignPublicIp": "ENABLED",
+            "securityGroups": [
+              "sg-0exampleb67c9f5f0"
+            ],
+            "subnets": [
+              "subnet-0examplecb45b82cf",
+              "subnet-0example7fe94bc02"
+            ]
+          }
+        },
+        "pendingCount": 0,
+        "placementConstraints": [],
+        "placementStrategy": [],
+        "platformFamily": "Linux",
+        "platformVersion": "LATEST",
+        "propagateTags": "NONE",
+        "roleArn": "arn:aws:iam::123456789012:role/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+        "runningCount": 2,
+        "schedulingStrategy": "REPLICA",
+        "serviceArn": "arn:aws:ecs:us-east-1:123456789012:service/claude-gateway/claude-gateway",
+        "serviceName": "claude-gateway",
+        "serviceRegistries": [],
+        "status": "ACTIVE",
+        "taskDefinition": "arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:3"
+      }
+    ]
+  },
+  "ListTaskDefinitionsCommand:{\"familyPrefix\":\"ClaudeGatewayStackGatewayTaskDef513C63A0\",\"status\":\"ACTIVE\",\"sort\":\"DESC\"}": {
+    "taskDefinitionArns": [
+      "arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:3"
+    ]
+  },
+  "ListTaskDefinitionsCommand:{\"familyPrefix\":\"ClaudeGatewayStackGatewayTaskDef513C63A0\",\"status\":\"INACTIVE\",\"sort\":\"DESC\"}": {
+    "taskDefinitionArns": [
+      "arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:2",
+      "arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:1"
+    ]
+  },
+  "DescribeTaskDefinitionCommand:{\"taskDefinition\":\"arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:3\"}": {
+    "tags": [],
+    "taskDefinition": {
+      "compatibilities": [
+        "EC2",
+        "FARGATE",
+        "MANAGED_INSTANCES"
+      ],
+      "containerDefinitions": [
+        {
+          "command": [],
+          "cpu": 0,
+          "credentialSpecs": [],
+          "dnsSearchDomains": [],
+          "dnsServers": [],
+          "dockerLabels": {},
+          "dockerSecurityOptions": [],
+          "entryPoint": [],
+          "environment": [
+            {
+              "name": "CLAUDE_GATEWAY_ALLOW_LOOPBACK",
+              "value": "1"
+            },
+            {
+              "name": "CLAUDE_GATEWAY_LOG_LEVEL",
+              "value": "info"
+            },
+            {
+              "name": "DB_HOST",
+              "value": "claudegatewaystack-db5d02a0a9-exampled7709.cexample57cb6.us-east-1.rds.amazonaws.com"
+            },
+            {
+              "name": "CLAUDE_CONFIG_DIR",
+              "value": "/tmp/.claude"
+            }
+          ],
+          "environmentFiles": [],
+          "essential": true,
+          "extraHosts": [],
+          "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/claude-gateway:2.1.274-ddde4f4d44c4",
+          "links": [],
+          "logConfiguration": {
+            "logDriver": "awslogs",
+            "options": {
+              "awslogs-group": "/claude-gateway/gateway",
+              "awslogs-region": "us-east-1",
+              "awslogs-stream-prefix": "gateway"
+            },
+            "secretOptions": []
+          },
+          "mountPoints": [],
+          "name": "web",
+          "portMappings": [
+            {
+              "containerPort": 8080,
+              "hostPort": 8080,
+              "protocol": "tcp"
+            }
+          ],
+          "secrets": [
+            {
+              "name": "GATEWAY_JWT_SECRET",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:claude-gateway-jwt-secret-AbCdEf"
+            },
+            {
+              "name": "OIDC_CLIENT_SECRET",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:claude-gateway-oidc-client-secret-AbCdEf"
+            },
+            {
+              "name": "DB_USER",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ClaudeGatewayStackDbSecret4-MZO0YtnPrBAJ-AbCdEf:username::"
+            },
+            {
+              "name": "DB_PASSWORD",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ClaudeGatewayStackDbSecret4-MZO0YtnPrBAJ-AbCdEf:password::"
+            },
+            {
+              "name": "GATEWAY_ADMIN_WRITE_KEY",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:claude-gateway-admin-write-key"
+            },
+            {
+              "name": "GATEWAY_ADMIN_READ_KEY",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:claude-gateway-admin-read-key"
+            }
+          ],
+          "stopTimeout": 40,
+          "systemControls": [],
+          "ulimits": [],
+          "volumesFrom": []
+        },
+        {
+          "command": [],
+          "cpu": 0,
+          "credentialSpecs": [],
+          "dnsSearchDomains": [],
+          "dnsServers": [],
+          "dockerLabels": {},
+          "dockerSecurityOptions": [],
+          "entryPoint": [],
+          "environment": [
+            {
+              "name": "AOT_CONFIG_CONTENT",
+              "value": "extensions:\n  sigv4auth:\n    service: monitoring\n    region: us-east-1\nreceivers:\n  otlp:\n    protocols:\n      http:\n        endpoint: 127.0.0.1:4318\nprocessors:\n  batch:\n    send_batch_size: 200\n    timeout: 10s\nexporters:\n  otlphttp:\n    metrics_endpoint: https://monitoring.us-east-1.amazonaws.com/v1/metrics\n    auth:\n      authenticator: sigv4auth\n    compression: gzip\nservice:\n  extensions: [sigv4auth]\n  pipelines:\n    metrics:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlphttp]"
+            }
+          ],
+          "environmentFiles": [],
+          "essential": false,
+          "extraHosts": [],
+          "image": "public.ecr.aws/aws-observability/aws-otel-collector:latest",
+          "links": [],
+          "logConfiguration": {
+            "logDriver": "awslogs",
+            "options": {
+              "awslogs-group": "/claude-gateway/gateway",
+              "awslogs-region": "us-east-1",
+              "awslogs-stream-prefix": "otel"
+            },
+            "secretOptions": []
+          },
+          "memoryReservation": 128,
+          "mountPoints": [],
+          "name": "otel-collector",
+          "portMappings": [],
+          "secrets": [],
+          "systemControls": [],
+          "ulimits": [],
+          "volumesFrom": []
+        }
+      ],
+      "cpu": "512",
+      "executionRoleArn": "arn:aws:iam::123456789012:role/ClaudeGatewayStack-GatewayTaskDefExecutionRoleE3C89-EXAMPLE8e08b",
+      "family": "ClaudeGatewayStackGatewayTaskDef513C63A0",
+      "memory": "1024",
+      "networkMode": "awsvpc",
+      "placementConstraints": [],
+      "registeredAt": {
+        "__date": "2026-10-01T16:00:27.469Z"
+      },
+      "registeredBy": "arn:aws:sts::123456789012:assumed-role/cdk-hnb659fds-cfn-exec-role-123456789012-us-east-1/AWSCloudFormation",
+      "requiresAttributes": [
+        {
+          "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+        },
+        {
+          "name": "ecs.capability.execution-role-awslogs"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.ecr-auth"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+        },
+        {
+          "name": "ecs.capability.secrets.asm.environment-variables"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.17"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.21"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.task-iam-role"
+        },
+        {
+          "name": "ecs.capability.container-ordering"
+        },
+        {
+          "name": "ecs.capability.execution-role-ecr-pull"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
+        },
+        {
+          "name": "ecs.capability.task-eni"
+        }
+      ],
+      "requiresCompatibilities": [
+        "FARGATE"
+      ],
+      "revision": 3,
+      "status": "ACTIVE",
+      "taskDefinitionArn": "arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:3",
+      "taskRoleArn": "arn:aws:iam::123456789012:role/ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063",
+      "volumes": []
+    }
+  },
+  "DescribeTaskDefinitionCommand:{\"taskDefinition\":\"arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:2\"}": {
+    "tags": [],
+    "taskDefinition": {
+      "compatibilities": [
+        "EC2",
+        "MANAGED_INSTANCES",
+        "FARGATE"
+      ],
+      "containerDefinitions": [
+        {
+          "command": [],
+          "cpu": 0,
+          "credentialSpecs": [],
+          "dnsSearchDomains": [],
+          "dnsServers": [],
+          "dockerLabels": {},
+          "dockerSecurityOptions": [],
+          "entryPoint": [],
+          "environment": [
+            {
+              "name": "AOT_CONFIG_CONTENT",
+              "value": "extensions:\n  sigv4auth:\n    service: monitoring\n    region: us-east-1\nreceivers:\n  otlp:\n    protocols:\n      http:\n        endpoint: 127.0.0.1:4318\nprocessors:\n  batch:\n    send_batch_size: 200\n    timeout: 10s\nexporters:\n  otlphttp:\n    metrics_endpoint: https://monitoring.us-east-1.amazonaws.com/v1/metrics\n    auth:\n      authenticator: sigv4auth\n    compression: gzip\nservice:\n  extensions: [sigv4auth]\n  pipelines:\n    metrics:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlphttp]"
+            }
+          ],
+          "environmentFiles": [],
+          "essential": false,
+          "extraHosts": [],
+          "image": "public.ecr.aws/aws-observability/aws-otel-collector:latest",
+          "links": [],
+          "logConfiguration": {
+            "logDriver": "awslogs",
+            "options": {
+              "awslogs-group": "/claude-gateway/gateway",
+              "awslogs-region": "us-east-1",
+              "awslogs-stream-prefix": "otel"
+            },
+            "secretOptions": []
+          },
+          "memoryReservation": 128,
+          "mountPoints": [],
+          "name": "otel-collector",
+          "portMappings": [],
+          "secrets": [],
+          "systemControls": [],
+          "ulimits": [],
+          "volumesFrom": []
+        },
+        {
+          "command": [],
+          "cpu": 0,
+          "credentialSpecs": [],
+          "dnsSearchDomains": [],
+          "dnsServers": [],
+          "dockerLabels": {},
+          "dockerSecurityOptions": [],
+          "entryPoint": [],
+          "environment": [
+            {
+              "name": "CLAUDE_GATEWAY_ALLOW_LOOPBACK",
+              "value": "1"
+            },
+            {
+              "name": "CLAUDE_GATEWAY_LOG_LEVEL",
+              "value": "info"
+            },
+            {
+              "name": "DB_HOST",
+              "value": "claudegatewaystack-db5d02a0a9-exampled7709.cexample57cb6.us-east-1.rds.amazonaws.com"
+            },
+            {
+              "name": "CLAUDE_CONFIG_DIR",
+              "value": "/tmp/.claude"
+            }
+          ],
+          "environmentFiles": [],
+          "essential": true,
+          "extraHosts": [],
+          "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/claude-gateway:2.1.274-1df25245efa3",
+          "links": [],
+          "logConfiguration": {
+            "logDriver": "awslogs",
+            "options": {
+              "awslogs-group": "/claude-gateway/gateway",
+              "awslogs-region": "us-east-1",
+              "awslogs-stream-prefix": "gateway"
+            },
+            "secretOptions": []
+          },
+          "mountPoints": [],
+          "name": "web",
+          "portMappings": [
+            {
+              "containerPort": 8080,
+              "hostPort": 8080,
+              "protocol": "tcp"
+            }
+          ],
+          "secrets": [
+            {
+              "name": "GATEWAY_JWT_SECRET",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:claude-gateway-jwt-secret-AbCdEf"
+            },
+            {
+              "name": "OIDC_CLIENT_SECRET",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:claude-gateway-oidc-client-secret-AbCdEf"
+            },
+            {
+              "name": "DB_USER",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ClaudeGatewayStackDbSecret4-MZO0YtnPrBAJ-AbCdEf:username::"
+            },
+            {
+              "name": "DB_PASSWORD",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ClaudeGatewayStackDbSecret4-MZO0YtnPrBAJ-AbCdEf:password::"
+            }
+          ],
+          "stopTimeout": 40,
+          "systemControls": [],
+          "ulimits": [],
+          "volumesFrom": []
+        }
+      ],
+      "cpu": "512",
+      "deregisteredAt": {
+        "__date": "2026-10-01T16:04:29.414Z"
+      },
+      "executionRoleArn": "arn:aws:iam::123456789012:role/ClaudeGatewayStack-GatewayTaskDefExecutionRoleE3C89-EXAMPLE8e08b",
+      "family": "ClaudeGatewayStackGatewayTaskDef513C63A0",
+      "memory": "1024",
+      "networkMode": "awsvpc",
+      "placementConstraints": [],
+      "registeredAt": {
+        "__date": "2026-10-01T02:30:03.531Z"
+      },
+      "registeredBy": "arn:aws:sts::123456789012:assumed-role/cdk-hnb659fds-cfn-exec-role-123456789012-us-east-1/AWSCloudFormation",
+      "requiresAttributes": [
+        {
+          "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+        },
+        {
+          "name": "ecs.capability.execution-role-awslogs"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.ecr-auth"
+        },
+        {
+          "name": "ecs.capability.secrets.asm.environment-variables"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.17"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.21"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.task-iam-role"
+        },
+        {
+          "name": "ecs.capability.container-ordering"
+        },
+        {
+          "name": "ecs.capability.execution-role-ecr-pull"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
+        },
+        {
+          "name": "ecs.capability.task-eni"
+        }
+      ],
+      "requiresCompatibilities": [
+        "FARGATE"
+      ],
+      "revision": 2,
+      "status": "INACTIVE",
+      "taskDefinitionArn": "arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:2",
+      "taskRoleArn": "arn:aws:iam::123456789012:role/ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063",
+      "volumes": []
+    }
+  },
+  "DescribeTaskDefinitionCommand:{\"taskDefinition\":\"arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:1\"}": {
+    "tags": [],
+    "taskDefinition": {
+      "compatibilities": [
+        "EC2",
+        "MANAGED_INSTANCES",
+        "FARGATE"
+      ],
+      "containerDefinitions": [
+        {
+          "command": [],
+          "cpu": 0,
+          "credentialSpecs": [],
+          "dnsSearchDomains": [],
+          "dnsServers": [],
+          "dockerLabels": {},
+          "dockerSecurityOptions": [],
+          "entryPoint": [],
+          "environment": [
+            {
+              "name": "CLAUDE_GATEWAY_ALLOW_LOOPBACK",
+              "value": "1"
+            },
+            {
+              "name": "CLAUDE_GATEWAY_LOG_LEVEL",
+              "value": "info"
+            },
+            {
+              "name": "DB_HOST",
+              "value": "claudegatewaystack-db5d02a0a9-exampled7709.cexample57cb6.us-east-1.rds.amazonaws.com"
+            },
+            {
+              "name": "CLAUDE_CONFIG_DIR",
+              "value": "/tmp/.claude"
+            }
+          ],
+          "environmentFiles": [],
+          "essential": true,
+          "extraHosts": [],
+          "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/claude-gateway:2.1.274-4404b51018a6",
+          "links": [],
+          "logConfiguration": {
+            "logDriver": "awslogs",
+            "options": {
+              "awslogs-group": "/claude-gateway/gateway",
+              "awslogs-region": "us-east-1",
+              "awslogs-stream-prefix": "gateway"
+            },
+            "secretOptions": []
+          },
+          "mountPoints": [],
+          "name": "web",
+          "portMappings": [
+            {
+              "containerPort": 8080,
+              "hostPort": 8080,
+              "protocol": "tcp"
+            }
+          ],
+          "secrets": [
+            {
+              "name": "GATEWAY_JWT_SECRET",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:claude-gateway-jwt-secret-AbCdEf"
+            },
+            {
+              "name": "OIDC_CLIENT_SECRET",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:claude-gateway-oidc-client-secret-AbCdEf"
+            },
+            {
+              "name": "DB_USER",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ClaudeGatewayStackDbSecret4-MZO0YtnPrBAJ-AbCdEf:username::"
+            },
+            {
+              "name": "DB_PASSWORD",
+              "valueFrom": "arn:aws:secretsmanager:us-east-1:123456789012:secret:ClaudeGatewayStackDbSecret4-MZO0YtnPrBAJ-AbCdEf:password::"
+            }
+          ],
+          "stopTimeout": 40,
+          "systemControls": [],
+          "ulimits": [],
+          "volumesFrom": []
+        },
+        {
+          "command": [],
+          "cpu": 0,
+          "credentialSpecs": [],
+          "dnsSearchDomains": [],
+          "dnsServers": [],
+          "dockerLabels": {},
+          "dockerSecurityOptions": [],
+          "entryPoint": [],
+          "environment": [
+            {
+              "name": "AOT_CONFIG_CONTENT",
+              "value": "extensions:\n  sigv4auth:\n    service: monitoring\n    region: us-east-1\nreceivers:\n  otlp:\n    protocols:\n      http:\n        endpoint: 127.0.0.1:4318\nprocessors:\n  batch:\n    send_batch_size: 200\n    timeout: 10s\nexporters:\n  otlphttp:\n    metrics_endpoint: https://monitoring.us-east-1.amazonaws.com/v1/metrics\n    auth:\n      authenticator: sigv4auth\n    compression: gzip\nservice:\n  extensions: [sigv4auth]\n  pipelines:\n    metrics:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlphttp]"
+            }
+          ],
+          "environmentFiles": [],
+          "essential": false,
+          "extraHosts": [],
+          "image": "public.ecr.aws/aws-observability/aws-otel-collector:latest",
+          "links": [],
+          "logConfiguration": {
+            "logDriver": "awslogs",
+            "options": {
+              "awslogs-group": "/claude-gateway/gateway",
+              "awslogs-region": "us-east-1",
+              "awslogs-stream-prefix": "otel"
+            },
+            "secretOptions": []
+          },
+          "memoryReservation": 128,
+          "mountPoints": [],
+          "name": "otel-collector",
+          "portMappings": [],
+          "secrets": [],
+          "systemControls": [],
+          "ulimits": [],
+          "volumesFrom": []
+        }
+      ],
+      "cpu": "512",
+      "deregisteredAt": {
+        "__date": "2026-10-01T02:33:46.021Z"
+      },
+      "executionRoleArn": "arn:aws:iam::123456789012:role/ClaudeGatewayStack-GatewayTaskDefExecutionRoleE3C89-EXAMPLE8e08b",
+      "family": "ClaudeGatewayStackGatewayTaskDef513C63A0",
+      "memory": "1024",
+      "networkMode": "awsvpc",
+      "placementConstraints": [],
+      "registeredAt": {
+        "__date": "2026-10-01T01:46:24.098Z"
+      },
+      "registeredBy": "arn:aws:sts::123456789012:assumed-role/cdk-hnb659fds-cfn-exec-role-123456789012-us-east-1/AWSCloudFormation",
+      "requiresAttributes": [
+        {
+          "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+        },
+        {
+          "name": "ecs.capability.execution-role-awslogs"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.ecr-auth"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+        },
+        {
+          "name": "ecs.capability.secrets.asm.environment-variables"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.17"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.21"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.task-iam-role"
+        },
+        {
+          "name": "ecs.capability.container-ordering"
+        },
+        {
+          "name": "ecs.capability.execution-role-ecr-pull"
+        },
+        {
+          "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
+        },
+        {
+          "name": "ecs.capability.task-eni"
+        }
+      ],
+      "requiresCompatibilities": [
+        "FARGATE"
+      ],
+      "revision": 1,
+      "status": "INACTIVE",
+      "taskDefinitionArn": "arn:aws:ecs:us-east-1:123456789012:task-definition/ClaudeGatewayStackGatewayTaskDef513C63A0:1",
+      "taskRoleArn": "arn:aws:iam::123456789012:role/ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063",
+      "volumes": []
+    }
+  },
+  "ListTasksCommand:{\"cluster\":\"claude-gateway\",\"serviceName\":\"claude-gateway\",\"desiredStatus\":\"RUNNING\"}": {
+    "taskArns": [
+      "arn:aws:ecs:us-east-1:123456789012:task/claude-gateway/00000000105ff3a3920856778156b72e",
+      "arn:aws:ecs:us-east-1:123456789012:task/claude-gateway/00000000bbc03341ffb43cdf18bbc98b"
+    ]
+  }
+}

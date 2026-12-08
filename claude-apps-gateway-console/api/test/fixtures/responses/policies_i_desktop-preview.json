@@ -1,0 +1,49 @@
+{
+  "policyIndex": 0,
+  "optedIn": true,
+  "derived": true,
+  "approximate": false,
+  "gatewayVersion": "2.1.274",
+  "body": {
+    "inferenceProvider": "gateway",
+    "inferenceGatewayBaseUrl": "https://claude-gateway.example.com",
+    "inferenceCredentialKind": "interactive",
+    "otlpEndpoint": "https://claude-gateway.example.com",
+    "otlpProtocol": "http/protobuf",
+    "otlpResourceAttributes": {
+      "enduser.id": "<from session>",
+      "user.email": "<from session>",
+      "user.groups": "<from session, when it carries groups>",
+      "enduser.sub": "<from session>"
+    },
+    "inferenceModels": [
+      {
+        "name": "claude-opus-5-5",
+        "labelOverride": "Claude Opus 5.5"
+      },
+      {
+        "name": "claude-opus-5",
+        "labelOverride": "Claude Opus 5"
+      },
+      {
+        "name": "claude-fable-5",
+        "labelOverride": "Claude Fable 5"
+      },
+      {
+        "name": "claude-haiku-4-5",
+        "labelOverride": "Claude Haiku 4.5"
+      }
+    ],
+    "modelDiscoveryEnabled": false,
+    "chatTabEnabled": true,
+    "coworkTabEnabled": true,
+    "isClaudeCodeForDesktopEnabled": true,
+    "isLocalDevMcpEnabled": false,
+    "isDesktopExtensionEnabled": true,
+    "isDesktopExtensionSignatureRequired": true,
+    "banner": {
+      "enabled": true,
+      "text": "Claude via apps gateway (Amazon Bedrock)"
+    }
+  }
+}

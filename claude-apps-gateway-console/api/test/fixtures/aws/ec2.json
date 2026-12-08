@@ -1,0 +1,144 @@
+{
+  "DescribeVpcBlockPublicAccessOptionsCommand:{}": {
+    "VpcBlockPublicAccessOptions": {
+      "AwsAccountId": "123456789012",
+      "AwsRegion": "us-east-1",
+      "State": "update-complete",
+      "InternetGatewayBlockMode": "block-bidirectional",
+      "Reason": "Customer Action",
+      "LastUpdateTimestamp": {
+        "__date": "2026-04-23T17:57:35.256Z"
+      },
+      "ManagedBy": "account",
+      "ExclusionsAllowed": "allowed"
+    }
+  },
+  "DescribeVpcBlockPublicAccessExclusionsCommand:{\"MaxResults\":50}": {
+    "VpcBlockPublicAccessExclusions": [
+      {
+        "ExclusionId": "vpcbpa-exclude-0014a8a4cf6a4bcb2",
+        "InternetGatewayExclusionMode": "allow-bidirectional",
+        "ResourceArn": "arn:aws:ec2:us-east-1:123456789012:vpc/vpc-0exampleb11548bc0",
+        "State": "create-complete",
+        "Reason": "Customer Action",
+        "CreationTimestamp": {
+          "__date": "2026-10-01T02:07:10.154Z"
+        },
+        "LastUpdateTimestamp": {
+          "__date": "2026-10-01T02:11:01.002Z"
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "claude-gateway"
+          }
+        ]
+      }
+    ]
+  },
+  "DescribeSecurityGroupsCommand:{\"GroupIds\":[\"sg-0example5bd9124db\"]}": {
+    "SecurityGroups": [
+      {
+        "GroupId": "sg-0example5bd9124db",
+        "IpPermissionsEgress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 8080,
+            "ToPort": 8080,
+            "UserIdGroupPairs": [
+              {
+                "Description": "Load balancer to target",
+                "UserId": "123456789012",
+                "GroupId": "sg-0exampleb67c9f5f0"
+              }
+            ],
+            "IpRanges": [],
+            "Ipv6Ranges": [],
+            "PrefixListIds": []
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "aws:cloudformation:stack-id",
+            "Value": "arn:aws:cloudformation:us-east-1:123456789012:stack/ClaudeGatewayStack/00000000-0000-0000-0000-da4d97aaea04"
+          },
+          {
+            "Key": "aws:cloudformation:logical-id",
+            "Value": "GatewayLBSecurityGroup58C28386"
+          },
+          {
+            "Key": "aws:cloudformation:stack-name",
+            "Value": "ClaudeGatewayStack"
+          }
+        ],
+        "VpcId": "vpc-0exampleb11548bc0",
+        "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-0example5bd9124db",
+        "OwnerId": "123456789012",
+        "GroupName": "ClaudeGatewayStack-GatewayLBSecurityGroup58C28386-EXAMPLE65217",
+        "Description": "Automatically created Security Group for ELB ClaudeGatewayStackGatewayLB686F9505",
+        "IpPermissions": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "UserIdGroupPairs": [],
+            "IpRanges": [
+              {
+                "Description": "developers to ALB (HTTPS)",
+                "CidrIp": "198.51.100.239/32"
+              }
+            ],
+            "Ipv6Ranges": [],
+            "PrefixListIds": []
+          }
+        ]
+      }
+    ]
+  },
+  "DescribeVpcsCommand:{\"VpcIds\":[\"vpc-0exampleb11548bc0\"]}": {
+    "Vpcs": [
+      {
+        "OwnerId": "123456789012",
+        "InstanceTenancy": "default",
+        "CidrBlockAssociationSet": [
+          {
+            "AssociationId": "vpc-cidr-assoc-0a5ea6e6335be2b1b",
+            "CidrBlock": "10.30.0.0/16",
+            "CidrBlockState": {
+              "State": "associated"
+            }
+          }
+        ],
+        "IsDefault": false,
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "ClaudeGatewayStack/Vpc"
+          },
+          {
+            "Key": "aws:cloudformation:logical-id",
+            "Value": "Vpc8378EB38"
+          },
+          {
+            "Key": "aws:cloudformation:stack-id",
+            "Value": "arn:aws:cloudformation:us-east-1:123456789012:stack/ClaudeGatewayStack/00000000-0000-0000-0000-da4d97aaea04"
+          },
+          {
+            "Key": "aws:cloudformation:stack-name",
+            "Value": "ClaudeGatewayStack"
+          }
+        ],
+        "BlockPublicAccessStates": {
+          "InternetGatewayBlockMode": "off"
+        },
+        "VpcId": "vpc-0exampleb11548bc0",
+        "State": "available",
+        "CidrBlock": "10.30.0.0/16",
+        "DhcpOptionsId": "dopt-08bd40b402a839686"
+      }
+    ]
+  },
+  "DescribeNatGatewaysCommand:{\"Filter\":[{\"Name\":\"vpc-id\",\"Values\":[\"vpc-0exampleb11548bc0\"]},{\"Name\":\"state\",\"Values\":[\"available\"]}]}": {
+    "NatGateways": []
+  }
+}

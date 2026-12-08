@@ -1,0 +1,111 @@
+{
+  "issued": 2,
+  "refreshes": 90,
+  "denied": 61,
+  "byReason": [
+    {
+      "evt": "auth.denied",
+      "reason": "missing_token",
+      "n": 44
+    },
+    {
+      "evt": "auth.denied",
+      "reason": "invalid_token",
+      "n": 17
+    }
+  ],
+  "byPath": [
+    {
+      "path": "/api/hello",
+      "n": 16
+    },
+    {
+      "path": "/v1/logs",
+      "n": 13
+    },
+    {
+      "path": "/v1/messages",
+      "n": 6
+    },
+    {
+      "path": "/v1/metrics",
+      "n": 5
+    },
+    {
+      "path": "/user/bootstrap",
+      "n": 4
+    },
+    {
+      "path": "/admin",
+      "n": 2
+    },
+    {
+      "path": "/healthz",
+      "n": 1
+    },
+    {
+      "path": "/nonexistent-xyz",
+      "n": 1
+    },
+    {
+      "path": "/debug",
+      "n": 1
+    },
+    {
+      "path": "/metrics",
+      "n": 1
+    },
+    {
+      "path": "/v1/organizations/usage",
+      "n": 1
+    },
+    {
+      "path": "/v1/traces",
+      "n": 1
+    },
+    {
+      "path": "/v1/messages/count_tokens",
+      "n": 1
+    },
+    {
+      "path": "/v1/models",
+      "n": 1
+    },
+    {
+      "path": "/managed/settings",
+      "n": 1
+    },
+    {
+      "path": "/login",
+      "n": 1
+    },
+    {
+      "path": "/oauth/authorize",
+      "n": 1
+    },
+    {
+      "path": "/oauth/token",
+      "n": 1
+    },
+    {
+      "path": "/oauth/device_authorization",
+      "n": 1
+    },
+    {
+      "path": "/.well-known/openid-configuration",
+      "n": 1
+    },
+    {
+      "path": "/health",
+      "n": 1
+    }
+  ],
+  "note": "issued = session.mint (browser sign-in completed); denied = auth.denied + desktop_bootstrap.denied. Unauthenticated probes of /user/bootstrap and /api/hello before sign-in show up as auth.denied/missing_token.",
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt in [\"auth.denied\",\"desktop_bootstrap.denied\",\"session.mint\",\"session.refresh\"] | stats count() as n by evt, reason, result, path",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

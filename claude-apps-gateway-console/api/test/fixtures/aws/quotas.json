@@ -1,0 +1,91 @@
+{
+  "ListServiceQuotasCommand:{\"ServiceCode\":\"bedrock\",\"MaxResults\":100}": {
+    "NextToken": "EXAMPLE-next-page-token",
+    "Quotas": [
+      {
+        "Adjustable": true,
+        "GlobalQuota": false,
+        "QuotaAppliedAtLevel": "ACCOUNT",
+        "QuotaArn": "arn:aws:servicequotas:us-east-1:123456789012:bedrock/L-0AD9BBE8",
+        "QuotaCode": "L-0AD9BBE8",
+        "QuotaName": "Cross-region model inference tokens per minute for Anthropic Claude Opus 4.6 V1",
+        "ServiceCode": "bedrock",
+        "ServiceName": "Amazon Bedrock",
+        "Unit": "None",
+        "Value": 3000000
+      },
+      {
+        "Adjustable": true,
+        "GlobalQuota": false,
+        "QuotaAppliedAtLevel": "ACCOUNT",
+        "QuotaArn": "arn:aws:servicequotas:us-east-1:123456789012:bedrock/L-F6E116D7",
+        "QuotaCode": "L-F6E116D7",
+        "QuotaName": "Global cross-region model inference requests per minute for Anthropic Claude Sonnet 4.6",
+        "ServiceCode": "bedrock",
+        "ServiceName": "Amazon Bedrock",
+        "Unit": "None",
+        "Value": 10000
+      },
+      {
+        "Adjustable": true,
+        "GlobalQuota": false,
+        "QuotaAppliedAtLevel": "ACCOUNT",
+        "QuotaArn": "arn:aws:servicequotas:us-east-1:123456789012:bedrock/L-CCA5DF70",
+        "QuotaCode": "L-CCA5DF70",
+        "QuotaName": "Cross-region model inference requests per minute for Anthropic Claude Haiku 4.5",
+        "ServiceCode": "bedrock",
+        "ServiceName": "Amazon Bedrock",
+        "Unit": "None",
+        "Value": 10000
+      },
+      {
+        "Adjustable": true,
+        "GlobalQuota": false,
+        "QuotaAppliedAtLevel": "ACCOUNT",
+        "QuotaArn": "arn:aws:servicequotas:us-east-1:123456789012:bedrock/L-2767B9A9",
+        "QuotaCode": "L-2767B9A9",
+        "QuotaName": "Records per batch inference job for Claude Opus 4.5",
+        "ServiceCode": "bedrock",
+        "ServiceName": "Amazon Bedrock",
+        "Unit": "None",
+        "Value": 100000
+      },
+      {
+        "Adjustable": true,
+        "GlobalQuota": false,
+        "QuotaAppliedAtLevel": "ACCOUNT",
+        "QuotaArn": "arn:aws:servicequotas:us-east-1:123456789012:bedrock/L-ADA98D8D",
+        "QuotaCode": "L-ADA98D8D",
+        "QuotaName": "(Model customization) Sum of training and validation records for a Claude 3-5-Haiku v1 Fine-tuning job",
+        "ServiceCode": "bedrock",
+        "ServiceName": "Amazon Bedrock",
+        "Unit": "None",
+        "Value": 10000
+      },
+      {
+        "Adjustable": false,
+        "GlobalQuota": false,
+        "QuotaAppliedAtLevel": "ACCOUNT",
+        "QuotaArn": "arn:aws:servicequotas:us-east-1:123456789012:bedrock/L-A8E19E21",
+        "QuotaCode": "L-A8E19E21",
+        "QuotaName": "Batch inference job size (in GB) for Claude Sonnet 4.5",
+        "ServiceCode": "bedrock",
+        "ServiceName": "Amazon Bedrock",
+        "Unit": "None",
+        "Value": 5
+      },
+      {
+        "Adjustable": true,
+        "GlobalQuota": false,
+        "QuotaAppliedAtLevel": "ACCOUNT",
+        "QuotaArn": "arn:aws:servicequotas:us-east-1:123456789012:bedrock/L-D67748AD",
+        "QuotaCode": "L-D67748AD",
+        "QuotaName": "[bedrock-mantle endpoint] Output tokens per minute for Claude Fable 5",
+        "ServiceCode": "bedrock",
+        "ServiceName": "Amazon Bedrock",
+        "Unit": "None",
+        "Value": 200000
+      }
+    ]
+  }
+}

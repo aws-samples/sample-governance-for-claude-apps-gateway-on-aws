@@ -1,0 +1,11 @@
+{
+  "TaskRoleArn": "arn:aws:iam::123456789012:role/ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063",
+  "OAuthRedirectUri": "https://claude-gateway.example.com/oauth/callback",
+  "GatewayLoadBalancerDNS57B83318": "claude-gateway-alb-EXAMPLE-359555908.us-east-1.elb.amazonaws.com",
+  "GatewayServiceURLED74D286": "https://claude-gateway.example.com",
+  "AlbDnsName": "claude-gateway-alb-EXAMPLE-359555908.us-east-1.elb.amazonaws.com",
+  "EcrRepositoryUri": "123456789012.dkr.ecr.us-east-1.amazonaws.com/claude-gateway",
+  "PublicUrl": "https://claude-gateway.example.com",
+  "RdsEndpoint": "claudegatewaystack-db5d02a0a9-exampled7709.cexample57cb6.us-east-1.rds.amazonaws.com",
+  "CertFingerprintHint": "openssl s_client -connect claude-gateway.example.com:443 -servername claude-gateway.example.com | openssl x509 -noout -fingerprint -sha256"
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "index": 0,
+    "match": {},
+    "isCatchAll": true,
+    "cli": {
+      "availableModels": [
+        "claude-opus-5-5",
+        "claude-opus-5",
+        "claude-fable-5",
+        "claude-haiku-4-5"
+      ],
+      "enforceAvailableModels": true
+    },
+    "desktop": {
+      "modelDiscoveryEnabled": false,
+      "chatTabEnabled": true,
+      "coworkTabEnabled": true,
+      "isClaudeCodeForDesktopEnabled": true,
+      "isLocalDevMcpEnabled": false,
+      "isDesktopExtensionEnabled": true,
+      "isDesktopExtensionSignatureRequired": true,
+      "banner": {
+        "enabled": true,
+        "text": "Claude via apps gateway (Amazon Bedrock)"
+      }
+    },
+    "effective": {
+      "cli": {
+        "availableModels": [
+          "claude-opus-5-5",
+          "claude-opus-5",
+          "claude-fable-5",
+          "claude-haiku-4-5"
+        ],
+        "enforceAvailableModels": true
+      },
+      "desktop": {
+        "modelDiscoveryEnabled": false,
+        "chatTabEnabled": true,
+        "coworkTabEnabled": true,
+        "isClaudeCodeForDesktopEnabled": true,
+        "isLocalDevMcpEnabled": false,
+        "isDesktopExtensionEnabled": true,
+        "isDesktopExtensionSignatureRequired": true,
+        "banner": {
+          "enabled": true,
+          "text": "Claude via apps gateway (Amazon Bedrock)"
+        }
+      }
+    }
+  }
+]

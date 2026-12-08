@@ -1,0 +1,30 @@
+{
+  "steps": [
+    {
+      "step": "device.authorize",
+      "n": 5
+    },
+    {
+      "step": "device.verify",
+      "n": 3
+    },
+    {
+      "step": "session.mint",
+      "n": 2
+    },
+    {
+      "step": "desktop_bootstrap.serve",
+      "n": 458
+    }
+  ],
+  "refreshes": 90,
+  "bootstrapDenied": 0,
+  "rateLimited": null,
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt in [\"device.authorize\",\"device.verify\",\"session.mint\",\"session.refresh\",\"desktop_bootstrap.serve\",\"desktop_bootstrap.denied\"] | stats count() as n, sum(result = \"rate_limited\") as rateLimited by evt",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

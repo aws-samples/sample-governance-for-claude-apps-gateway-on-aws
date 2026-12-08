@@ -1,0 +1,30 @@
+# Example only — this repo is not the sample's CI; copy to .github/workflows/ to enable.
+# Runs the offline test suites (api: L1 contract + L2 accuracy on recorded fixtures; web: L3 unit/component/page)
+# plus the test typecheck for each package. No AWS credentials or dev servers are needed.
+name: console-tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pkg: [api, web]
+    env:
+      AWS_PROFILE: ''
+      CI: true
+    defaults:
+      run:
+        working-directory: ${{ matrix.pkg }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ matrix.pkg }}/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck:test

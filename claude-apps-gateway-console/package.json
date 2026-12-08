@@ -1,0 +1,13 @@
+{
+  "name": "claude-apps-gateway-console",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm --prefix api test && npm --prefix web test",
+    "typecheck": "npm --prefix api run typecheck && npm --prefix api run typecheck:test && npm --prefix web run typecheck && npm --prefix web run typecheck:test",
+    "fixtures:record": "npm --prefix api run fixtures:record"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

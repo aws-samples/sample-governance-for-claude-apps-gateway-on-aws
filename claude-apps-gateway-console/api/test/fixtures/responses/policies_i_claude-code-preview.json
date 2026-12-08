@@ -1,0 +1,27 @@
+{
+  "policyIndex": 0,
+  "derived": true,
+  "gatewayVersion": "2.1.274",
+  "desktopSessions": {
+    "served": true,
+    "reason": "all_clients",
+    "gatewayVersion": "2.1.274"
+  },
+  "body": {
+    "availableModels": [
+      "claude-opus-5-5",
+      "claude-opus-5",
+      "claude-fable-5",
+      "claude-haiku-4-5"
+    ],
+    "enforceAvailableModels": true,
+    "env": {
+      "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+      "OTEL_METRICS_EXPORTER": "otlp",
+      "OTEL_LOGS_EXPORTER": "none",
+      "OTEL_TRACES_EXPORTER": "none",
+      "OTEL_EXPORTER_OTLP_ENDPOINT": "https://claude-gateway.example.com",
+      "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf"
+    }
+  }
+}

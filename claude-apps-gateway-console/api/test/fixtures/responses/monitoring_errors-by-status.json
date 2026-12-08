@@ -1,0 +1,132 @@
+{
+  "bin": "1h",
+  "series": [
+    {
+      "t": "2026-10-01 02:00:00.000",
+      "s2xx": 68,
+      "s400": 1,
+      "s401": 0,
+      "s403": 1,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-01 03:00:00.000",
+      "s2xx": 100,
+      "s400": 2,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-01 04:00:00.000",
+      "s2xx": 53,
+      "s400": 0,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-01 12:00:00.000",
+      "s2xx": 9,
+      "s400": 0,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-01 13:00:00.000",
+      "s2xx": 23,
+      "s400": 0,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-01 14:00:00.000",
+      "s2xx": 104,
+      "s400": 0,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-01 15:00:00.000",
+      "s2xx": 70,
+      "s400": 0,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-01 16:00:00.000",
+      "s2xx": 57,
+      "s400": 0,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-01 17:00:00.000",
+      "s2xx": 42,
+      "s400": 0,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-05 01:00:00.000",
+      "s2xx": 6,
+      "s400": 0,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-05 02:00:00.000",
+      "s2xx": 89,
+      "s400": 0,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    },
+    {
+      "t": "2026-10-05 03:00:00.000",
+      "s2xx": 67,
+      "s400": 16,
+      "s401": 0,
+      "s403": 0,
+      "s429": 0,
+      "s4xxOther": 0,
+      "s5xx": 0
+    }
+  ],
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"inference\" and path = \"/v1/messages\" | stats sum(status<400) as s2xx, sum(status=400) as s400, sum(status=401) as s401, sum(status=403) as s403, sum(status=429) as s429, sum(status>=400 and status<500 and status!=400 and status!=401 and status!=403 and status!=429) as s4xxOther, sum(status>=500) as s5xx by bin(1h) as t | sort t asc",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

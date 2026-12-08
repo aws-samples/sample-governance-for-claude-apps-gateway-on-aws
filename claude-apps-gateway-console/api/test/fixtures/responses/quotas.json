@@ -1,0 +1,48 @@
+{
+  "writable": false,
+  "defaultMonthlyCapUsd": null,
+  "settingsUpdatedAt": null,
+  "settingsUpdatedBy": null,
+  "settingsVersion": "deploy",
+  "enabled": true,
+  "groupLimitMode": "min",
+  "blockedMessage": "Spend limit reached for this period. Contact the gateway operator to raise it.",
+  "failClosed": false,
+  "retention": {},
+  "keyIds": {
+    "read": [
+      "console"
+    ],
+    "write": [
+      "operator"
+    ]
+  },
+  "adminGroups": [],
+  "pricing": null,
+  "available": true,
+  "meter": {
+    "unknownRateModels": [],
+    "defaultTier": {
+      "inputPerMtok": 5,
+      "outputPerMtok": 25,
+      "cacheWritePerMtok": 6.25,
+      "cacheReadPerMtok": 0.5
+    },
+    "note": "All configured models are metered at exact rates.",
+    "checked": true
+  },
+  "truncated": false,
+  "limits": [],
+  "summary": {
+    "organization": 0,
+    "groups": 0,
+    "users": 0
+  },
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @message | filter @message like /spend meter has no exact rates/ or evt = \"config.load\" | sort @timestamp desc | limit 200",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

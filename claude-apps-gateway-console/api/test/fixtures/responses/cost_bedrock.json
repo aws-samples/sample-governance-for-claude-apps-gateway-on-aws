@@ -1,0 +1,288 @@
+{
+  "currency": "USD",
+  "note": "Invoice-accurate but account-wide (all Bedrock callers) and 8–24 h behind. Per-user attribution requires assume_role session naming (gateway ≥ 2.1.281) + CUR 2.0.",
+  "byDay": [
+    {
+      "date": "2026-09-05",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-06",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-07",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-08",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-09",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-10",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-11",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-12",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-13",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-14",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-15",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-16",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-17",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-18",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-19",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-20",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-21",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-22",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-23",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-24",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-25",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-26",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-27",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-28",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-29",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-09-30",
+      "total": 0,
+      "groups": []
+    },
+    {
+      "date": "2026-10-01",
+      "total": 85.76634858000001,
+      "groups": [
+        {
+          "usageType": "USE1-Claude4.5Haiku-input-tokens",
+          "cost": 0.000528,
+          "quantity": 0.48
+        },
+        {
+          "usageType": "USE1-Claude4.5Haiku-output-tokens",
+          "cost": 0.0001045,
+          "quantity": 0.019
+        },
+        {
+          "usageType": "USE1-anthropic.claude-fable-5-mantle-cache-read-tokens-standard",
+          "cost": 12.0994247,
+          "quantity": 10999.477
+        },
+        {
+          "usageType": "USE1-anthropic.claude-fable-5-mantle-cache-write-tokens-1h-standard",
+          "cost": 8.25814,
+          "quantity": 375.37
+        },
+        {
+          "usageType": "USE1-anthropic.claude-fable-5-mantle-input-tokens-standard",
+          "cost": 0.074448,
+          "quantity": 6.768
+        },
+        {
+          "usageType": "USE1-anthropic.claude-fable-5-mantle-output-tokens-standard",
+          "cost": 4.087435,
+          "quantity": 74.317
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-5-mantle-cache-read-tokens-standard",
+          "cost": 8.37327018,
+          "quantity": 38060.319
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-5-mantle-cache-write-tokens-1h-standard",
+          "cost": 19.4959864,
+          "quantity": 2215.453
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-5-mantle-cache-write-tokens-standard",
+          "cost": 0.1684155,
+          "quantity": 30.621
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-5-mantle-input-tokens-standard",
+          "cost": 2.043932,
+          "quantity": 464.53
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-5-mantle-output-tokens-standard",
+          "cost": 13.761594,
+          "quantity": 625.527
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-mantle-cache-read-tokens-standard",
+          "cost": 6.90046555,
+          "quantity": 12546.301
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-mantle-cache-write-tokens-1h-standard",
+          "cost": 4.5771,
+          "quantity": 416.1
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-mantle-cache-write-tokens-standard",
+          "cost": 1.78371875,
+          "quantity": 259.45
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-mantle-input-tokens-standard",
+          "cost": 0.2884035,
+          "quantity": 52.437
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-mantle-output-tokens-standard",
+          "cost": 3.8533825,
+          "quantity": 140.123
+        }
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "total": 0.0011330000000000001,
+      "groups": [
+        {
+          "usageType": "USE1-anthropic.claude-fable-5-mantle-input-tokens-standard",
+          "cost": 0.000088,
+          "quantity": 0.008
+        },
+        {
+          "usageType": "USE1-anthropic.claude-fable-5-mantle-output-tokens-standard",
+          "cost": 0.000275,
+          "quantity": 0.005
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-5-mantle-input-tokens-standard",
+          "cost": 0.00022,
+          "quantity": 0.05
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-5-mantle-output-tokens-standard",
+          "cost": 0.00055,
+          "quantity": 0.025
+        }
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "total": 0.0007700000000000001,
+      "groups": [
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-5-mantle-input-tokens-standard",
+          "cost": 0.00022,
+          "quantity": 0.05
+        },
+        {
+          "usageType": "USE1-anthropic.claude-opus-5-5-mantle-output-tokens-standard",
+          "cost": 0.00055,
+          "quantity": 0.025
+        }
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "total": 0,
+      "groups": []
+    }
+  ],
+  "byUsageType": {
+    "USE1-Claude4.5Haiku-input-tokens": 0.000528,
+    "USE1-Claude4.5Haiku-output-tokens": 0.0001045,
+    "USE1-anthropic.claude-fable-5-mantle-cache-read-tokens-standard": 12.0994247,
+    "USE1-anthropic.claude-fable-5-mantle-cache-write-tokens-1h-standard": 8.25814,
+    "USE1-anthropic.claude-fable-5-mantle-input-tokens-standard": 0.074536,
+    "USE1-anthropic.claude-fable-5-mantle-output-tokens-standard": 4.08771,
+    "USE1-anthropic.claude-opus-5-5-mantle-cache-read-tokens-standard": 8.37327018,
+    "USE1-anthropic.claude-opus-5-5-mantle-cache-write-tokens-1h-standard": 19.4959864,
+    "USE1-anthropic.claude-opus-5-5-mantle-cache-write-tokens-standard": 0.1684155,
+    "USE1-anthropic.claude-opus-5-5-mantle-input-tokens-standard": 2.044372,
+    "USE1-anthropic.claude-opus-5-5-mantle-output-tokens-standard": 13.762694000000002,
+    "USE1-anthropic.claude-opus-5-mantle-cache-read-tokens-standard": 6.90046555,
+    "USE1-anthropic.claude-opus-5-mantle-cache-write-tokens-1h-standard": 4.5771,
+    "USE1-anthropic.claude-opus-5-mantle-cache-write-tokens-standard": 1.78371875,
+    "USE1-anthropic.claude-opus-5-mantle-input-tokens-standard": 0.2884035,
+    "USE1-anthropic.claude-opus-5-mantle-output-tokens-standard": 3.8533825
+  },
+  "total": 85.76825158000001
+}

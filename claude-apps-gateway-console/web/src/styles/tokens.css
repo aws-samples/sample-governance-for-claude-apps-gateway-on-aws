@@ -1,0 +1,236 @@
+/* System fonts only: the app ships no font files and loads none from a font CDN. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* "Ink" direction: near-neutral surfaces, ink-navy accent for
+   primary actions and the active nav item; green / amber / red / blue are status only. Text colours meet
+   WCAG AA on their surfaces (automated contrast only; full validation needs manual assistive-tech testing). */
+:root, .dark {
+  --bg: #0B1018;
+  --panel: #121925;
+  --panel-2: #18212F;
+  --line: #243042;
+  --line-strong: #38465C;
+  --fg: #F1F3F7;
+  --fg-2: #BCC3CF;
+  --fg-3: #959DAC;
+  --accent: #AEBDF0;
+  --accent-fg: #0F1A3A;
+  --accent-soft: #1D2747;
+  --ok: #6FD39C;
+  --warn: #EDC15A;
+  --bad: #FF8A80;
+  --info: #8FB0FF;
+  --purple: #B197FC;
+  --brand: #AEBDF0;
+  --brand-fg: #0F1A3A;
+  --side-bg: #0E141E;
+  --side-hover: #18212F;
+  --side-active-bg: #1D2747;
+  --side-active-fg: #D2DBFA;
+  --side-bar: #AEBDF0;
+  --chart-grid: #262B35;
+  --chart-tick: #959DAC;
+  --chart-ok: #6FD39C;
+  --chart-warn: #EDC15A;
+  --chart-bad: #FF8A80;
+  --chart-accent: #8FB0FF;
+  --chart-429: #D08700;
+  --chart-401: #845EF7;
+  --chart-403: #74819A;
+  --chart-series-1: #8FB0FF;
+  --chart-series-2: #845EF7;
+  --chart-series-3: #1098AD;
+  --chart-series-4: #74819A;
+  --chart-series-5: #495057;
+  --tooltip-bg: var(--panel);
+  --tooltip-border: var(--line);
+  --hero-from: #0A1124;
+  --hero-to: #111B36;
+  --hero-glow: rgba(10,17,36,.5);
+  --hero-grid: rgba(255,255,255,.08);
+  --hero-text: #E8ECF6;
+  --hero-muted: #A8B3D2;
+  --hero-line: #A9BBF5;
+  --hero-err: #FF8A80;
+  --hero-ok: #6FD39C;   /* status on the navy hero (My spend's cap ring): the light theme's --ok/--warn are for white */
+  --hero-warn: #EDC15A;
+  --hero-tooltip-bg: #0A1124;
+  --hero-tooltip-border: rgba(255,255,255,.12);
+  /* Sequential load ramp (heatmaps): dark navy → bright blue, busiest is lightest on the dark canvas. */
+  --heat-0: #18212F;
+  --heat-1: #1C3461;
+  --heat-2: #24509A;
+  --heat-3: #3574D6;
+  --heat-4: #6FA0F5;
+  --heat-5: #C5D9FF;
+  /* Network outcomes: the hue says where a request stopped (served · edge · sign-in · policy · upstream). */
+  --net-served: #51CF66;
+  --net-blocked: #FF6B6B;
+  --net-would: #FCC419;
+  --net-invalid: #F76707;
+  --net-missing: #FFA94D;
+  --net-policy: #9775FA;
+  --net-upstream: #F06595;
+  --net-flow: #4C6EF5;
+  --net-flow-head: #748FFC;
+  --net-track: #263042;
+  --net-track-warn: #8A6A00;
+  --net-track-bad: #8F3434;
+  --net-signin-fg: #FFA94D;
+  --prod-cowork: #748FFC;
+  --prod-code: #3BC9DB;
+  --prod-desktop: #4DABF7;
+  --prod-telemetry: #4A5A75;
+  --prod-console: #8C98AF;
+  --prod-other: #E07A7A;
+  --shadow-card: none;
+  color-scheme: dark;
+}
+.light {
+  /* White with a hint of blue: near-white canvas (hsl 222 100% 98%); white panels lift off it with a soft navy shadow. */
+  --bg: #F5F8FF;
+  --panel: #FFFFFF;
+  --panel-2: #F0F5FF;
+  --line: #DFE7F5;
+  --line-strong: #B9C8E2;
+  --fg: #0E1320;
+  --fg-2: #465063;
+  --fg-3: #5E677A;
+  --accent: #1F3266;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #EAF1FF;
+  --ok: #17693D;
+  --warn: #7D6000;
+  --bad: #C01C28;
+  --info: #2851C2;
+  --purple: #6D3FC0;
+  --brand: #1F3266;
+  --brand-fg: #FFFFFF;
+  --side-bg: #FFFFFF;
+  --side-hover: #F0F5FF;
+  --side-active-bg: #E4EDFF;
+  --side-active-fg: #1F3266;
+  --side-bar: #1F3266;
+  --chart-grid: #E1E8F5;
+  --chart-tick: #5E677A;
+  --chart-ok: #2F9E5B;
+  --chart-warn: #D08700;
+  --chart-bad: #D6402F;
+  --chart-accent: #2851C2;
+  --chart-429: #D08700;
+  --chart-401: #845EF7;
+  --chart-403: #74819A;
+  --chart-series-1: #2851C2;
+  --chart-series-2: #845EF7;
+  --chart-series-3: #1098AD;
+  --chart-series-4: #74819A;
+  --chart-series-5: #495057;
+  --tooltip-bg: var(--panel);
+  --tooltip-border: var(--line);
+  --hero-from: #0F1A3A;
+  --hero-to: #172550;
+  --hero-glow: rgba(15,26,58,.28);
+  --hero-grid: rgba(255,255,255,.08);
+  --hero-text: #E8ECF6;
+  --hero-muted: #A8B3D2;
+  --hero-line: #A9BBF5;
+  --hero-err: #FF8A80;
+  --hero-ok: #6FD39C;   /* status on the navy hero (My spend's cap ring): the light theme's --ok/--warn are for white */
+  --hero-warn: #EDC15A;
+  --hero-tooltip-bg: #0F1A3A;
+  --hero-tooltip-border: rgba(255,255,255,.12);
+  /* Sequential load ramp (heatmaps): pale blue → deep navy, each step clearly distinct. */
+  --heat-0: #F0F5FF;
+  --heat-1: #CFE0FF;
+  --heat-2: #93B8FA;
+  --heat-3: #4F86EE;
+  --heat-4: #2456C9;
+  --heat-5: #13286E;
+  /* Network outcomes: the hue says where a request stopped (served · edge · sign-in · policy · upstream). */
+  --net-served: #2F9E44;
+  --net-blocked: #E03131;
+  --net-would: #FAB005;
+  --net-invalid: #C2410C;
+  --net-missing: #F76707;
+  --net-policy: #7048E8;
+  --net-upstream: #A61E4D;
+  --net-flow: #4C6EF5;
+  --net-flow-head: #3B5BDB;
+  --net-track: #E3E9F4;
+  --net-track-warn: #FFD43B;
+  --net-track-bad: #FF8787;
+  --net-signin-fg: #B5400B;
+  --prod-cowork: #3B5BDB;
+  --prod-code: #0C8599;
+  --prod-desktop: #4DABF7;
+  --prod-telemetry: #B7C3D7;
+  --prod-console: #6B778D;
+  --prod-other: #FF8787;
+  --shadow-card: 0 1px 2px rgba(31,50,102,.06), 0 2px 6px rgba(31,50,102,.05);
+  color-scheme: light;
+}
+
+/* Hero card: navy gradient with scoped token overrides so every child (Badge, KV, charts) adapts. */
+.hero-surface {
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  color: var(--hero-text);
+  box-shadow: 0 10px 30px -12px var(--hero-glow);
+  --fg: var(--hero-text);
+  --fg-2: color-mix(in srgb, var(--hero-muted) 85%, var(--hero-text));
+  --fg-3: var(--hero-muted);
+  --line: rgba(255,255,255,.14);
+  --line-strong: rgba(255,255,255,.26);
+  --panel: rgba(255,255,255,.06);
+  --panel-2: rgba(255,255,255,.10);
+  --chart-grid: var(--hero-grid);
+  --chart-tick: var(--hero-muted);
+  --chart-accent: var(--hero-line);
+  --chart-bad: var(--hero-err);
+  --tooltip-bg: var(--hero-tooltip-bg);
+  --tooltip-border: var(--hero-tooltip-border);
+  --accent: #A9BBF5;
+  --accent-soft: rgba(169,187,245,.16);
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-bg text-fg font-sans antialiased text-base; font-feature-settings: 'cv11' 1; font-optical-sizing: auto; }
+/* Tabular numerals where numbers line up; not on prose. */
+.tabular-nums, td, th, .chip { font-variant-numeric: tabular-nums; }
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.panel { @apply bg-panel border border-line rounded-card shadow-[var(--shadow-card)]; }
+.panel-hero { @apply border-transparent; }
+.icon-tile { @apply grid place-items-center w-7 h-7 rounded-ctl bg-panel-2 text-fg-2 shrink-0; }
+.page-title { @apply text-2xl font-semibold tracking-[-0.015em] text-fg; }
+.lede { @apply text-base text-fg-2; }
+.chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap; }
+.kicker { @apply text-xs font-medium text-fg-3; }
+.mono { @apply font-mono; }
+.tbl { @apply w-full text-sm; }
+.tbl th { @apply text-left text-xs font-medium text-fg-3 px-3 py-2.5 bg-panel-2 sticky top-0 z-10; }
+.tbl td { @apply px-3 py-3 border-t border-line align-top; }
+.tbl.dense td { @apply py-2; }
+/* Compact tables (lib/density.ts): two-line rows 12 px shorter (People 69 → 57 px). */
+.compact .tbl th { @apply py-1.5; }
+.compact .tbl td { @apply py-1.5; }
+.compact .tbl.dense td { @apply py-1; }
+.tbl tr.rowlink:hover td { background: color-mix(in srgb, var(--accent) 8%, transparent); cursor: pointer; }
+.scroll-shadow { background: linear-gradient(var(--panel) 30%, transparent), linear-gradient(transparent, var(--panel) 70%) 0 100%, radial-gradient(farthest-side at 50% 0, rgba(0,0,0,.35), transparent), radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,.35), transparent) 0 100%; background-repeat: no-repeat; background-size: 100% 24px, 100% 24px, 100% 10px, 100% 10px; background-attachment: local, local, scroll, scroll; }
+.scroll-shadow-x { background: linear-gradient(90deg, var(--panel) 30%, transparent), linear-gradient(270deg, var(--panel) 30%, transparent) 100% 0, radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.35), transparent), radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.35), transparent) 100% 0; background-repeat: no-repeat; background-size: 24px 100%, 24px 100%, 10px 100%, 10px 100%; background-attachment: local, local, scroll, scroll; }
+/* Request path flow: dashes moving along the band (disabled under prefers-reduced-motion via motion-safe). */
+@keyframes flowdash { to { stroke-dashoffset: -16; } }
+@keyframes shimmer { 0% { background-position: -400px 0 } 100% { background-position: 400px 0 } }
+.skel { background: linear-gradient(90deg, var(--panel-2) 25%, var(--line) 37%, var(--panel-2) 63%); background-size: 800px 100%; animation: shimmer 1.2s infinite linear; @apply rounded; }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } * { transition-duration: 0ms !important; } }
+.recharts-tooltip-wrapper { outline: none; }
+
+/* Guardrail panel stats: 4 across when their column is wide enough, else 2 × 2 (column width, not viewport). */
+.stat-grid-host { container-type: inline-size; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+@container (min-width: 500px) { .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -1,0 +1,28 @@
+{
+  "ConverseCommand:{\"modelId\":\"us.anthropic.claude-opus-5-5\",\"messages\":[{\"role\":\"user\",\"content\":[{\"text\":\"ping\"}]}],\"inferenceConfig\":{\"maxTokens\":5}}": {
+    "metrics": {
+      "latencyMs": 1139
+    },
+    "output": {
+      "message": {
+        "content": [
+          {
+            "text": "Pong! "
+          }
+        ],
+        "role": "assistant"
+      }
+    },
+    "stopReason": "max_tokens",
+    "usage": {
+      "cacheReadInputTokenCount": 0,
+      "cacheReadInputTokens": 0,
+      "cacheWriteInputTokenCount": 0,
+      "cacheWriteInputTokens": 0,
+      "inputTokens": 10,
+      "outputTokens": 5,
+      "serverToolUsage": {},
+      "totalTokens": 15
+    }
+  }
+}

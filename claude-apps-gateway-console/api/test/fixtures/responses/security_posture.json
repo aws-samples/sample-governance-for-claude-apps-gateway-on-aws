@@ -1,0 +1,247 @@
+{
+  "network": {
+    "alb": {
+      "name": "Claude-Gatew-EXAMPLE20418",
+      "scheme": "internet-facing",
+      "dns": "claude-gateway-alb-EXAMPLE-359555908.us-east-1.elb.amazonaws.com",
+      "vpcId": "vpc-0exampleb11548bc0",
+      "ipType": "ipv4",
+      "state": "active",
+      "ingress443": [
+        "198.51.100.239/32"
+      ],
+      "listeners": [
+        {
+          "port": 443,
+          "protocol": "HTTPS",
+          "sslPolicy": "ELBSecurityPolicy-TLS13-1-2-Res-2021-06"
+        }
+      ],
+      "idleTimeout": null
+    },
+    "targets": [
+      {
+        "id": "10.30.1.106",
+        "state": "healthy"
+      },
+      {
+        "id": "10.30.0.26",
+        "state": "healthy"
+      }
+    ],
+    "healthCheckPath": "/healthz",
+    "vpc": {
+      "id": "vpc-0exampleb11548bc0",
+      "cidr": "10.30.0.0/16"
+    },
+    "natGateways": 0,
+    "blockPublicAccess": {
+      "mode": "block-bidirectional",
+      "state": "update-complete",
+      "exclusionForVpc": "create-complete"
+    },
+    "gatewayAllowCidrs": [
+      "198.51.100.239/32"
+    ],
+    "gatewayDenyCidrs": [],
+    "trustedProxies": [
+      "10.30.0.0/16"
+    ],
+    "drift": [],
+    "viewerIp": "198.51.100.239",
+    "viewerAllowed": true
+  },
+  "tls": {
+    "issuer": "Amazon",
+    "status": "ISSUED",
+    "notAfter": "2027-04-16T23:59:59.000Z",
+    "daysLeft": 193,
+    "sans": [
+      "claude-gateway.example.com"
+    ],
+    "renewalEligibility": "ELIGIBLE"
+  },
+  "identity": {
+    "issuer": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE61",
+    "clientId": "exampleclient717bfeef8e6e9",
+    "allowedEmailDomains": [
+      "example.com"
+    ],
+    "allowedGroups": [],
+    "groupsClaim": null,
+    "scopes": [
+      "openid",
+      "email",
+      "profile"
+    ],
+    "pkce": true,
+    "sessionTtlHours": 1,
+    "jwtSecretEntries": 1,
+    "pool": {
+      "mfa": "OFF",
+      "passwordPolicy": {
+        "MinimumLength": 12,
+        "RequireLowercase": true,
+        "RequireNumbers": true,
+        "RequireSymbols": false,
+        "RequireUppercase": true,
+        "TemporaryPasswordValidityDays": 7
+      },
+      "adminCreateOnly": true,
+      "estimatedUsers": 1,
+      "advancedSecurity": "OFF"
+    },
+    "client": {
+      "oauthFlows": [
+        "code"
+      ],
+      "scopes": [
+        "email",
+        "openid",
+        "profile"
+      ],
+      "callbackUrls": [
+        "https://claude-gateway.example.com/oauth/callback"
+      ],
+      "refreshTokenValidity": "30 days",
+      "explicitAuthFlows": [
+        "ALLOW_REFRESH_TOKEN_AUTH"
+      ]
+    }
+  },
+  "secrets": [
+    {
+      "name": "claude-gateway-oidc-client-secret",
+      "created": "2026-10-01T01:39:45.390Z",
+      "lastChanged": "2026-10-01T01:41:13.156Z",
+      "lastRotated": null,
+      "rotationEnabled": false,
+      "versions": 2
+    },
+    {
+      "name": "claude-gateway-jwt-secret",
+      "created": "2026-10-01T01:39:45.463Z",
+      "lastChanged": "2026-10-01T01:39:45.497Z",
+      "lastRotated": null,
+      "rotationEnabled": false,
+      "versions": 1
+    },
+    {
+      "name": "claude-gateway-admin-write-key",
+      "created": "2026-10-01T15:56:16.790Z",
+      "lastChanged": "2026-10-01T15:56:16.829Z",
+      "lastRotated": null,
+      "rotationEnabled": false,
+      "versions": 1
+    },
+    {
+      "name": "claude-gateway-admin-read-key",
+      "created": "2026-10-01T15:56:18.601Z",
+      "lastChanged": "2026-10-01T15:56:18.637Z",
+      "lastRotated": null,
+      "rotationEnabled": false,
+      "versions": 1
+    }
+  ],
+  "dataHandling": {
+    "bedrockInvocationLogging": null,
+    "bedrockInvocationLoggingStoresText": null,
+    "guardrails": [],
+    "upstreamGuardrail": false,
+    "telemetrySignals": [
+      {
+        "url": "http://localhost:4318",
+        "metrics": true,
+        "logs": false,
+        "traces": false
+      }
+    ],
+    "gatewayRetention": {},
+    "promptStorage": "none at gateway"
+  },
+  "image": {
+    "ref": "123456789012.dkr.ecr.us-east-1.amazonaws.com/claude-gateway:2.1.274-ddde4f4d44c4",
+    "pushedAt": "2026-10-01T15:57:47.157Z",
+    "scanStatus": null,
+    "findings": null
+  },
+  "denials24h": [
+    {
+      "evt": "auth.denied",
+      "reason": "missing_token",
+      "n": 26
+    },
+    {
+      "evt": "admin.denied",
+      "reason": "no_credentials",
+      "n": 1
+    },
+    {
+      "evt": "auth.denied",
+      "reason": "invalid_token",
+      "n": 8
+    }
+  ],
+  "enforcement": [
+    {
+      "control": "Sign-in / identity",
+      "enforcement": "server",
+      "bypassable": "No",
+      "state": "issuer https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE61"
+    },
+    {
+      "control": "Model allowlist",
+      "enforcement": "server",
+      "bypassable": "No (400 at /v1/messages)",
+      "state": "4 models in catch-all"
+    },
+    {
+      "control": "Spend caps",
+      "enforcement": "server",
+      "bypassable": "No",
+      "state": "enabled"
+    },
+    {
+      "control": "IP allowlist",
+      "enforcement": "server",
+      "bypassable": "No",
+      "state": "198.51.100.239/32"
+    },
+    {
+      "control": "Tools \u00b7 egress \u00b7 files \u00b7 MCP \u00b7 tabs \u00b7 banner",
+      "enforcement": "device",
+      "bypassable": "Yes, by a modified client",
+      "state": "delivered via managed settings / bootstrap"
+    },
+    {
+      "control": "forceLogin / allowedProviders / bootstrapUrl",
+      "enforcement": "mdm",
+      "bypassable": "Only if not MDM-managed",
+      "state": "device-resident"
+    }
+  ],
+  "devicePosture": [
+    {
+      "id": "trust-anchor",
+      "severity": "warn",
+      "text": "Desktop bootstrapUrl delivered by import file is user-removable; an MDM profile locks it. (Inferred: the console cannot inspect devices.)"
+    },
+    {
+      "id": "consent",
+      "severity": "info",
+      "text": "Without trustBootstrapDelivery via MDM, Desktop shows a consent dialog for pushed helper scripts, endpoints and connectors."
+    },
+    {
+      "id": "cli-file",
+      "severity": "info",
+      "text": "Claude Code managed-settings.json (forceLogin*, allowedProviders) is device-resident and not visible to the gateway."
+    }
+  ],
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt in [\"auth.denied\",\"access.denied\",\"access.public_client\",\"admin.denied\",\"desktop_bootstrap.denied\"] | stats count() as n by evt, reason",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

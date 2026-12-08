@@ -1,0 +1,145 @@
+{
+  "bin": "1h",
+  "series": [
+    {
+      "t": "2026-10-01 02:00:00.000",
+      "ok": 68,
+      "c4xx": 2,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-01 03:00:00.000",
+      "ok": 100,
+      "c4xx": 2,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-01 04:00:00.000",
+      "ok": 53,
+      "c4xx": 0,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-01 12:00:00.000",
+      "ok": 9,
+      "c4xx": 0,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-01 13:00:00.000",
+      "ok": 23,
+      "c4xx": 0,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-01 14:00:00.000",
+      "ok": 104,
+      "c4xx": 0,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-01 15:00:00.000",
+      "ok": 70,
+      "c4xx": 0,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-01 16:00:00.000",
+      "ok": 57,
+      "c4xx": 0,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-01 17:00:00.000",
+      "ok": 42,
+      "c4xx": 0,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-05 01:00:00.000",
+      "ok": 6,
+      "c4xx": 0,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-05 02:00:00.000",
+      "ok": 89,
+      "c4xx": 0,
+      "c429": 0,
+      "c5xx": 0
+    },
+    {
+      "t": "2026-10-05 03:00:00.000",
+      "ok": 67,
+      "c4xx": 16,
+      "c429": 0,
+      "c5xx": 0
+    }
+  ],
+  "byModel": [
+    {
+      "model": "claude-opus-5-5",
+      "n": 345,
+      "errors": 2,
+      "p50": 1813.9263
+    },
+    {
+      "model": "claude-opus-5",
+      "n": 187,
+      "errors": 17,
+      "p50": 1371.1278
+    },
+    {
+      "model": "claude-fable-5",
+      "n": 168,
+      "errors": 0,
+      "p50": 3300.8976
+    },
+    {
+      "model": "claude-haiku-4-5",
+      "n": 7,
+      "errors": 0,
+      "p50": 559
+    },
+    {
+      "model": "(rejected before routing)",
+      "n": 1,
+      "errors": 1,
+      "p50": null
+    }
+  ],
+  "byUpstream": [
+    {
+      "upstream": "bedrock",
+      "n": 707,
+      "p50": 1865.4079
+    }
+  ],
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"inference\" and path = \"/v1/messages\" | stats sum(status < 400) as ok, sum(status >= 400 and status < 429) as c4xx, sum(status = 429) as c429, sum(status >= 500) as c5xx by bin(1h) as t | sort t asc",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"inference\" and path = \"/v1/messages\" | stats count() as n, sum(status>=400) as errors, pct(ms,50) as p50 by model | sort n desc",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"inference\" and path = \"/v1/messages\" and ispresent(upstream) | stats count() as n, pct(ms,50) as p50 by upstream",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

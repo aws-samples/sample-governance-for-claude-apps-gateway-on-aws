@@ -1,0 +1,105 @@
+{
+  "SimulatePrincipalPolicyCommand:{\"PolicySourceArn\":\"arn:aws:iam::123456789012:role/ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063\",\"ActionNames\":[\"bedrock:InvokeModelWithResponseStream\"],\"ResourceArns\":[\"arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-opus-5-5\",\"arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-opus-5\",\"arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-fable-5\",\"arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0\"]}": {
+    "EvaluationResults": [
+      {
+        "EvalActionName": "bedrock:InvokeModelWithResponseStream",
+        "EvalResourceName": "arn:aws:bedrock:${Region}:${Account}:${ResourceType}/${ResourceId}",
+        "EvalDecision": "allowed",
+        "MatchedStatements": [
+          {
+            "SourcePolicyId": "role_ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063_TaskRoleDefaultPolicy07FC53DE",
+            "SourcePolicyType": "IAM Policy",
+            "StartPosition": {
+              "Line": 1,
+              "Column": 38
+            },
+            "EndPosition": {
+              "Line": 1,
+              "Column": 288
+            }
+          }
+        ],
+        "MissingContextValues": [],
+        "OrganizationsDecisionDetail": {
+          "AllowedByOrganizations": true
+        },
+        "EvalDecisionDetails": {},
+        "ResourceSpecificResults": [
+          {
+            "EvalResourceName": "arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-opus-5-5",
+            "EvalResourceDecision": "allowed",
+            "MatchedStatements": [
+              {
+                "SourcePolicyId": "role_ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063_TaskRoleDefaultPolicy07FC53DE",
+                "SourcePolicyType": "IAM Policy",
+                "StartPosition": {
+                  "Line": 1,
+                  "Column": 38
+                },
+                "EndPosition": {
+                  "Line": 1,
+                  "Column": 288
+                }
+              }
+            ]
+          },
+          {
+            "EvalResourceName": "arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-opus-5",
+            "EvalResourceDecision": "allowed",
+            "MatchedStatements": [
+              {
+                "SourcePolicyId": "role_ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063_TaskRoleDefaultPolicy07FC53DE",
+                "SourcePolicyType": "IAM Policy",
+                "StartPosition": {
+                  "Line": 1,
+                  "Column": 38
+                },
+                "EndPosition": {
+                  "Line": 1,
+                  "Column": 288
+                }
+              }
+            ]
+          },
+          {
+            "EvalResourceName": "arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-fable-5",
+            "EvalResourceDecision": "allowed",
+            "MatchedStatements": [
+              {
+                "SourcePolicyId": "role_ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063_TaskRoleDefaultPolicy07FC53DE",
+                "SourcePolicyType": "IAM Policy",
+                "StartPosition": {
+                  "Line": 1,
+                  "Column": 38
+                },
+                "EndPosition": {
+                  "Line": 1,
+                  "Column": 288
+                }
+              }
+            ]
+          },
+          {
+            "EvalResourceName": "arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            "EvalResourceDecision": "allowed",
+            "MatchedStatements": [
+              {
+                "SourcePolicyId": "role_ClaudeGatewayStack-TaskRole30FC0FBB-EXAMPLEff063_TaskRoleDefaultPolicy07FC53DE",
+                "SourcePolicyType": "IAM Policy",
+                "StartPosition": {
+                  "Line": 1,
+                  "Column": 38
+                },
+                "EndPosition": {
+                  "Line": 1,
+                  "Column": 288
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "IsTruncated": false
+  }
+}

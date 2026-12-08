@@ -57,3 +57,6 @@ If you discover a potential security issue in this project we ask that you notif
 ## Licensing
 
 See the [LICENSE](LICENSE) file for our project's licensing. We will ask you to confirm the licensing of your contribution.
+
+## Copyright of contributions
+Contributors keep the copyright of what they contribute, under the licence the pull request template states. Please don't add copyright headers to files: if you or your employer want a copyright notice, add a line to a `NOTICE` file at the root of the repository (create it if there is none), in the form `Portions Copyright <year> <name or company>`.

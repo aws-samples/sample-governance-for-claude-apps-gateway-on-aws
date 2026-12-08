@@ -1,0 +1,166 @@
+{
+  "DescribeLoadBalancersCommand:{}": {
+    "LoadBalancers": [
+      {
+        "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/Claude-Gatew-EXAMPLE20418/0000bba8ad47caad",
+        "DNSName": "claude-gateway-alb-EXAMPLE-359555908.us-east-1.elb.amazonaws.com",
+        "CanonicalHostedZoneId": "Z35SXDOTRQ7X7K",
+        "CreatedTime": {
+          "__date": "2026-10-01T01:40:21.799Z"
+        },
+        "LoadBalancerName": "Claude-Gatew-EXAMPLE20418",
+        "Scheme": "internet-facing",
+        "VpcId": "vpc-0exampleb11548bc0",
+        "State": {
+          "Code": "active"
+        },
+        "Type": "application",
+        "AvailabilityZones": [
+          {
+            "ZoneName": "us-east-1b",
+            "SubnetId": "subnet-0examplecb45b82cf",
+            "LoadBalancerAddresses": []
+          },
+          {
+            "ZoneName": "us-east-1a",
+            "SubnetId": "subnet-0example7fe94bc02",
+            "LoadBalancerAddresses": []
+          }
+        ],
+        "SecurityGroups": [
+          "sg-0example5bd9124db"
+        ],
+        "IpAddressType": "ipv4",
+        "EnablePrefixForIpv6SourceNat": "off"
+      }
+    ]
+  },
+  "DescribeListenersCommand:{\"LoadBalancerArn\":\"arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/Claude-Gatew-EXAMPLE20418/0000bba8ad47caad\"}": {
+    "Listeners": [
+      {
+        "ListenerArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:listener/app/Claude-Gatew-EXAMPLE20418/0000bba8ad47caad/bcb9cec79a9f78de",
+        "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/Claude-Gatew-EXAMPLE20418/0000bba8ad47caad",
+        "Port": 443,
+        "Protocol": "HTTPS",
+        "Certificates": [
+          {
+            "CertificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/00000000-0000-0000-0000-8baa1938021f"
+          }
+        ],
+        "SslPolicy": "ELBSecurityPolicy-TLS13-1-2-Res-2021-06",
+        "DefaultActions": [
+          {
+            "Type": "forward",
+            "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f",
+            "ForwardConfig": {
+              "TargetGroups": [
+                {
+                  "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f",
+                  "Weight": 1
+                }
+              ],
+              "TargetGroupStickinessConfig": {
+                "Enabled": false
+              }
+            }
+          }
+        ],
+        "MutualAuthentication": {
+          "Mode": "off"
+        }
+      }
+    ]
+  },
+  "DescribeTargetHealthCommand:{\"TargetGroupArn\":\"arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f\"}": {
+    "TargetHealthDescriptions": [
+      {
+        "Target": {
+          "Id": "10.30.1.106",
+          "Port": 8080,
+          "AvailabilityZone": "us-east-1b"
+        },
+        "HealthCheckPort": "8080",
+        "TargetHealth": {
+          "State": "healthy"
+        },
+        "AdministrativeOverride": {
+          "State": "no_override",
+          "Reason": "AdministrativeOverride.NoOverride",
+          "Description": "No override is currently active on target"
+        }
+      },
+      {
+        "Target": {
+          "Id": "10.30.0.26",
+          "Port": 8080,
+          "AvailabilityZone": "us-east-1a"
+        },
+        "HealthCheckPort": "8080",
+        "TargetHealth": {
+          "State": "healthy"
+        },
+        "AdministrativeOverride": {
+          "State": "no_override",
+          "Reason": "AdministrativeOverride.NoOverride",
+          "Description": "No override is currently active on target"
+        }
+      }
+    ]
+  },
+  "DescribeTargetGroupsCommand:{\"TargetGroupArns\":[\"arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f\"]}": {
+    "TargetGroups": [
+      {
+        "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f",
+        "TargetGroupName": "Claude-Gatew-EXAMPLE94f88",
+        "Protocol": "HTTP",
+        "Port": 80,
+        "VpcId": "vpc-0exampleb11548bc0",
+        "HealthCheckProtocol": "HTTP",
+        "HealthCheckPort": "traffic-port",
+        "HealthCheckEnabled": true,
+        "HealthCheckIntervalSeconds": 30,
+        "HealthCheckTimeoutSeconds": 5,
+        "HealthyThresholdCount": 5,
+        "UnhealthyThresholdCount": 2,
+        "HealthCheckPath": "/healthz",
+        "Matcher": {
+          "HttpCode": "200"
+        },
+        "LoadBalancerArns": [
+          "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/Claude-Gatew-EXAMPLE20418/0000bba8ad47caad"
+        ],
+        "TargetType": "ip",
+        "ProtocolVersion": "HTTP1",
+        "IpAddressType": "ipv4"
+      }
+    ]
+  },
+  "DescribeTargetGroupsCommand:{\"LoadBalancerArn\":\"arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/Claude-Gatew-EXAMPLE20418/0000bba8ad47caad\"}": {
+    "TargetGroups": [
+      {
+        "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/Claude-Gatew-EXAMPLE94f88/0000c7c78bddf31f",
+        "TargetGroupName": "Claude-Gatew-EXAMPLE94f88",
+        "Protocol": "HTTP",
+        "Port": 80,
+        "VpcId": "vpc-0exampleb11548bc0",
+        "HealthCheckProtocol": "HTTP",
+        "HealthCheckPort": "traffic-port",
+        "HealthCheckEnabled": true,
+        "HealthCheckIntervalSeconds": 30,
+        "HealthCheckTimeoutSeconds": 5,
+        "HealthyThresholdCount": 5,
+        "UnhealthyThresholdCount": 2,
+        "HealthCheckPath": "/healthz",
+        "Matcher": {
+          "HttpCode": "200"
+        },
+        "LoadBalancerArns": [
+          "arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/Claude-Gatew-EXAMPLE20418/0000bba8ad47caad"
+        ],
+        "TargetType": "ip",
+        "ProtocolVersion": "HTTP1",
+        "IpAddressType": "ipv4"
+      }
+    ]
+  }
+}

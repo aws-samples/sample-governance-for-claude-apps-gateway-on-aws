@@ -1,0 +1,124 @@
+{
+  "usage": {
+    "email": "person-bc87c6@example.com",
+    "sub": "9478b418-0000-7000-8000-fb96981cad0a",
+    "cost": 129.66806405,
+    "tokens": {
+      "input": 552670,
+      "output": 1048659,
+      "cacheRead": 96516091,
+      "cacheCreation": 4015853,
+      "total": 102133273
+    },
+    "byModel": {
+      "claude-fable-5": {
+        "cost": 67.335194,
+        "input": 16837,
+        "output": 194723,
+        "cacheRead": 41755874,
+        "cacheCreation": 783740
+      },
+      "claude-opus-5": {
+        "cost": 22.37494525,
+        "input": 71383,
+        "output": 227360,
+        "cacheRead": 16699898,
+        "cacheCreation": 937913
+      },
+      "claude-haiku-4-5": {
+        "cost": 0.101732,
+        "input": 10,
+        "output": 1094,
+        "cacheRead": 0,
+        "cacheCreation": 48126
+      },
+      "claude-opus-5-5": {
+        "cost": 39.8561928,
+        "input": 464440,
+        "output": 625482,
+        "cacheRead": 38060319,
+        "cacheCreation": 2246074
+      }
+    },
+    "sessions": 13
+  },
+  "step": 86400,
+  "timeline": [
+    {
+      "model": "claude-opus-5",
+      "points": [
+        {
+          "t": "2026-10-01T00:00:00.000Z",
+          "v": 15.820642999999999
+        },
+        {
+          "t": "2026-10-05T00:00:00.000Z",
+          "v": 6.55430225
+        }
+      ]
+    },
+    {
+      "model": "claude-fable-5",
+      "points": [
+        {
+          "t": "2026-10-01T00:00:00.000Z",
+          "v": 22.287876999999998
+        },
+        {
+          "t": "2026-10-05T00:00:00.000Z",
+          "v": 45.047317
+        }
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "points": [
+        {
+          "t": "2026-10-01T00:00:00.000Z",
+          "v": 39.8561928
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-4-5",
+      "points": [
+        {
+          "t": "2026-10-05T00:00:00.000Z",
+          "v": 0.101732
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\",model,type) (sum_over_time({__name__=\"claude_code.token.usage\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\",model) (sum_over_time({__name__=\"claude_code.cost.usage\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (\"@resource.user.email\",\"@resource.enduser.sub\") (sum_over_time({__name__=\"claude_code.session.count\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (model) (sum_over_time({__name__=\"claude_code.cost.usage\",\"@resource.enduser.sub\"=\"9478b418-0000-7000-8000-fb96981cad0a\"}[21h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (model) (sum_over_time({__name__=\"claude_code.cost.usage\",\"@resource.enduser.sub\"=\"9478b418-0000-7000-8000-fb96981cad0a\"}[24h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    },
+    {
+      "kind": "promql",
+      "text": "sum by (model) (sum_over_time({__name__=\"claude_code.cost.usage\",\"@resource.enduser.sub\"=\"9478b418-0000-7000-8000-fb96981cad0a\"}[4h]))",
+      "source": "CloudWatch PromQL (/api/v1/query)"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "bin": "1h",
+  "series": [
+    {
+      "t": "2026-10-01 02:00:00.000",
+      "p50": 1492,
+      "p95": 3142,
+      "p99": 10555,
+      "n": 68
+    },
+    {
+      "t": "2026-10-01 03:00:00.000",
+      "p50": 1654,
+      "p95": 4291,
+      "p99": 9745,
+      "n": 100
+    },
+    {
+      "t": "2026-10-01 04:00:00.000",
+      "p50": 1634,
+      "p95": 9003,
+      "p99": 9513,
+      "n": 53
+    },
+    {
+      "t": "2026-10-01 12:00:00.000",
+      "p50": 1815,
+      "p95": 10966,
+      "p99": 10966,
+      "n": 9
+    },
+    {
+      "t": "2026-10-01 13:00:00.000",
+      "p50": 1636,
+      "p95": 4364,
+      "p99": 8737,
+      "n": 23
+    },
+    {
+      "t": "2026-10-01 14:00:00.000",
+      "p50": 1769.1624,
+      "p95": 9343.4379,
+      "p99": 11229.9277,
+      "n": 104
+    },
+    {
+      "t": "2026-10-01 15:00:00.000",
+      "p50": 1886,
+      "p95": 9955,
+      "p99": 14603,
+      "n": 70
+    },
+    {
+      "t": "2026-10-01 16:00:00.000",
+      "p50": 2442,
+      "p95": 6627,
+      "p99": 11138,
+      "n": 57
+    },
+    {
+      "t": "2026-10-01 17:00:00.000",
+      "p50": 2989,
+      "p95": 4353,
+      "p99": 13895,
+      "n": 42
+    },
+    {
+      "t": "2026-10-05 01:00:00.000",
+      "p50": 2726,
+      "p95": 6561,
+      "p99": 6561,
+      "n": 6
+    },
+    {
+      "t": "2026-10-05 02:00:00.000",
+      "p50": 3404,
+      "p95": 4908,
+      "p99": 16022,
+      "n": 89
+    },
+    {
+      "t": "2026-10-05 03:00:00.000",
+      "p50": 1005,
+      "p95": 4217,
+      "p99": 17032,
+      "n": 67
+    }
+  ],
+  "overall": {
+    "p50": 1895.4793,
+    "p95": 5370.6615,
+    "p99": 12610.4315,
+    "n": 688
+  },
+  "queries": [
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"inference\" and path = \"/v1/messages\" and status < 400 and ms > 0 | stats pct(ms,50) as p50, pct(ms,95) as p95, pct(ms,99) as p99, count() as n by bin(1h) as t | sort t asc",
+      "source": "/claude-gateway/gateway"
+    },
+    {
+      "kind": "insights",
+      "text": "fields @timestamp, ts, evt, request_id, sub, email, path, model, upstream, status, ms, client_ip, reason, result, sha256, policy_index, ttl_hours | filter evt = \"inference\" and path = \"/v1/messages\" and status < 400 and ms > 0 | stats pct(ms,50) as p50, pct(ms,95) as p95, pct(ms,99) as p99, count() as n",
+      "source": "/claude-gateway/gateway"
+    }
+  ]
+}

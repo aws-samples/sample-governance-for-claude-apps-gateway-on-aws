@@ -1,0 +1,8 @@
+{
+  "id": "claude-opus-5-5",
+  "profileId": "us.anthropic.claude-opus-5-5",
+  "ok": true,
+  "ms": 1365,
+  "stopReason": "max_tokens",
+  "at": "2026-10-05T03:51:09.005Z"
+}
